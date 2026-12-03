@@ -1577,13 +1577,14 @@
             <p data-key="interior_desc">Spazi abitativi e commerciali progettati con cura per i dettagli, la luce naturale e la funzionalità.</p>
         </div>
         <div class="interior-grid">
-            <div class="interior-card fade-in">
+            <div class="interior-card interior-card-clickable fade-in" onclick="openLegnaiaModal()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLegnaiaModal();}">
                 <div class="zoom-img">
-                    <img src="render-ristorante.jpg" alt="Ristorante Industriale Milano" class="work-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80'">
+                    <img src="restaurant-legnaia/restaurant-legnaia-cam-02.jpg" alt="Restaurant Legnaia — Toscana" class="work-img" loading="lazy">
                 </div>
                 <div class="interior-content">
-                    <h3>Ristorante Industriale — Milano</h3>
-                    <p data-key="interior1_desc">Ex fabbrica del XIX secolo trasformata in un ristorante da 120 coperti. Mattoni a vista originali, archi in ferro e vetro, sedute in pelle bordeaux. Un dialogo tra storia industriale e design contemporaneo.</p>
+                    <h3 data-key="interior1_title">Restaurant Legnaia — Toscana</h3>
+                    <p data-key="interior1_desc">Riuso adattivo di una legnaia storica (19,96 × 12,20 m, 44 coperti). Mattoni a vista, capriate in legno, isola chef centrale da 3,96 m, portale ad arco in rovere e tavole CAD + 3D.</p>
+                    <span class="interior-cta" data-key="interior1_cta">Apri progetto &amp; tavole →</span>
                 </div>
             </div>
             <div class="interior-card interior-card-clickable fade-in" onclick="openLoftModal()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLoftModal();}">
@@ -1938,6 +1939,164 @@
         <img id="loftLightboxImg" src="atelier-loft/cam1.jpg" alt="Zoomed Plate">
     </div>
 
+    <!-- Restaurant Legnaia Project Details Modal -->
+    <div class="loft-modal-backdrop" id="legnaiaModal" onclick="if(event.target===this) closeLegnaiaModal()" aria-hidden="true">
+        <div class="loft-modal" role="dialog" aria-modal="true" aria-labelledby="legnaiaModalTitle">
+            <div class="loft-modal-header">
+                <div>
+                    <div class="loft-modal-eyebrow" data-key="legnaia_eyebrow">Riuso Adattivo &amp; Interior 3D · 19,96 × 12,20 m · 44 Coperti</div>
+                    <h2 id="legnaiaModalTitle">Restaurant Legnaia — Adaptive Reuse Tuscany</h2>
+                </div>
+                <button class="loft-modal-close" onclick="closeLegnaiaModal()" aria-label="Close">×</button>
+            </div>
+            <div class="loft-modal-body">
+                <div class="loft-plate-tabs" id="legnaiaPlateTabs">
+                    <button class="loft-plate-tab active" data-plate="cam02" onclick="selectLegnaiaPlate('cam02')">CAM 02 · Chef Island</button>
+                    <button class="loft-plate-tab" data-plate="cam04" onclick="selectLegnaiaPlate('cam04')">CAM 04 · Garden &amp; Portal</button>
+                    <button class="loft-plate-tab" data-plate="material" onclick="selectLegnaiaPlate('material')">Material Board</button>
+                    <button class="loft-plate-tab" data-plate="cad-plan" onclick="selectLegnaiaPlate('cad-plan')">A-101 · CAD Plan</button>
+                    <button class="loft-plate-tab" data-plate="graphic-plan" onclick="selectLegnaiaPlate('graphic-plan')">A-102 · Graphic Plan</button>
+                    <button class="loft-plate-tab" data-plate="cad-section" onclick="selectLegnaiaPlate('cad-section')">S2 · CAD Section</button>
+                </div>
+
+                <div class="loft-stage">
+                    <div class="loft-stage-img-wrap" onclick="openLegnaiaLightbox()">
+                        <img id="legnaiaStageImg" src="restaurant-legnaia/restaurant-legnaia-cam-02.jpg" alt="Restaurant Legnaia Plate">
+                    </div>
+                    <div class="loft-stage-meta">
+                        <div>
+                            <div class="loft-stage-title" id="legnaiaStageTitle">CAM 02 · Main Dining Hall &amp; Chef Island</div>
+                            <div class="loft-stage-sub" id="legnaiaStageSub">Vista assiale verso l'isola chef da 3,96 m, i portali in mattoni sulla cucina a vista e le capriate storiche</div>
+                        </div>
+                        <button class="loft-zoom-btn" onclick="openLegnaiaLightbox()" data-key="loft_zoom">Ingrandisci tavola</button>
+                    </div>
+                </div>
+
+                <div class="loft-section-head">
+                    <h3 data-key="legnaia_cam_heading">Viste Principali &amp; Material Board</h3>
+                    <span data-key="legnaia_cam_sub">Tavole allineate alla pianta CAD A-101 (Scala 1:100)</span>
+                </div>
+                <div class="loft-cam-grid">
+                    <div class="loft-cam-card active" data-legnaia-card="cam02" onclick="selectLegnaiaPlate('cam02')">
+                        <img src="restaurant-legnaia/restaurant-legnaia-cam-02.jpg" alt="CAM 02 — Chef Island">
+                        <div class="loft-cam-body">
+                            <div class="loft-cam-top">
+                                <span class="loft-cam-badge">CAM 02</span>
+                                <span class="loft-cam-plate">Main Hall · Axial</span>
+                            </div>
+                            <h4 data-key="legnaia_c1_title">Chef Island &amp; Open Kitchen</h4>
+                            <p data-key="legnaia_c1_desc">Isola centrale da 3,96 m in rovere cannettato e travertino con struttura sospesa in ottone e vetro rigato davanti ai portali in mattoni.</p>
+                            <div class="loft-cam-foot">
+                                <span>16.23m Clear Span</span>
+                                <strong data-key="loft_view_render">Vedi Render</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="loft-cam-card" data-legnaia-card="cam04" onclick="selectLegnaiaPlate('cam04')">
+                        <img src="restaurant-legnaia/restaurant-legnaia-cam-04.jpg" alt="CAM 04 — Garden Windows & Oak Portal">
+                        <div class="loft-cam-body">
+                            <div class="loft-cam-top">
+                                <span class="loft-cam-badge">CAM 04</span>
+                                <span class="loft-cam-plate">West &amp; South Facade</span>
+                            </div>
+                            <h4 data-key="legnaia_c2_title">Arched Garden Windows &amp; Oak Portal</h4>
+                            <p data-key="legnaia_c2_desc">Grandi vetrate ad arco sul giardino toscano con tende a pacchetto in lino e portale ad arco in rovere da 2,0 m verso la reception.</p>
+                            <div class="loft-cam-foot">
+                                <span>11 Tables · 44 Covers</span>
+                                <strong data-key="loft_view_render">Vedi Render</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="loft-cam-card" data-legnaia-card="material" onclick="selectLegnaiaPlate('material')">
+                        <img src="restaurant-legnaia/restaurant-legnaia-material-board.jpg" alt="Material Board">
+                        <div class="loft-cam-body">
+                            <div class="loft-cam-top">
+                                <span class="loft-cam-badge">PALETTE</span>
+                                <span class="loft-cam-plate">Material Board</span>
+                            </div>
+                            <h4 data-key="legnaia_c3_title">Tactile Finish Selection</h4>
+                            <p data-key="legnaia_c3_desc">Mattone toscano di recupero, rovere fumé, travertino levigato, pelle cuoio cognac, ottone spazzolato, ferro brunito e lino naturale.</p>
+                            <div class="loft-cam-foot">
+                                <span>7 Core Finishes</span>
+                                <strong data-key="loft_view_render">Vedi Render</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="loft-specs-grid">
+                    <div>
+                        <div class="loft-section-head">
+                            <h3 data-key="legnaia_sched_heading">Programma Funzionale &amp; Zone (A-101)</h3>
+                        </div>
+                        <div class="loft-panel">
+                            <table class="loft-schedule-table">
+                                <thead>
+                                    <tr>
+                                        <th data-key="loft_th_zone">Zona</th>
+                                        <th data-key="loft_th_dim">Dimensioni</th>
+                                        <th data-key="legnaia_th_cap">Dettagli</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="loft-zone-name">Main Dining Hall</span><span class="loft-zone-sub">South &amp; Center</span></td>
+                                        <td class="loft-mono">16.23m × 7.70m</td>
+                                        <td data-key="legnaia_z1">11 tavoli in rovere (44 coperti), poltroncine in pelle cognac, capriate originali</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="loft-zone-name">Chef Island</span><span class="loft-zone-sub">Centered on Grid D</span></td>
+                                        <td class="loft-mono">3.96m centered</td>
+                                        <td data-key="legnaia_z2">Bancone in rovere cannettato, top in travertino, portabicchieri sospeso in ottone</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="loft-zone-name">Open Kitchen</span><span class="loft-zone-sub">North Bay</span></td>
+                                        <td class="loft-mono">16.30m × 3.50m</td>
+                                        <td data-key="legnaia_z3">Cucina professionale a vista dietro 5 portali in mattoni con persiane nere</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="loft-zone-name">Entrance &amp; Reception</span><span class="loft-zone-sub">Area 5 (West)</span></td>
+                                        <td class="loft-mono">2.84m × 7.70m</td>
+                                        <td data-key="legnaia_z4">Foyer d'ingresso con banco reception e portale ad arco in rovere da 2,0 m</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="loft-zone-name">Restrooms &amp; Lobby</span><span class="loft-zone-sub">North-West</span></td>
+                                        <td class="loft-mono">2.84m × 3.99m</td>
+                                        <td data-key="legnaia_z5">Antibagno con doppio lavabo e 2 servizi igienici separati</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="loft-section-head">
+                            <h3 data-key="legnaia_mat_heading">Materiali &amp; Finiture</h3>
+                        </div>
+                        <div class="loft-panel">
+                            <div class="loft-material-item">
+                                <div class="loft-material-label" data-key="legnaia_m1_lbl">Masonry &amp; Walls</div>
+                                <div class="loft-material-val" data-key="legnaia_m1_val">Mattoni pieni di recupero e muratura scialbata a calce caldo</div>
+                            </div>
+                            <div class="loft-material-item">
+                                <div class="loft-material-label" data-key="legnaia_m2_lbl">Timber &amp; Flooring</div>
+                                <div class="loft-material-val" data-key="legnaia_m2_val">Listoni in rovere europeo naturale, capriate scure e rovere cannettato</div>
+                            </div>
+                            <div class="loft-material-item">
+                                <div class="loft-material-label" data-key="legnaia_m3_lbl">Stone &amp; Seating</div>
+                                <div class="loft-material-val" data-key="legnaia_m3_val">Travertino chiaro poroso levigato e pelle pieno fiore color cuoio cognac</div>
+                            </div>
+                            <div class="loft-material-item">
+                                <div class="loft-material-label" data-key="legnaia_m4_lbl">Metals &amp; Textiles</div>
+                                <div class="loft-material-val" data-key="legnaia_m4_val">Ottone spazzolato, ferro brunito per infissi ad arco e lino naturale grezzo</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer>
         <strong>Rebal Dib</strong>
@@ -1995,7 +2154,30 @@
                 preview: "Vedi anteprima →",
                 interior_title: "Progetti di <span>Interior Design</span>",
                 interior_desc: "Spazi abitativi e commerciali progettati con cura per i dettagli, la luce naturale e la funzionalità.",
-                interior1_desc: "Ex fabbrica del XIX secolo trasformata in un ristorante da 120 coperti. Mattoni a vista originali, archi in ferro e vetro, sedute in pelle bordeaux. Un dialogo tra storia industriale e design contemporaneo.",
+                interior1_title: "Restaurant Legnaia — Toscana",
+                interior1_desc: "Riuso adattivo di una legnaia storica (19,96 × 12,20 m, 44 coperti). Mattoni a vista, capriate in legno, isola chef centrale da 3,96 m, portale ad arco in rovere e tavole CAD + 3D.",
+                interior1_cta: "Apri progetto &amp; tavole →",
+                legnaia_eyebrow: "Riuso Adattivo &amp; Interior 3D · 19,96 × 12,20 m · 44 Coperti",
+                legnaia_cam_heading: "Viste Principali &amp; Material Board",
+                legnaia_cam_sub: "Tavole allineate alla pianta CAD A-101 (Scala 1:100)",
+                legnaia_c1_title: "Chef Island &amp; Open Kitchen",
+                legnaia_c1_desc: "Isola centrale da 3,96 m in rovere cannettato e travertino con struttura sospesa in ottone e vetro rigato davanti ai portali in mattoni.",
+                legnaia_c2_title: "Arched Garden Windows &amp; Oak Portal",
+                legnaia_c2_desc: "Grandi vetrate ad arco sul giardino toscano con tende a pacchetto in lino e portale ad arco in rovere da 2,0 m verso la reception.",
+                legnaia_c3_title: "Tactile Finish Selection",
+                legnaia_c3_desc: "Mattone toscano di recupero, rovere fumé, travertino levigato, pelle cuoio cognac, ottone spazzolato, ferro brunito e lino naturale.",
+                legnaia_sched_heading: "Programma Funzionale &amp; Zone (A-101)",
+                legnaia_th_cap: "Dettagli",
+                legnaia_z1: "11 tavoli in rovere (44 coperti), poltroncine in pelle cognac, capriate originali",
+                legnaia_z2: "Bancone in rovere cannettato, top in travertino, portabicchieri sospeso in ottone",
+                legnaia_z3: "Cucina professionale a vista dietro 5 portali in mattoni con persiane nere",
+                legnaia_z4: "Foyer d'ingresso con banco reception e portale ad arco in rovere da 2,0 m",
+                legnaia_z5: "Antibagno con doppio lavabo e 2 servizi igienici separati",
+                legnaia_mat_heading: "Materiali &amp; Finiture",
+                legnaia_m1_val: "Mattoni pieni di recupero e muratura scialbata a calce caldo",
+                legnaia_m2_val: "Listoni in rovere europeo naturale, capriate scure e rovere cannettato",
+                legnaia_m3_val: "Travertino chiaro poroso levigato e pelle pieno fiore color cuoio cognac",
+                legnaia_m4_val: "Ottone spazzolato, ferro brunito per infissi ad arco e lino naturale grezzo",
                 interior2_title: "Atelier Loft — Small Modern Loft",
                 interior2_desc: "Loft di 79,20 m² (6,00 × 9,00 × 5,20 m) a doppia altezza con soppalco. Cemento a vista, microcemento, cucina in antracite e noce, scala sospesa e tavole CAD + 3D.",
                 interior2_cta: "Apri progetto &amp; tavole →",
@@ -2108,7 +2290,30 @@
                 preview: "Preview →",
                 interior_title: "<span>Interior Design</span> Projects",
                 interior_desc: "Residential and commercial spaces designed with meticulous care for lighting, detail, and functionality.",
-                interior1_desc: "19th-century factory converted into a 120-seat restaurant. Original exposed brick, bespoke steel-and-glass partitions, and burgundy leather banquettes.",
+                interior1_title: "Restaurant Legnaia — Tuscany",
+                interior1_desc: "Adaptive reuse of a historic Tuscan timber barn (19.96 × 12.20 m, 44 covers). Exposed brick, timber trusses, 3.96 m centered chef island, arched oak portal, and CAD + 3D plates.",
+                interior1_cta: "Open project &amp; plates →",
+                legnaia_eyebrow: "Adaptive Reuse &amp; 3D Interiors · 19.96 × 12.20 m · 44 Covers",
+                legnaia_cam_heading: "Key Views &amp; Material Board",
+                legnaia_cam_sub: "Plates aligned to CAD Ground Floor Plan A-101 (Scale 1:100)",
+                legnaia_c1_title: "Chef Island &amp; Open Kitchen",
+                legnaia_c1_desc: "Centered 3.96 m fluted oak and travertine chef island with suspended brass &amp; fluted-glass gantry in front of the brick kitchen portals.",
+                legnaia_c2_title: "Arched Garden Windows &amp; Oak Portal",
+                legnaia_c2_desc: "Full-height arched steel windows opening to the Tuscan garden with linen Roman shades and a 2.0 m arched oak portal to reception.",
+                legnaia_c3_title: "Tactile Finish Selection",
+                legnaia_c3_desc: "Reclaimed Tuscan brick, smoked oak, honed travertine, cognac saddle leather, brushed brass, blackened steel, and natural linen.",
+                legnaia_sched_heading: "Functional Program &amp; Zones (A-101)",
+                legnaia_th_cap: "Details",
+                legnaia_z1: "11 oak tables (44 covers), cognac leather armchairs, exposed timber roof trusses",
+                legnaia_z2: "Fluted oak counter, honed travertine top, suspended brass glass rack",
+                legnaia_z3: "Professional open kitchen behind 5 brick pass-through portals with dark louvers",
+                legnaia_z4: "Entrance foyer with reception desk and 2.0 m arched oak double portal",
+                legnaia_z5: "Shared vanity lobby and 2 separate restrooms",
+                legnaia_mat_heading: "Materials &amp; Finishes",
+                legnaia_m1_val: "Reclaimed solid Tuscan brick and warm limewashed brick masonry",
+                legnaia_m2_val: "Wide-plank European oak flooring, dark roof trusses, and fluted oak millwork",
+                legnaia_m3_val: "Honed porous light travertine and full-grain cognac saddle leather",
+                legnaia_m4_val: "Brushed brass hardware, blackened steel arched glazing, and raw natural linen",
                 interior2_title: "Atelier Loft — Small Modern Loft",
                 interior2_desc: "79.20 m² double-height loft (6.00 × 9.00 × 5.20 m) with mezzanine. Board-formed concrete, micro-cement, charcoal & walnut kitchen, floating stair, and CAD + 3D sheets.",
                 interior2_cta: "Open project &amp; plates →",
@@ -2325,9 +2530,91 @@
                     closeLoftLightbox();
                 } else if (document.getElementById('loftModal').classList.contains('open')) {
                     closeLoftModal();
+                } else if (document.getElementById('legnaiaModal').classList.contains('open')) {
+                    closeLegnaiaModal();
                 }
             }
         });
+
+        // Restaurant Legnaia Modal & Plate Switcher
+        const legnaiaPlates = {
+            'cam02': {
+                src: 'restaurant-legnaia/restaurant-legnaia-cam-02.jpg',
+                title: 'CAM 02 · Main Dining Hall & Chef Island',
+                sub_it: "Vista assiale verso l'isola chef da 3,96 m, i portali in mattoni sulla cucina a vista e le capriate storiche",
+                sub_en: 'Axial view toward the 3.96m centered chef island, brick open-kitchen portals, and historic timber trusses'
+            },
+            'cam04': {
+                src: 'restaurant-legnaia/restaurant-legnaia-cam-04.jpg',
+                title: 'CAM 04 · Arched Garden Windows & Oak Portal',
+                sub_it: 'Vetrate ad arco sul giardino con tende in lino e portale ad arco in rovere da 2,0 m',
+                sub_en: 'Arched steel garden windows with linen Roman shades and 2.0m arched oak double portal'
+            },
+            'material': {
+                src: 'restaurant-legnaia/restaurant-legnaia-material-board.jpg',
+                title: 'Material & Finish Board · Restaurant Legnaia',
+                sub_it: 'Mattone toscano, rovere, travertino, cuoio cognac, ottone spazzolato, ferro brunito e lino',
+                sub_en: 'Tuscan brick, smoked oak, honed travertine, cognac leather, brushed brass, blackened steel, and linen'
+            },
+            'cad-plan': {
+                src: 'restaurant-legnaia/restaurant-legnaia-plan-cad-1-100.png',
+                title: 'Drawing A-101 · Ground Floor Plan (CAD 1:100)',
+                sub_it: 'Pianta tecnica 19,96 × 12,20 m · 11 tavoli (44 coperti), Area 5, cucina e sezioni S1/S2',
+                sub_en: 'Technical plan 19.96 × 12.20 m · 11 oak tables (44 covers), Area 5 foyer, kitchen, and S1/S2 cuts'
+            },
+            'graphic-plan': {
+                src: 'restaurant-legnaia/restaurant-legnaia-plan-graphic-1-100.png',
+                title: 'Drawing A-102 · Graphic Presentation Plan (1:100)',
+                sub_it: 'Tavola grafica a colori con finiture dei pavimenti, tavoli e distribuzione funzionale',
+                sub_en: 'Rendered presentation plan showing timber flooring, seating layout, and functional zoning'
+            },
+            'cad-section': {
+                src: 'restaurant-legnaia/restaurant-legnaia-section-2-cad.png',
+                title: 'Section S2 · Longitudinal Architectural Section (CAD)',
+                sub_it: 'Sezione longitudinale con capriate a vista, portale ad arco in rovere e prospetto cucina',
+                sub_en: 'Longitudinal CAD section showing exposed timber trusses, arched oak portal, and kitchen elevation'
+            }
+        };
+
+        let currentLegnaiaPlate = 'cam02';
+
+        function selectLegnaiaPlate(plateId) {
+            const plate = legnaiaPlates[plateId];
+            if (!plate) return;
+            currentLegnaiaPlate = plateId;
+            document.getElementById('legnaiaStageImg').src = plate.src;
+            document.getElementById('legnaiaStageImg').alt = plate.title;
+            document.getElementById('legnaiaStageTitle').textContent = plate.title;
+            document.getElementById('legnaiaStageSub').textContent = currentLang === 'en' ? plate.sub_en : plate.sub_it;
+
+            document.querySelectorAll('#legnaiaPlateTabs .loft-plate-tab').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.plate === plateId);
+            });
+            document.querySelectorAll('[data-legnaia-card]').forEach(card => {
+                card.classList.toggle('active', card.dataset.legnaiaCard === plateId);
+            });
+        }
+
+        function openLegnaiaModal() {
+            const modal = document.getElementById('legnaiaModal');
+            selectLegnaiaPlate(currentLegnaiaPlate);
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLegnaiaModal() {
+            const modal = document.getElementById('legnaiaModal');
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        function openLegnaiaLightbox() {
+            const lb = document.getElementById('loftLightbox');
+            document.getElementById('loftLightboxImg').src = document.getElementById('legnaiaStageImg').src;
+            lb.classList.add('open');
+        }
     </script>
 </body>
 </html>
