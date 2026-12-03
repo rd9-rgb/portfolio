@@ -473,9 +473,18 @@
 
         /* Templates Section */
         .templates-section {
-            background: var(--cream);
+            background: var(--charcoal);
+            color: var(--white);
             padding: 6.5rem 5%;
             max-width: 100%;
+        }
+
+        .templates-section .section-header h2 {
+            color: var(--white);
+        }
+
+        .templates-section .section-header p {
+            color: rgba(255,255,255,0.65);
         }
 
         .templates-grid {
@@ -487,19 +496,19 @@
         }
 
         .template-card {
-            background: var(--white);
+            background: var(--charcoal-card);
             border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.04);
             transition: var(--transition);
-            border: 1px solid var(--light-gray);
+            border: 1px solid rgba(255,255,255,0.06);
             display: flex;
             flex-direction: column;
         }
 
         .template-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+            border-color: rgba(192, 108, 79, 0.4);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
         }
 
         .template-preview {
@@ -525,11 +534,11 @@
         .template-content h3 {
             font-size: 1.35rem;
             margin: 0.8rem 0 0.5rem;
-            color: var(--charcoal);
+            color: var(--white);
         }
 
         .template-content p {
-            color: var(--muted);
+            color: rgba(255,255,255,0.65);
             font-size: 0.9rem;
             margin-bottom: 1.5rem;
             flex-grow: 1;
@@ -539,29 +548,29 @@
             align-self: flex-start;
             display: inline-block;
             padding: 0.3rem 0.8rem;
-            background: var(--light-gray);
+            background: rgba(255,255,255,0.1);
             border-radius: 20px;
             font-size: 0.75rem;
             font-weight: 600;
-            color: var(--charcoal);
+            color: var(--white);
             text-transform: uppercase;
             letter-spacing: 1px;
         }
 
         /* Interior Design Section */
         .interior-section {
-            background: var(--charcoal);
-            color: var(--white);
+            background: var(--cream);
+            color: var(--charcoal);
             padding: 6.5rem 5%;
             max-width: 100%;
         }
 
         .interior-section .section-header h2 {
-            color: var(--white);
+            color: var(--charcoal);
         }
 
         .interior-section .section-header p {
-            color: rgba(255,255,255,0.65);
+            color: var(--muted);
         }
 
         .interior-grid {
@@ -573,17 +582,17 @@
         }
 
         .interior-card {
-            background: var(--charcoal-card);
+            background: var(--white);
             border-radius: 16px;
             overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.04);
             transition: var(--transition);
-            border: 1px solid rgba(255,255,255,0.06);
+            border: 1px solid var(--light-gray);
         }
 
         .interior-card:hover {
             transform: translateY(-8px);
-            border-color: rgba(192, 108, 79, 0.4);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
         }
 
         .interior-content {
@@ -593,12 +602,12 @@
         .interior-content h3 {
             font-size: 1.4rem;
             margin-bottom: 0.75rem;
-            color: var(--white);
+            color: var(--charcoal);
             font-family: 'Playfair Display', serif;
         }
 
         .interior-content p {
-            color: rgba(255,255,255,0.65);
+            color: var(--muted);
             font-size: 0.92rem;
             line-height: 1.65;
         }
@@ -982,6 +991,450 @@
                 font-size: 2.2rem;
             }
         }
+
+        /* Atelier Loft Clickable Card & Project Modal */
+        .interior-card-clickable {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .interior-card-clickable .interior-content {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .interior-card-clickable .interior-content p {
+            flex-grow: 1;
+            margin-bottom: 1.25rem;
+        }
+
+        .interior-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--terracotta);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: gap 0.25s ease;
+        }
+
+        .interior-card-clickable:hover .interior-cta {
+            gap: 0.75rem;
+        }
+
+        .loft-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(18, 18, 18, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .loft-modal-backdrop.open {
+            display: flex;
+        }
+
+        .loft-modal {
+            background: var(--cream);
+            color: var(--charcoal);
+            width: 100%;
+            max-width: 1220px;
+            max-height: 92vh;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+            border: 1px solid var(--light-gray);
+        }
+
+        .loft-modal-header {
+            background: var(--white);
+            padding: 1.25rem 2rem;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .loft-modal-eyebrow {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            margin-bottom: 0.2rem;
+        }
+
+        .loft-modal-header h2 {
+            font-size: 1.6rem;
+            color: var(--charcoal);
+            line-height: 1.2;
+        }
+
+        .loft-modal-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--light-gray);
+            background: var(--cream);
+            color: var(--charcoal);
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .loft-modal-close:hover {
+            background: var(--charcoal);
+            color: var(--white);
+        }
+
+        .loft-modal-body {
+            overflow-y: auto;
+            padding: 1.75rem 2rem 2.5rem;
+        }
+
+        .loft-plate-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .loft-plate-tab {
+            padding: 0.5rem 0.95rem;
+            border-radius: 999px;
+            border: 1px solid var(--light-gray);
+            background: var(--white);
+            color: var(--charcoal);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .loft-plate-tab:hover {
+            border-color: var(--terracotta);
+        }
+
+        .loft-plate-tab.active {
+            background: var(--charcoal);
+            color: var(--white);
+            border-color: var(--charcoal);
+        }
+
+        .loft-stage {
+            background: var(--white);
+            border: 1px solid var(--light-gray);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .loft-stage-img-wrap {
+            background: #141414;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-height: 58vh;
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+
+        .loft-stage-img-wrap img {
+            width: 100%;
+            max-height: 58vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .loft-stage-meta {
+            padding: 1rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .loft-stage-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .loft-stage-sub {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .loft-zoom-btn {
+            padding: 0.45rem 0.9rem;
+            border-radius: 6px;
+            border: 1px solid var(--light-gray);
+            background: var(--cream);
+            color: var(--charcoal);
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .loft-zoom-btn:hover {
+            border-color: var(--terracotta);
+            color: var(--terracotta);
+        }
+
+        .loft-section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .loft-section-head h3 {
+            font-size: 1.35rem;
+            color: var(--charcoal);
+        }
+
+        .loft-section-head span {
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-family: monospace;
+        }
+
+        .loft-cam-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 2.25rem;
+        }
+
+        .loft-cam-card {
+            background: var(--white);
+            border: 1px solid var(--light-gray);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .loft-cam-card:hover,
+        .loft-cam-card.active {
+            border-color: var(--charcoal);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        .loft-cam-card img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
+        }
+
+        .loft-cam-body {
+            padding: 1rem 1.1rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .loft-cam-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.72rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .loft-cam-badge {
+            color: var(--terracotta);
+            font-weight: 700;
+            letter-spacing: 0.8px;
+        }
+
+        .loft-cam-plate {
+            color: var(--muted);
+            font-family: monospace;
+        }
+
+        .loft-cam-body h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--charcoal);
+        }
+
+        .loft-cam-body p {
+            font-size: 0.82rem;
+            color: var(--muted);
+            line-height: 1.5;
+            flex-grow: 1;
+            margin-bottom: 0.8rem;
+        }
+
+        .loft-cam-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 0.65rem;
+            border-top: 1px solid var(--light-gray);
+            font-size: 0.75rem;
+        }
+
+        .loft-cam-foot span {
+            color: var(--muted);
+            font-family: monospace;
+        }
+
+        .loft-cam-foot strong {
+            color: var(--charcoal);
+        }
+
+        .loft-specs-grid {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .loft-panel {
+            background: var(--white);
+            border: 1px solid var(--light-gray);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .loft-schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+
+        .loft-schedule-table th {
+            text-align: left;
+            padding: 0.8rem 0.95rem;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--muted);
+            border-bottom: 1px solid var(--light-gray);
+            background: #FCFBF9;
+        }
+
+        .loft-schedule-table td {
+            padding: 0.85rem 0.95rem;
+            border-bottom: 1px solid var(--light-gray);
+            vertical-align: top;
+            line-height: 1.45;
+        }
+
+        .loft-schedule-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .loft-zone-name {
+            font-weight: 600;
+            color: var(--charcoal);
+            display: block;
+        }
+
+        .loft-zone-sub {
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        .loft-mono {
+            font-family: monospace;
+            font-size: 0.78rem;
+            white-space: nowrap;
+        }
+
+        .loft-material-item {
+            padding: 0.9rem 1.15rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .loft-material-item:last-child {
+            border-bottom: none;
+        }
+
+        .loft-material-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .loft-material-val {
+            font-size: 0.86rem;
+            color: var(--charcoal);
+            line-height: 1.5;
+        }
+
+        .loft-lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 2100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            cursor: zoom-out;
+        }
+
+        .loft-lightbox.open {
+            display: flex;
+        }
+
+        .loft-lightbox img {
+            max-width: 96vw;
+            max-height: 92vh;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 900px) {
+            .loft-cam-grid,
+            .loft-specs-grid {
+                grid-template-columns: 1fr;
+            }
+            .loft-modal-header,
+            .loft-modal-body {
+                padding-left: 1.2rem;
+                padding-right: 1.2rem;
+            }
+            .loft-schedule-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
     </style>
 </head>
 <body>
@@ -993,8 +1446,8 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="#about" data-key="nav_about">Chi Sono</a></li>
                 <li><a href="#works" data-key="nav_works">Progetti Web</a></li>
-                <li><a href="#templates" data-key="nav_templates">Templates</a></li>
                 <li><a href="#interior" data-key="nav_interior">Interni</a></li>
+                <li><a href="#templates" data-key="nav_templates">Templates</a></li>
                 <li><a href="#servizi" data-key="nav_services">Servizi</a></li>
                 <li><a href="#contatti" data-key="nav_contact">Contatti</a></li>
             </ul>
@@ -1117,6 +1570,44 @@
         </div>
     </section>
 
+    <!-- Interior Design Section -->
+    <section class="interior-section" id="interior">
+        <div class="section-header fade-in">
+            <h2 data-key="interior_title">Progetti di <span>Interior Design</span></h2>
+            <p data-key="interior_desc">Spazi abitativi e commerciali progettati con cura per i dettagli, la luce naturale e la funzionalità.</p>
+        </div>
+        <div class="interior-grid">
+            <div class="interior-card fade-in">
+                <div class="zoom-img">
+                    <img src="render-ristorante.jpg" alt="Ristorante Industriale Milano" class="work-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80'">
+                </div>
+                <div class="interior-content">
+                    <h3>Ristorante Industriale — Milano</h3>
+                    <p data-key="interior1_desc">Ex fabbrica del XIX secolo trasformata in un ristorante da 120 coperti. Mattoni a vista originali, archi in ferro e vetro, sedute in pelle bordeaux. Un dialogo tra storia industriale e design contemporaneo.</p>
+                </div>
+            </div>
+            <div class="interior-card interior-card-clickable fade-in" onclick="openLoftModal()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLoftModal();}">
+                <div class="zoom-img">
+                    <img src="atelier-loft/cam2.jpg" alt="Atelier Loft — Progetto Architettonico e 3D" class="work-img" loading="lazy">
+                </div>
+                <div class="interior-content">
+                    <h3 data-key="interior2_title">Atelier Loft — Small Modern Loft</h3>
+                    <p data-key="interior2_desc">Loft di 79,20 m² (6,00 × 9,00 × 5,20 m) a doppia altezza con soppalco. Cemento a vista, microcemento, cucina in antracite e noce, scala sospesa e tavole CAD + 3D.</p>
+                    <span class="interior-cta" data-key="interior2_cta">Apri progetto &amp; tavole →</span>
+                </div>
+            </div>
+            <div class="interior-card fade-in">
+                <div class="zoom-img">
+                    <img src="render-penthouse.jpg" alt="Penthouse Torino" class="work-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80'">
+                </div>
+                <div class="interior-content">
+                    <h3>Penthouse con Cortile — Torino</h3>
+                    <p data-key="interior3_desc">Residenza esclusiva con cortile interno e ulivo secolare. Boiserie in essenza scura, marmo levigato e vetrate cielo-terra affacciate sulla piscina privata.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Templates & Print Section -->
     <section class="templates-section fade-in" id="templates">
         <div class="section-header">
@@ -1154,43 +1645,6 @@
                     <span class="template-tag" data-key="tag_soon">In arrivo</span>
                     <h3 data-key="template3_title">Altri Template</h3>
                     <p data-key="template3_desc">Brochure aziendali, menu per cocktail bar, flyer promozionali e materiale coordinato per eventi.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Interior Design Section -->
-    <section class="interior-section" id="interior">
-        <div class="section-header fade-in">
-            <h2 data-key="interior_title">Progetti di <span>Interior Design</span></h2>
-            <p data-key="interior_desc">Spazi abitativi e commerciali progettati con cura per i dettagli, la luce naturale e la funzionalità.</p>
-        </div>
-        <div class="interior-grid">
-            <div class="interior-card fade-in">
-                <div class="zoom-img">
-                    <img src="render-ristorante.jpg" alt="Ristorante Industriale Milano" class="work-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80'">
-                </div>
-                <div class="interior-content">
-                    <h3>Ristorante Industriale — Milano</h3>
-                    <p data-key="interior1_desc">Ex fabbrica del XIX secolo trasformata in un ristorante da 120 coperti. Mattoni a vista originali, archi in ferro e vetro, sedute in pelle bordeaux. Un dialogo tra storia industriale e design contemporaneo.</p>
-                </div>
-            </div>
-            <div class="interior-card fade-in">
-                <div class="zoom-img">
-                    <img src="render-appartamento.jpg" alt="Appartamento Panoramico Roma" class="work-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80'">
-                </div>
-                <div class="interior-content">
-                    <h3>Appartamento Panoramico — Roma</h3>
-                    <p data-key="interior2_desc">Open space di 110mq con vista città a 360°. Isola cucina in rovere naturale, palette neutra e ampie vetrate studiate per valorizzare l'illuminazione naturale.</p>
-                </div>
-            </div>
-            <div class="interior-card fade-in">
-                <div class="zoom-img">
-                    <img src="render-penthouse.jpg" alt="Penthouse Torino" class="work-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80'">
-                </div>
-                <div class="interior-content">
-                    <h3>Penthouse con Cortile — Torino</h3>
-                    <p data-key="interior3_desc">Residenza esclusiva con cortile interno e ulivo secolare. Boiserie in essenza scura, marmo levigato e vetrate cielo-terra affacciate sulla piscina privata.</p>
                 </div>
             </div>
         </div>
@@ -1311,6 +1765,179 @@
         </div>
     </section>
 
+    <!-- Atelier Loft Project Details Modal -->
+    <div class="loft-modal-backdrop" id="loftModal" onclick="if(event.target===this) closeLoftModal()" aria-hidden="true">
+        <div class="loft-modal" role="dialog" aria-modal="true" aria-labelledby="loftModalTitle">
+            <div class="loft-modal-header">
+                <div>
+                    <div class="loft-modal-eyebrow" data-key="loft_eyebrow">Progetto Architettonico &amp; 3D · 79,20 m² · 6,00 × 9,00 × 5,20 m</div>
+                    <h2 id="loftModalTitle">Atelier Loft — Small Modern Loft</h2>
+                </div>
+                <button class="loft-modal-close" onclick="closeLoftModal()" aria-label="Close">×</button>
+            </div>
+            <div class="loft-modal-body">
+                <div class="loft-plate-tabs" id="loftPlateTabs">
+                    <button class="loft-plate-tab active" data-plate="cam1" onclick="selectLoftPlate('cam1')">A-301 · CAM 1</button>
+                    <button class="loft-plate-tab" data-plate="cam2" onclick="selectLoftPlate('cam2')">A-302 · CAM 2</button>
+                    <button class="loft-plate-tab" data-plate="cam3" onclick="selectLoftPlate('cam3')">A-303 · CAM 3</button>
+                    <button class="loft-plate-tab" data-plate="cad-plan" onclick="selectLoftPlate('cad-plan')">A-101 · CAD Plan</button>
+                    <button class="loft-plate-tab" data-plate="graphic-plan" onclick="selectLoftPlate('graphic-plan')">A-102 · Graphic Plan</button>
+                    <button class="loft-plate-tab" data-plate="cad-section" onclick="selectLoftPlate('cad-section')">A-201 · CAD Section</button>
+                    <button class="loft-plate-tab" data-plate="graphic-section" onclick="selectLoftPlate('graphic-section')">A-202 · Graphic Section</button>
+                </div>
+
+                <div class="loft-stage">
+                    <div class="loft-stage-img-wrap" onclick="openLoftLightbox()">
+                        <img id="loftStageImg" src="atelier-loft/cam1.jpg" alt="Atelier Loft Plate">
+                    </div>
+                    <div class="loft-stage-meta">
+                        <div>
+                            <div class="loft-stage-title" id="loftStageTitle">Plate A-301 · CAM 1 — South-Central Kitchen / Bath Threshold</div>
+                            <div class="loft-stage-sub" id="loftStageSub">+1.50m AFF · Vista diagonale Nord-Est verso zona pranzo, living e vetrata da 5,20 m</div>
+                        </div>
+                        <button class="loft-zoom-btn" onclick="openLoftLightbox()" data-key="loft_zoom">Ingrandisci tavola</button>
+                    </div>
+                </div>
+
+                <div class="loft-section-head">
+                    <h3 data-key="loft_cam_heading">Viste Camera &amp; Continuità dei Render</h3>
+                    <span data-key="loft_cam_sub">Tutte e tre le tavole (A-301 · A-302 · A-303) allineate alla tavola CAD A-101</span>
+                </div>
+                <div class="loft-cam-grid">
+                    <div class="loft-cam-card active" data-cam-card="cam1" onclick="selectLoftPlate('cam1')">
+                        <img src="atelier-loft/cam1.jpg" alt="CAM 1 — Plate A-301">
+                        <div class="loft-cam-body">
+                            <div class="loft-cam-top">
+                                <span class="loft-cam-badge">CAM 1</span>
+                                <span class="loft-cam-plate">PLATE A-301 · Ground Floor</span>
+                            </div>
+                            <h4 data-key="loft_c1_title">South-Central Kitchen / Bath Threshold</h4>
+                            <p data-key="loft_c1_desc">Vista dalla soglia cucina/bagno in direzione Nord-Est attraverso il tavolo pranzo, divano bouclé, parete TV in cemento a vista e vetrata Nord da 5,2 m.</p>
+                            <div class="loft-cam-foot">
+                                <span>+1.50m AFF</span>
+                                <strong data-key="loft_view_render">Vedi Render</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="loft-cam-card" data-cam-card="cam2" onclick="selectLoftPlate('cam2')">
+                        <img src="atelier-loft/cam2.jpg" alt="CAM 2 — Plate A-302">
+                        <div class="loft-cam-body">
+                            <div class="loft-cam-top">
+                                <span class="loft-cam-badge">CAM 2</span>
+                                <span class="loft-cam-plate">PLATE A-302 · Ground Floor</span>
+                            </div>
+                            <h4 data-key="loft_c2_title">North-East Curtain Wall Corner</h4>
+                            <p data-key="loft_c2_desc">Vista dall'angolo vetrato Nord-Est verso Sud-Ovest: scala sospesa, cucina Sud-Est, volume bagno in rovere cannettato e soppalco in vetro.</p>
+                            <div class="loft-cam-foot">
+                                <span>+1.50m AFF</span>
+                                <strong data-key="loft_view_render">Vedi Render</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="loft-cam-card" data-cam-card="cam3" onclick="selectLoftPlate('cam3')">
+                        <img src="atelier-loft/cam3.jpg" alt="CAM 3 — Plate A-303">
+                        <div class="loft-cam-body">
+                            <div class="loft-cam-top">
+                                <span class="loft-cam-badge">CAM 3</span>
+                                <span class="loft-cam-plate">PLATE A-303 · Mezzanine</span>
+                            </div>
+                            <h4 data-key="loft_c3_title">Mezzanine Bedroom Overlook</h4>
+                            <p data-key="loft_c3_desc">Affaccio dal soppalco (+2.70m FFL) verso Nord oltre la balaustra in vetro extrachiaro sulla zona living a doppia altezza.</p>
+                            <div class="loft-cam-foot">
+                                <span>+4.15m AFF (+2.70m FFL)</span>
+                                <strong data-key="loft_view_render">Vedi Render</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="loft-specs-grid">
+                    <div>
+                        <div class="loft-section-head">
+                            <h3 data-key="loft_sched_heading">Abaco Superfici &amp; Zone</h3>
+                        </div>
+                        <div class="loft-panel">
+                            <table class="loft-schedule-table">
+                                <thead>
+                                    <tr>
+                                        <th data-key="loft_th_zone">Zona</th>
+                                        <th data-key="loft_th_dim">Dimensioni</th>
+                                        <th data-key="loft_th_height">Altezza Utile</th>
+                                        <th data-key="loft_th_fix">Arredi Principali</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="loft-zone-name">Living Area</span><span class="loft-zone-sub">Ground Floor (North)</span></td>
+                                        <td class="loft-mono">6.00m × 4.80m</td>
+                                        <td class="loft-mono">5.20m Double-Height</td>
+                                        <td data-key="loft_z1_fix">Divano modulare bouclé, tavolino in travertino, poltrona cognac, tappeto in lana, mobile TV sospeso in noce</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="loft-zone-name">Dining</span><span class="loft-zone-sub">Ground Floor (Center-Right)</span></td>
+                                        <td class="loft-mono">3.20m × 2.50m</td>
+                                        <td class="loft-mono">2.50m – 5.20m</td>
+                                        <td data-key="loft_z2_fix">Tavolo rotondo Ø1.20m in rovere fumé con 4 sedie nere in legno curvato e pelle</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="loft-zone-name">Kitchen &amp; Closet</span><span class="loft-zone-sub">Ground Floor (South-East)</span></td>
+                                        <td class="loft-mono">3.05m × 0.65m</td>
+                                        <td class="loft-mono">2.50m clear</td>
+                                        <td data-key="loft_z3_fix">Colonna dispensa/armadio antracite opaco, basi antracite, pensili in noce, top in quarzo bianco, induzione e lavello sottotop</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="loft-zone-name">Bath</span><span class="loft-zone-sub">Ground Floor (South-West)</span></td>
+                                        <td class="loft-mono">2.20m × 1.80m</td>
+                                        <td class="loft-mono">2.50m clear</td>
+                                        <td data-key="loft_z4_fix">Rivestimento esterno in rovere scuro cannettato, porta filo muro sotto scala, doccia walk-in, sanitari sospesi</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="loft-zone-name">Mezzanine Bedroom</span><span class="loft-zone-sub">Mezzanine (+2.70m FFL)</span></td>
+                                        <td class="loft-mono">6.00m × 4.20m</td>
+                                        <td class="loft-mono">2.50m clear</td>
+                                        <td data-key="loft_z5_fix">Letto matrimoniale in noce, doppie applique nere, armadiature a filo muro, scrivania sulla balaustra in vetro</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="loft-section-head">
+                            <h3 data-key="loft_mat_heading">Material &amp; Lighting Lock</h3>
+                        </div>
+                        <div class="loft-panel">
+                            <div class="loft-material-item">
+                                <div class="loft-material-label" data-key="loft_m1_lbl">Ground Floor</div>
+                                <div class="loft-material-val" data-key="loft_m1_val">Microcemento / cemento levigato satinato grigio chiaro caldo</div>
+                            </div>
+                            <div class="loft-material-item">
+                                <div class="loft-material-label" data-key="loft_m2_lbl">Mezzanine Floor</div>
+                                <div class="loft-material-val" data-key="loft_m2_val">Parquet a listoni larghi in rovere naturale europeo opaco</div>
+                            </div>
+                            <div class="loft-material-item">
+                                <div class="loft-material-label" data-key="loft_m3_lbl">Walls &amp; Accent</div>
+                                <div class="loft-material-val" data-key="loft_m3_val">Intonaco liscio bianco caldo; parete Est d'accento in cemento a vista cassero-tavole</div>
+                            </div>
+                            <div class="loft-material-item">
+                                <div class="loft-material-label" data-key="loft_m4_lbl">Ceiling &amp; Glazing</div>
+                                <div class="loft-material-val" data-key="loft_m4_val">Soffitto acustico bianco con binari magnetici neri; vetrata Nord alta 5,20 m con profili neri</div>
+                            </div>
+                            <div class="loft-material-item">
+                                <div class="loft-material-label" data-key="loft_m5_lbl">Lighting</div>
+                                <div class="loft-material-val" data-key="loft_m5_val">Luce naturale diffusa da Nord + gole LED lineari indirette 2700K su soppalco, gradini e pensili</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="loft-lightbox" id="loftLightbox" onclick="closeLoftLightbox()">
+        <img id="loftLightboxImg" src="atelier-loft/cam1.jpg" alt="Zoomed Plate">
+    </div>
+
     <!-- Footer -->
     <footer>
         <strong>Rebal Dib</strong>
@@ -1369,8 +1996,34 @@
                 interior_title: "Progetti di <span>Interior Design</span>",
                 interior_desc: "Spazi abitativi e commerciali progettati con cura per i dettagli, la luce naturale e la funzionalità.",
                 interior1_desc: "Ex fabbrica del XIX secolo trasformata in un ristorante da 120 coperti. Mattoni a vista originali, archi in ferro e vetro, sedute in pelle bordeaux. Un dialogo tra storia industriale e design contemporaneo.",
-                interior2_desc: "Open space di 110mq con vista città a 360°. Isola cucina in rovere naturale, palette neutra e ampie vetrate studiate per valorizzare l'illuminazione naturale.",
+                interior2_title: "Atelier Loft — Small Modern Loft",
+                interior2_desc: "Loft di 79,20 m² (6,00 × 9,00 × 5,20 m) a doppia altezza con soppalco. Cemento a vista, microcemento, cucina in antracite e noce, scala sospesa e tavole CAD + 3D.",
+                interior2_cta: "Apri progetto &amp; tavole →",
                 interior3_desc: "Residenza esclusiva con cortile interno e ulivo secolare. Boiserie in essenza scura, marmo levigato e vetrate cielo-terra affacciate sulla piscina privata.",
+                loft_eyebrow: "Progetto Architettonico &amp; 3D · 79,20 m² · 6,00 × 9,00 × 5,20 m",
+                loft_zoom: "Ingrandisci tavola",
+                loft_cam_heading: "Viste Camera &amp; Continuità dei Render",
+                loft_cam_sub: "Tutte e tre le tavole (A-301 · A-302 · A-303) allineate alla tavola CAD A-101",
+                loft_c1_desc: "Vista dalla soglia cucina/bagno in direzione Nord-Est attraverso il tavolo pranzo, divano bouclé, parete TV in cemento a vista e vetrata Nord da 5,2 m.",
+                loft_c2_desc: "Vista dall'angolo vetrato Nord-Est verso Sud-Ovest: scala sospesa, cucina Sud-Est, volume bagno in rovere cannettato e soppalco in vetro.",
+                loft_c3_desc: "Affaccio dal soppalco (+2.70m FFL) verso Nord oltre la balaustra in vetro extrachiaro sulla zona living a doppia altezza.",
+                loft_view_render: "Vedi Render",
+                loft_sched_heading: "Abaco Superfici &amp; Zone",
+                loft_th_zone: "Zona",
+                loft_th_dim: "Dimensioni",
+                loft_th_height: "Altezza Utile",
+                loft_th_fix: "Arredi Principali",
+                loft_z1_fix: "Divano modulare bouclé, tavolino in travertino, poltrona cognac, tappeto in lana, mobile TV sospeso in noce",
+                loft_z2_fix: "Tavolo rotondo Ø1.20m in rovere fumé con 4 sedie nere in legno curvato e pelle",
+                loft_z3_fix: "Colonna dispensa/armadio antracite opaco, basi antracite, pensili in noce, top in quarzo bianco, induzione e lavello sottotop",
+                loft_z4_fix: "Rivestimento esterno in rovere scuro cannettato, porta filo muro sotto scala, doccia walk-in, sanitari sospesi",
+                loft_z5_fix: "Letto matrimoniale in noce, doppie applique nere, armadiature a filo muro, scrivania sulla balaustra in vetro",
+                loft_mat_heading: "Material &amp; Lighting Lock",
+                loft_m1_val: "Microcemento / cemento levigato satinato grigio chiaro caldo",
+                loft_m2_val: "Parquet a listoni larghi in rovere naturale europeo opaco",
+                loft_m3_val: "Intonaco liscio bianco caldo; parete Est d'accento in cemento a vista cassero-tavole",
+                loft_m4_val: "Soffitto acustico bianco con binari magnetici neri; vetrata Nord alta 5,20 m con profili neri",
+                loft_m5_val: "Luce naturale diffusa da Nord + gole LED lineari indirette 2700K su soppalco, gradini e pensili",
                 services_title: "Servizi & Competenze",
                 services_desc: "Soluzioni di design coordinate per dare valore alla tua presenza online e ai tuoi ambienti reali.",
                 s1_badge: "Digital Experience",
@@ -1456,8 +2109,34 @@
                 interior_title: "<span>Interior Design</span> Projects",
                 interior_desc: "Residential and commercial spaces designed with meticulous care for lighting, detail, and functionality.",
                 interior1_desc: "19th-century factory converted into a 120-seat restaurant. Original exposed brick, bespoke steel-and-glass partitions, and burgundy leather banquettes.",
-                interior2_desc: "110 sqm open-plan penthouse with panoramic city views. Natural oak island, neutral palette, and floor-to-ceiling windows maximizing daylight.",
+                interior2_title: "Atelier Loft — Small Modern Loft",
+                interior2_desc: "79.20 m² double-height loft (6.00 × 9.00 × 5.20 m) with mezzanine. Board-formed concrete, micro-cement, charcoal & walnut kitchen, floating stair, and CAD + 3D sheets.",
+                interior2_cta: "Open project &amp; plates →",
                 interior3_desc: "Exclusive residence with central courtyard and ancient olive tree. Dark timber boiserie, polished marble, and glass facades opening to a private pool.",
+                loft_eyebrow: "Architectural &amp; 3D Project · 79.20 m² · 6.00 × 9.00 × 5.20 m",
+                loft_zoom: "Zoom plate",
+                loft_cam_heading: "Camera Views &amp; Render Continuity",
+                loft_cam_sub: "All three architectural plates (A-301 · A-302 · A-303) aligned to CAD Sheet A-101",
+                loft_c1_desc: "Standing near the South-Central kitchen/bath threshold looking diagonally North-East across the Dining Table, Boucle Sofa, East Concrete Media Wall, and 5.2m North Curtain Wall.",
+                loft_c2_desc: "Standing near the North-East window corner looking diagonally South-West toward the Staircase, South-East Kitchen, seamless fluted oak Bathroom volume, and Mezzanine glass overlook above.",
+                loft_c3_desc: "Standing on the Mezzanine Bedroom level looking North over the glass balustrade down into the double-height Living Area and tall North window wall.",
+                loft_view_render: "View Render",
+                loft_sched_heading: "Architectural Area &amp; Zone Schedule",
+                loft_th_zone: "Zone",
+                loft_th_dim: "Dimensions",
+                loft_th_height: "Clear Height",
+                loft_th_fix: "Primary Fixtures &amp; Furnishing",
+                loft_z1_fix: "Boucle modular sofa, travertine coffee table, cognac chair, wool rug, recessed walnut media console &amp; TV",
+                loft_z2_fix: "Ø1.20m round smoked-oak dining table with 4 black bentwood/leather chairs",
+                loft_z3_fix: "Tall matte charcoal closet/pantry tower, matte charcoal lowers, walnut uppers, white quartz counter, induction cooktop, undermount sink, tall fridge",
+                loft_z4_fix: "Flush against South wall; fluted dark oak exterior, concealed West door under stair landing, NE walk-in shower, NW wall-hung WC, East floating vanity",
+                loft_z5_fix: "Walnut platform queen bed, twin black sconces, West flush wardrobes, desk at frameless glass balustrade",
+                loft_mat_heading: "Material &amp; Lighting Lock",
+                loft_m1_val: "Micro-cement / satin-honed warm light grey concrete flooring",
+                loft_m2_val: "Wide-plank matte European natural oak flooring",
+                loft_m3_val: "Smooth warm off-white plaster walls; board-formed light grey concrete East accent wall",
+                loft_m4_val: "White acoustic ceiling with black magnetic track lighting; 5.2m black-framed North curtain wall",
+                loft_m5_val: "Diffused northern overcast daylight + 2700K indirect linear LED coves at mezzanine, treads, and cabinetry",
                 services_title: "Services & Capabilities",
                 services_desc: "Coordinated design solutions engineered to elevate both your digital presence and physical environments.",
                 s1_badge: "Digital Experience",
@@ -1549,6 +2228,106 @@
         }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
         document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Atelier Loft Modal & Plate Switcher
+        const loftPlates = {
+            'cam1': {
+                src: 'atelier-loft/cam1.jpg',
+                title: 'Plate A-301 · CAM 1 — South-Central Kitchen / Bath Threshold',
+                sub_it: '+1.50m AFF · Vista diagonale Nord-Est verso zona pranzo, living e vetrata da 5,20 m',
+                sub_en: '+1.50m AFF · Diagonal North-East view across dining, living area, and 5.20m North curtain wall'
+            },
+            'cam2': {
+                src: 'atelier-loft/cam2.jpg',
+                title: 'Plate A-302 · CAM 2 — North-East Curtain Wall Corner',
+                sub_it: '+1.50m AFF · Vista diagonale Sud-Ovest verso scala sospesa, cucina, bagno e soppalco',
+                sub_en: '+1.50m AFF · Diagonal South-West view toward floating stair, kitchen, bath pod, and mezzanine'
+            },
+            'cam3': {
+                src: 'atelier-loft/cam3.jpg',
+                title: 'Plate A-303 · CAM 3 — Mezzanine Bedroom Overlook',
+                sub_it: '+4.15m AFF (+2.70m FFL) · Affaccio Nord sulla doppia altezza dal soppalco',
+                sub_en: '+4.15m AFF (+2.70m FFL) · Due North overlook from mezzanine over double-height living'
+            },
+            'cad-plan': {
+                src: 'atelier-loft/cad-plan-A101.png',
+                title: 'Sheet A-101 · 2D CAD Architectural Floor Plan',
+                sub_it: 'Scala 1:50 · Pianta Piano Terra (+0.00m) e Soppalco (+2.70m) con coni ottici CAM 1-3',
+                sub_en: 'Scale 1:50 · Ground Floor (+0.00m) & Mezzanine (+2.70m) plans with CAM 1-3 view cones'
+            },
+            'graphic-plan': {
+                src: 'atelier-loft/graphic-plan-A102.png',
+                title: 'Sheet A-102 · Graphic Presentation Floor Plan',
+                sub_it: 'Tavola grafica a colori con finiture materiche, arredi e quote principali',
+                sub_en: 'Rendered presentation plan with material finishes, furniture layout, and key dimensions'
+            },
+            'cad-section': {
+                src: 'atelier-loft/cad-section-A201.png',
+                title: 'Sheet A-201 · Longitudinal Section A-A (CAD)',
+                sub_it: 'Sezione longitudinale Nord-Sud vista verso Est · Altezza doppia 5,20 m',
+                sub_en: 'North-South longitudinal CAD section looking East · 5.20m double-height volume'
+            },
+            'graphic-section': {
+                src: 'atelier-loft/graphic-section-A202.png',
+                title: 'Sheet A-202 · Graphic Longitudinal Section A-A',
+                sub_it: 'Sezione grafica materica con doppia altezza, cucina sotto soppalco e camera',
+                sub_en: 'Graphic material section showing double-height volume, kitchen under mezzanine, and bedroom'
+            }
+        };
+
+        let currentLoftPlate = 'cam1';
+
+        function selectLoftPlate(plateId) {
+            const plate = loftPlates[plateId];
+            if (!plate) return;
+            currentLoftPlate = plateId;
+            document.getElementById('loftStageImg').src = plate.src;
+            document.getElementById('loftStageImg').alt = plate.title;
+            document.getElementById('loftStageTitle').textContent = plate.title;
+            document.getElementById('loftStageSub').textContent = currentLang === 'en' ? plate.sub_en : plate.sub_it;
+
+            document.querySelectorAll('.loft-plate-tab').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.plate === plateId);
+            });
+            document.querySelectorAll('.loft-cam-card').forEach(card => {
+                card.classList.toggle('active', card.dataset.camCard === plateId);
+            });
+        }
+
+        function openLoftModal() {
+            const modal = document.getElementById('loftModal');
+            selectLoftPlate(currentLoftPlate);
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLoftModal() {
+            const modal = document.getElementById('loftModal');
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        function openLoftLightbox() {
+            const lb = document.getElementById('loftLightbox');
+            document.getElementById('loftLightboxImg').src = document.getElementById('loftStageImg').src;
+            lb.classList.add('open');
+        }
+
+        function closeLoftLightbox() {
+            document.getElementById('loftLightbox').classList.remove('open');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (document.getElementById('loftLightbox').classList.contains('open')) {
+                    closeLoftLightbox();
+                } else if (document.getElementById('loftModal').classList.contains('open')) {
+                    closeLoftModal();
+                }
+            }
+        });
     </script>
 </body>
 </html>
