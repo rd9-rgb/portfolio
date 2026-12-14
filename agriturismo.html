@@ -105,9 +105,12 @@
 
         /* Hero */
         .hero {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
             height: 100vh;
             background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.4)),
-                        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&q=80') center/cover;
+                        url('la-quercia/hero.jpg') center/cover;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -364,6 +367,12 @@
             border-radius: 10px;
         }
 
+        .room-card .btn:hover {
+            background: var(--terracotta-dark);
+            border-color: var(--terracotta-dark);
+            color: white;
+        }
+
         /* Amenities */
         .amenities-grid {
             display: grid;
@@ -386,8 +395,25 @@
         }
 
         .amenity-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 1.1rem;
+            border-radius: 50%;
+            background: var(--warm-white);
+            color: var(--terracotta);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .amenity-icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
         .amenity h3 {
@@ -412,7 +438,7 @@
 
         .gallery {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 0;
         }
 
@@ -433,7 +459,7 @@
         /* Experience */
         .experience-section {
             background: linear-gradient(rgba(61,61,61,0.9), rgba(61,61,61,0.9)),
-                        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1920&q=80') center/cover fixed;
+                        url('la-quercia/pool-sunset.jpg') center/cover fixed;
             color: white;
             text-align: center;
             padding: 8rem 5%;
@@ -573,6 +599,162 @@
 
         .submit-btn:hover { background: var(--terracotta-dark); }
 
+        /* Language Switcher */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 0.25rem;
+            background: var(--warm-white);
+            padding: 0.25rem;
+            border-radius: 50px;
+        }
+
+        .lang-switch button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--light-text);
+            transition: all 0.25s;
+        }
+
+        .lang-switch button.active {
+            background: white;
+            color: var(--charcoal);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        /* Booking Extras & Live Estimate */
+        .extras-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .extra-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.55rem 0.9rem;
+            background: var(--cream);
+            border: 1px solid #e8e4de;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+        }
+
+        .extra-chip input { width: auto; accent-color: var(--terracotta); }
+        .extra-chip:has(input:checked) {
+            border-color: var(--terracotta);
+            background: #FDF6F3;
+            color: var(--charcoal);
+            font-weight: 500;
+        }
+
+        .booking-summary {
+            background: var(--warm-white);
+            border-radius: 10px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .booking-summary strong {
+            color: var(--terracotta);
+            font-size: 1.25rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .booking-confirmation {
+            display: none;
+            background: #F4F7F2;
+            border: 1px solid var(--sage);
+            border-radius: 14px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .booking-confirmation.show { display: block; }
+        .booking-confirmation h3 { font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--sage-dark); }
+        .booking-confirmation p { font-size: 0.95rem; margin-bottom: 1.25rem; }
+
+        /* Gallery Lightbox */
+        .gallery img { cursor: zoom-in; transition: transform 0.4s ease; }
+        .gallery img:hover { transform: scale(1.03); }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 20, 20, 0.92);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .lightbox.open { display: flex; }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .lightbox-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.14);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.25);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-prev { left: 1.5rem; }
+        .lightbox-next { right: 1.5rem; }
+        .lightbox-close {
+            top: 1.5rem;
+            right: 1.5rem;
+            transform: none;
+            font-size: 1.5rem;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         /* Footer */
         footer {
             background: var(--charcoal);
@@ -661,182 +843,186 @@
 
     <nav>
         <a href="#" class="logo">La <span>Quercia</span></a>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#camere">Camere</a></li>
-            <li><a href="#esperienze">Esperienze</a></li>
-            <li><a href="#galleria">Galleria</a></li>
-            <li><a href="#prenota">Prenota</a></li>
-        </ul>
-        <button class="hamburger" id="hamburger" aria-label="Menu">
-            <span></span><span></span><span></span>
-        </button>
+        <div class="nav-right">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" data-key="nav_home">Home</a></li>
+                <li><a href="#camere" data-key="nav_rooms">Camere</a></li>
+                <li><a href="#esperienze" data-key="nav_exp">Esperienze</a></li>
+                <li><a href="#galleria" data-key="nav_gal">Galleria</a></li>
+                <li><a href="#prenota" data-key="nav_book">Prenota</a></li>
+            </ul>
+            <div class="lang-switch" aria-label="Language">
+                <button class="active" data-lang="it" onclick="setLang('it')">IT</button>
+                <button data-lang="en" onclick="setLang('en')">EN</button>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
     </nav>
 
     <section class="hero" id="home">
-        <div class="hero-badge">Agriturismo in Toscana</div>
-        <h1>La Quercia<em>Country House</em></h1>
-        <p>Un rifugio di pace tra le colline toscane, a pochi minuti da Siena. Natura, genuinità e l'ospitalità di una volta ti aspettano.</p>
+        <div class="hero-badge" data-key="hero_badge">Agriturismo in Toscana</div>
+        <h1>La Quercia <em>Country House</em></h1>
+        <p data-key="hero_desc">Un rifugio di pace tra le colline toscane, a pochi minuti da Siena. Natura, genuinità e l'ospitalità di una volta ti aspettano.</p>
         <div>
-            <a href="#prenota" class="btn">Prenota il Tuo Soggiorno</a>
-            <a href="#camere" class="btn btn-outline">Esplora le Camere</a>
+            <a href="#prenota" class="btn" data-key="hero_cta1">Prenota il Tuo Soggiorno</a>
+            <a href="#camere" class="btn btn-outline" data-key="hero_cta2">Esplora le Camere</a>
         </div>
         <div class="scroll-indicator">↓</div>
     </section>
 
-    <section id="about">
+    <section id="about" class="fade-in">
         <div class="about-grid">
             <div class="about-images">
-                <img src="https://images.unsplash.com/photo-1587061949409-02df41d5e562?w=800&q=80" alt="Vista della tenuta">
-                <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&q=80" alt="Colazione in giardino">
-                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Interno rustico">
+                <img src="la-quercia/hero.jpg" alt="Vista della tenuta">
+                <img src="la-quercia/garden-breakfast.jpg" alt="Colazione in giardino">
+                <img src="la-quercia/room-appartamento.jpg" alt="Interno rustico">
             </div>
             <div class="about-text">
-                <h2>Un Angolo di <em>Paradiso</em> tra le Colline</h2>
-                <p>La Quercia è un antico podere del XVIII secolo, ristrutturato con cura per offrire il comfort moderno senza perdere l'anima rurale toscana. Siamo immersi in 15 ettari di oliveti, vigneti e boschi.</p>
-                <p>Ogni mattina serviamo una colazione a base di prodotti a km 0: miele dei nostri alveari, pane fatto in casa, formaggi del caseificio locale, e la nostra famosa torta di mele della nonna Carla.</p>
-                <p>Che tu voglia rilassarti a bordo piscina, esplorare i sentieri a piedi o visitare Siena e San Gimignano, troverai qui la tua dimensione.</p>
+                <h2 data-key="about_title">Un Angolo di <em>Paradiso</em> tra le Colline</h2>
+                <p data-key="about_p1">La Quercia è un antico podere del XVIII secolo, ristrutturato con cura per offrire il comfort moderno senza perdere l'anima rurale toscana. Siamo immersi in 15 ettari di oliveti, vigneti e boschi.</p>
+                <p data-key="about_p2">Ogni mattina serviamo una colazione a base di prodotti a km 0: miele dei nostri alveari, pane fatto in casa, formaggi del caseificio locale, e la nostra famosa torta di mele della nonna Carla.</p>
+                <p data-key="about_p3">Che tu voglia rilassarti a bordo piscina, esplorare i sentieri a piedi o visitare Siena e San Gimignano, troverai qui la tua dimensione.</p>
                 <div class="about-signature">
                     Carla e Marco
-                    <span>I tuoi ospiti</span>
+                    <span data-key="about_hosts">I tuoi ospiti</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="camere">
+    <section id="camere" class="fade-in">
         <div class="section-header">
-            <h2>Le Nostre Camere</h2>
-            <p>Arredi in legno antico, biancheria pregiata e vista sulle colline. Ogni camera è un'esperienza unica.</p>
+            <h2 data-key="rooms_title">Le Nostre Camere</h2>
+            <p data-key="rooms_desc">Arredi in legno antico, biancheria pregiata e vista sulle colline. Ogni camera è un'esperienza unica.</p>
         </div>
         <div class="rooms-section">
             <div class="rooms-grid">
                 <div class="room-card">
-                    <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600&q=80" alt="Camera Lavanda" class="room-img">
+                    <img src="la-quercia/room-lavanda.jpg" alt="Camera Lavanda" class="room-img">
                     <div class="room-content">
-                        <h3>Camera Lavanda</h3>
-                        <div class="room-price">€95 <span>/ notte</span></div>
-                        <p>Camera doppia con vista sul giardino interno, arredi in legno di castagno e bagno in travertino.</p>
+                        <h3 data-key="r1_title">Camera Lavanda</h3>
+                        <div class="room-price">€95 <span data-key="per_night">/ notte</span></div>
+                        <p data-key="r1_desc">Camera doppia con vista sul giardino interno, arredi in legno di castagno e bagno in travertino.</p>
                         <div class="room-features">
-                            <span>2 Ospiti</span>
-                            <span>Bagno Privato</span>
+                            <span data-key="f_2guests">2 Ospiti</span>
+                            <span data-key="f_bath">Bagno Privato</span>
                             <span>WiFi</span>
-                            <span>Colazione Inclusa</span>
+                            <span data-key="f_bfast">Colazione Inclusa</span>
                         </div>
-                        <a href="#prenota" class="btn">Verifica Disponibilità</a>
+                        <a href="#prenota" class="btn" onclick="selectRoom('Camera Lavanda')" data-key="check_avail">Verifica Disponibilità</a>
                     </div>
                 </div>
                 <div class="room-card">
-                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&q=80" alt="Camera Girasole" class="room-img">
+                    <img src="la-quercia/room-girasole.jpg" alt="Camera Girasole" class="room-img">
                     <div class="room-content">
-                        <h3>Camera Girasole</h3>
-                        <div class="room-price">€120 <span>/ notte</span></div>
-                        <p>Spaziosa suite con terrazza privata, vista panoramica sulle colline e vasca da bagno in camera.</p>
+                        <h3 data-key="r2_title">Camera Girasole</h3>
+                        <div class="room-price">€120 <span data-key="per_night">/ notte</span></div>
+                        <p data-key="r2_desc">Spaziosa suite con terrazza privata, vista panoramica sulle colline e vasca da bagno in camera.</p>
                         <div class="room-features">
-                            <span>2 Ospiti</span>
-                            <span>Terrazza</span>
-                            <span>Vasca</span>
-                            <span>Colazione Inclusa</span>
+                            <span data-key="f_2guests">2 Ospiti</span>
+                            <span data-key="f_terrace">Terrazza</span>
+                            <span data-key="f_tub">Vasca</span>
+                            <span data-key="f_bfast">Colazione Inclusa</span>
                         </div>
-                        <a href="#prenota" class="btn">Verifica Disponibilità</a>
+                        <a href="#prenota" class="btn" onclick="selectRoom('Camera Girasole')" data-key="check_avail">Verifica Disponibilità</a>
                     </div>
                 </div>
                 <div class="room-card">
-                    <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=600&q=80" alt="Appartamento Quercia" class="room-img">
+                    <img src="la-quercia/room-appartamento.jpg" alt="Appartamento Quercia" class="room-img">
                     <div class="room-content">
-                        <h3>Appartamento Quercia</h3>
-                        <div class="room-price">€180 <span>/ notte</span></div>
-                        <p>Appartamento indipendente con cucina, soggiorno, camera da letto e patio privato. Ideale per famiglie.</p>
+                        <h3 data-key="r3_title">Appartamento Quercia</h3>
+                        <div class="room-price">€180 <span data-key="per_night">/ notte</span></div>
+                        <p data-key="r3_desc">Appartamento indipendente con cucina, soggiorno, camera da letto e patio privato. Ideale per famiglie.</p>
                         <div class="room-features">
-                            <span>4 Ospiti</span>
-                            <span>Cucina</span>
+                            <span data-key="f_4guests">4 Ospiti</span>
+                            <span data-key="f_kitchen">Cucina</span>
                             <span>Patio</span>
-                            <span>Colazione Inclusa</span>
+                            <span data-key="f_bfast">Colazione Inclusa</span>
                         </div>
-                        <a href="#prenota" class="btn">Verifica Disponibilità</a>
+                        <a href="#prenota" class="btn" onclick="selectRoom('Appartamento Quercia')" data-key="check_avail">Verifica Disponibilità</a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section>
+    <section class="fade-in">
         <div class="section-header">
-            <h2>Cosa Troverai Qui</h2>
-            <p>Tutto ciò di cui hai bisogno per un soggiorno perfetto.</p>
+            <h2 data-key="am_title">Cosa Troverai Qui</h2>
+            <p data-key="am_desc">Tutto ciò di cui hai bisogno per un soggiorno perfetto.</p>
         </div>
         <div class="amenities-grid">
             <div class="amenity">
-                <div class="amenity-icon">🏊</div>
-                <h3>Piscina Naturale</h3>
-                <p>Piscina a sfioro con vista sulle colline, aperta da maggio a settembre.</p>
+                <div class="amenity-icon"><svg viewBox="0 0 24 24"><path d="M2 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/><path d="M2 20c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/><path d="M6 12V6a2 2 0 0 1 4 0v6"/><path d="M14 12V6a2 2 0 0 1 4 0v6"/><path d="M6 9h4"/><path d="M14 9h4"/></svg></div>
+                <h3 data-key="am1_t">Piscina Naturale</h3>
+                <p data-key="am1_d">Piscina a sfioro con vista sulle colline, aperta da maggio a settembre.</p>
             </div>
             <div class="amenity">
-                <div class="amenity-icon">🍷</div>
-                <h3>Degustazione Vini</h3>
-                <p>Visita la nostra cantina e degusta Chianti e Brunello di produzione locale.</p>
+                <div class="amenity-icon"><svg viewBox="0 0 24 24"><path d="M8 22h8"/><path d="M12 15v7"/><path d="M7 2h10l-1 7a4 4 0 0 1-8 0L7 2z"/><path d="M7.5 6h9"/></svg></div>
+                <h3 data-key="am2_t">Degustazione Vini</h3>
+                <p data-key="am2_d">Visita la nostra cantina e degusta Chianti e Brunello di produzione locale.</p>
             </div>
             <div class="amenity">
-                <div class="amenity-icon">🚴</div>
-                <h3>Noleggio Bici</h3>
-                <p>Mountain bike e e-bike per esplorare i sentieri delle Crete Senesi.</p>
+                <div class="amenity-icon"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h3"/></svg></div>
+                <h3 data-key="am3_t">Noleggio Bici</h3>
+                <p data-key="am3_d">Mountain bike e e-bike per esplorare i sentieri delle Crete Senesi.</p>
             </div>
             <div class="amenity">
-                <div class="amenity-icon">🍳</div>
-                <h3>Corso di Cucina</h3>
-                <p>Impara a preparare pici, ribollita e cantucci con la nonna Carla.</p>
+                <div class="amenity-icon"><svg viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>
+                <h3 data-key="am4_t">Corso di Cucina</h3>
+                <p data-key="am4_d">Impara a preparare pici, ribollita e cantucci con la nonna Carla.</p>
             </div>
             <div class="amenity">
-                <div class="amenity-icon">🐴</div>
-                <h3>Passeggiate a Cavallo</h3>
-                <p>Escursioni a cavallo tra vigneti e boschi con guida esperta.</p>
+                <div class="amenity-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                <h3 data-key="am5_t">Passeggiate a Cavallo</h3>
+                <p data-key="am5_d">Escursioni a cavallo tra vigneti e boschi con guida esperta.</p>
             </div>
             <div class="amenity">
-                <div class="amenity-icon">🌿</div>
-                <h3>Orto Biologico</h3>
-                <p>Visita il nostro orto e raccogli verdure fresche per la tua cena.</p>
+                <div class="amenity-icon"><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+                <h3 data-key="am6_t">Orto Biologico</h3>
+                <p data-key="am6_d">Visita il nostro orto e raccogli verdure fresche per la tua cena.</p>
             </div>
         </div>
     </section>
 
-    <section class="gallery-section" id="galleria">
+    <section class="gallery-section fade-in" id="galleria">
         <div class="gallery-header">
-            <h2>La Nostra Galleria</h2>
-            <p>Scorpi gli angoli più belli de La Quercia.</p>
+            <h2 data-key="gal_title">La Nostra Galleria</h2>
+            <p data-key="gal_desc">Scopri gli angoli più belli de La Quercia.</p>
         </div>
-        <div class="gallery">
-            <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80" alt="Piscina">
-            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80" alt="Esterno">
-            <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600&q=80" alt="Giardino">
-            <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80" alt="Camera">
-            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbec6e?w=600&q=80" alt="Colazione">
-            <img src="https://images.unsplash.com/photo-1510074377623-8cf13fb86c08?w=600&q=80" alt="Vigneti">
-            <img src="https://images.unsplash.com/photo-1602002418816-5c0aeef426aa?w=600&q=80" alt="Cucina">
-            <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=600&q=80" alt="Tramonto">
+        <div class="gallery" id="galleryGrid">
+            <img src="la-quercia/pool-sunset.jpg" alt="Piscina al tramonto" onclick="openLightbox(0)">
+            <img src="la-quercia/hero.jpg" alt="Tenuta La Quercia" onclick="openLightbox(1)">
+            <img src="la-quercia/garden-breakfast.jpg" alt="Colazione in giardino" onclick="openLightbox(2)">
+            <img src="la-quercia/room-lavanda.jpg" alt="Camera Lavanda" onclick="openLightbox(3)">
+            <img src="la-quercia/room-girasole.jpg" alt="Camera Girasole" onclick="openLightbox(4)">
+            <img src="la-quercia/room-appartamento.jpg" alt="Appartamento Quercia" onclick="openLightbox(5)">
         </div>
     </section>
 
-    <section class="experience-section" id="esperienze">
-        <h2>Un'<em>Esperienza</em> da Ricordare</h2>
-        <p>Regala un soggiorno a La Quercia. I nostri voucher regalo sono il presente perfetto per chi ama la natura, il buon cibo e la tranquillità.</p>
-        <a href="#prenota" class="btn">Richiedi un Voucher Regalo</a>
+    <section class="experience-section fade-in" id="esperienze">
+        <h2 data-key="exp_title">Un'<em>Esperienza</em> da Ricordare</h2>
+        <p data-key="exp_desc">Regala un soggiorno a La Quercia. I nostri voucher regalo sono il presente perfetto per chi ama la natura, il buon cibo e la tranquillità.</p>
+        <a href="#prenota" class="btn" data-key="exp_cta">Richiedi un Voucher Regalo</a>
     </section>
 
-    <section id="prenota">
+    <section id="prenota" class="fade-in">
         <div class="booking-grid">
             <div class="booking-info">
-                <h2>Prenota il Tuo Soggiorno</h2>
-                <p>Compila il modulo per verificare la disponibilità. Ti risponderemo entro 2 ore con la conferma e le indicazioni per raggiungerci.</p>
+                <h2 data-key="book_title">Prenota il Tuo Soggiorno</h2>
+                <p data-key="book_desc">Compila il modulo per verificare la disponibilità. Ti risponderemo entro 2 ore con la conferma e le indicazioni per raggiungerci.</p>
                 
                 <div class="booking-detail">
                     <div>
-                        <strong>Indirizzo</strong>
+                        <strong data-key="lbl_addr">Indirizzo</strong>
                         <p>Strada Provinciale 222, Km 5<br>53041 Castelnuovo Berardenga (SI)</p>
                     </div>
                 </div>
                 <div class="booking-detail">
                     <div>
-                        <strong>Telefono</strong>
+                        <strong data-key="lbl_phone">Telefono</strong>
                         <p>+39 0577 123 456</p>
                     </div>
                 </div>
@@ -854,65 +1040,94 @@
                 </div>
             </div>
 
-            <form class="booking-form" onsubmit="event.preventDefault(); alert('Grazie! Ti contatteremo entro 2 ore per confermare la disponibilità.');">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Nome</label>
-                        <input type="text" placeholder="Mario" required>
+            <div class="booking-form">
+                <form id="bookingForm" onsubmit="submitBooking(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-key="lbl_fname">Nome</label>
+                            <input type="text" id="guestFirst" placeholder="Mario" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-key="lbl_lname">Cognome</label>
+                            <input type="text" id="guestLast" placeholder="Rossi" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="guestEmail" placeholder="mario.rossi@email.it" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-key="lbl_phone">Telefono</label>
+                            <input type="tel" placeholder="+39 333 123 4567">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Check-in</label>
+                            <input type="date" id="checkIn" onchange="updateEstimate()" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Check-out</label>
+                            <input type="date" id="checkOut" onchange="updateEstimate()" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-key="lbl_guests">Ospiti</label>
+                            <select id="guestCount" onchange="updateEstimate()" required>
+                                <option value="1">1</option>
+                                <option value="2" selected>2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-key="lbl_room">Camera</label>
+                            <select id="roomSelect" onchange="updateEstimate()" required>
+                                <option value="">Seleziona</option>
+                                <option value="Camera Lavanda" data-price="95">Camera Lavanda (€95/notte)</option>
+                                <option value="Camera Girasole" data-price="120">Camera Girasole (€120/notte)</option>
+                                <option value="Appartamento Quercia" data-price="180">Appartamento Quercia (€180/notte)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="extras-row">
+                        <label class="extra-chip">
+                            <input type="checkbox" id="extraWine" onchange="updateEstimate()">
+                            <span data-key="ext_wine">Degustazione Vini (+€35/ospite)</span>
+                        </label>
+                        <label class="extra-chip">
+                            <input type="checkbox" id="extraCook" onchange="updateEstimate()">
+                            <span data-key="ext_cook">Corso di Cucina (+€65/ospite)</span>
+                        </label>
+                    </div>
+                    <div class="booking-summary" id="bookingSummary">
+                        <span id="summaryText" data-key="summary_prompt">Seleziona date e camera per la stima</span>
+                        <strong id="summaryTotal">—</strong>
                     </div>
                     <div class="form-group">
-                        <label>Cognome</label>
-                        <input type="text" placeholder="Rossi" required>
+                        <label data-key="lbl_msg">Messaggio / Richieste Speciali</label>
+                        <textarea placeholder="Allergie, culle, anniversari..."></textarea>
                     </div>
+                    <button type="submit" class="submit-btn" data-key="check_avail">Verifica Disponibilità</button>
+                </form>
+                <div class="booking-confirmation" id="bookingConfirm">
+                    <h3 data-key="conf_title">Richiesta Inviata!</h3>
+                    <p id="confDetail"></p>
+                    <button type="button" class="btn" onclick="resetBooking()" data-key="conf_new">Nuova Richiesta</button>
                 </div>
-                <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" placeholder="mario.rossi@email.it" required>
-                </div>
-                <div class="form-group">
-                    <label>Telefono</label>
-                    <input type="tel" placeholder="+39 333 123 4567">
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Check-in</label>
-                        <input type="date" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Check-out</label>
-                        <input type="date" required>
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Ospiti</label>
-                        <select required>
-                            <option value="">Seleziona</option>
-                            <option>1</option>
-                            <option>2</option>
-                            <option>3</option>
-                            <option>4</option>
-                            <option>5+</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Camera</label>
-                        <select required>
-                            <option value="">Seleziona</option>
-                            <option>Camera Lavanda</option>
-                            <option>Camera Girasole</option>
-                            <option>Appartamento Quercia</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Messaggio / Richieste Speciali</label>
-                    <textarea placeholder="Allergie, culle, anniversari..."></textarea>
-                </div>
-                <button type="submit" class="submit-btn">Verifica Disponibilità</button>
-            </form>
+            </div>
         </div>
     </section>
+
+    <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+        <button class="lightbox-btn lightbox-close" onclick="closeLightbox()" aria-label="Close">×</button>
+        <button class="lightbox-btn lightbox-prev" onclick="stepLightbox(-1)" aria-label="Previous">‹</button>
+        <img id="lightboxImg" src="" alt="La Quercia Gallery">
+        <button class="lightbox-btn lightbox-next" onclick="stepLightbox(1)" aria-label="Next">›</button>
+    </div>
 
     <footer>
         <div class="footer-content">
@@ -964,6 +1179,174 @@
                 if (target) target.scrollIntoView({ behavior: 'smooth' });
             });
         });
+
+        // Bilingual IT/EN Translations
+        const translations = {
+            it: {
+                nav_home: 'Home', nav_rooms: 'Camere', nav_exp: 'Esperienze', nav_gal: 'Galleria', nav_book: 'Prenota',
+                hero_badge: 'Agriturismo in Toscana',
+                hero_desc: "Un rifugio di pace tra le colline toscane, a pochi minuti da Siena. Natura, genuinità e l'ospitalità di una volta ti aspettano.",
+                hero_cta1: 'Prenota il Tuo Soggiorno', hero_cta2: 'Esplora le Camere',
+                about_title: 'Un Angolo di <em>Paradiso</em> tra le Colline',
+                about_p1: "La Quercia è un antico podere del XVIII secolo, ristrutturato con cura per offrire il comfort moderno senza perdere l'anima rurale toscana. Siamo immersi in 15 ettari di oliveti, vigneti e boschi.",
+                about_p2: 'Ogni mattina serviamo una colazione a base di prodotti a km 0: miele dei nostri alveari, pane fatto in casa, formaggi del caseificio locale, e la nostra famosa torta di mele della nonna Carla.',
+                about_p3: 'Che tu voglia rilassarti a bordo piscina, esplorare i sentieri a piedi o visitare Siena e San Gimignano, troverai qui la tua dimensione.',
+                about_hosts: 'I tuoi ospiti',
+                rooms_title: 'Le Nostre Camere',
+                rooms_desc: "Arredi in legno antico, biancheria pregiata e vista sulle colline. Ogni camera è un'esperienza unica.",
+                r1_title: 'Camera Lavanda', r1_desc: 'Camera doppia con vista sul giardino interno, arredi in legno di castagno e bagno in travertino.',
+                r2_title: 'Camera Girasole', r2_desc: 'Spaziosa suite con terrazza privata, vista panoramica sulle colline e vasca da bagno in camera.',
+                r3_title: 'Appartamento Quercia', r3_desc: 'Appartamento indipendente con cucina, soggiorno, camera da letto e patio privato. Ideale per famiglie.',
+                per_night: '/ notte', f_2guests: '2 Ospiti', f_4guests: '4 Ospiti', f_bath: 'Bagno Privato', f_bfast: 'Colazione Inclusa', f_terrace: 'Terrazza', f_tub: 'Vasca', f_kitchen: 'Cucina',
+                check_avail: 'Verifica Disponibilità',
+                am_title: 'Cosa Troverai Qui', am_desc: 'Tutto ciò di cui hai bisogno per un soggiorno perfetto.',
+                am1_t: 'Piscina Naturale', am1_d: 'Piscina a sfioro con vista sulle colline, aperta da maggio a settembre.',
+                am2_t: 'Degustazione Vini', am2_d: 'Visita la nostra cantina e degusta Chianti e Brunello di produzione locale.',
+                am3_t: 'Noleggio Bici', am3_d: 'Mountain bike e e-bike per esplorare i sentieri delle Crete Senesi.',
+                am4_t: 'Corso di Cucina', am4_d: 'Impara a preparare pici, ribollita e cantucci con la nonna Carla.',
+                am5_t: 'Passeggiate a Cavallo', am5_d: 'Escursioni a cavallo tra vigneti e boschi con guida esperta.',
+                am6_t: 'Orto Biologico', am6_d: 'Visita il nostro orto e raccogli verdure fresche per la tua cena.',
+                gal_title: 'La Nostra Galleria', gal_desc: 'Scopri gli angoli più belli de La Quercia.',
+                exp_title: "Un'<em>Esperienza</em> da Ricordare",
+                exp_desc: 'Regala un soggiorno a La Quercia. I nostri voucher regalo sono il presente perfetto per chi ama la natura, il buon cibo e la tranquillità.',
+                exp_cta: 'Richiedi un Voucher Regalo',
+                book_title: 'Prenota il Tuo Soggiorno',
+                book_desc: 'Compila il modulo per verificare la disponibilità. Ti risponderemo entro 2 ore con la conferma e le indicazioni per raggiungerci.',
+                lbl_addr: 'Indirizzo', lbl_phone: 'Telefono', lbl_fname: 'Nome', lbl_lname: 'Cognome', lbl_guests: 'Ospiti', lbl_room: 'Camera', lbl_msg: 'Messaggio / Richieste Speciali',
+                ext_wine: 'Degustazione Vini (+€35/ospite)', ext_cook: 'Corso di Cucina (+€65/ospite)',
+                summary_prompt: 'Seleziona date e camera per la stima', conf_title: 'Richiesta Inviata!', conf_new: 'Nuova Richiesta'
+            },
+            en: {
+                nav_home: 'Home', nav_rooms: 'Rooms', nav_exp: 'Experiences', nav_gal: 'Gallery', nav_book: 'Book',
+                hero_badge: 'Tuscan Countryside Retreat',
+                hero_desc: 'A peaceful sanctuary among the Tuscan hills, minutes from Siena. Nature, authenticity, and timeless hospitality await.',
+                hero_cta1: 'Book Your Stay', hero_cta2: 'Explore Rooms',
+                about_title: 'A Corner of <em>Paradise</em> in the Hills',
+                about_p1: 'La Quercia is an 18th-century stone farmhouse, thoughtfully restored to blend modern comfort with authentic Tuscan rural charm across 15 hectares of olive groves, vineyards, and woods.',
+                about_p2: "Every morning we serve a farm-to-table breakfast: honey from our hives, homemade bread, local pecorino cheeses, and Nonna Carla's signature apple cake.",
+                about_p3: 'Whether you unwind by the infinity pool, hike scenic trails, or explore Siena and San Gimignano, your pace begins here.',
+                about_hosts: 'Your hosts',
+                rooms_title: 'Our Rooms',
+                rooms_desc: 'Antique timber furnishings, fine linens, and rolling hill views. Every room tells a story.',
+                r1_title: 'Lavanda Room', r1_desc: 'Double room overlooking the courtyard garden with chestnut wood furniture and travertine bath.',
+                r2_title: 'Girasole Suite', r2_desc: 'Spacious suite featuring a private terrace, panoramic valley views, and freestanding soaking tub.',
+                r3_title: 'Quercia Apartment', r3_desc: 'Independent apartment with kitchen, living room, bedroom, and private patio. Ideal for families.',
+                per_night: '/ night', f_2guests: '2 Guests', f_4guests: '4 Guests', f_bath: 'Private Bath', f_bfast: 'Breakfast Included', f_terrace: 'Terrace', f_tub: 'Soaking Tub', f_kitchen: 'Kitchen',
+                check_avail: 'Check Availability',
+                am_title: "What You'll Find Here", am_desc: 'Everything you need for an unforgettable Tuscan stay.',
+                am1_t: 'Infinity Pool', am1_d: 'Saltwater infinity pool overlooking the hills, open May through September.',
+                am2_t: 'Wine Tasting', am2_d: 'Tour our cellar and taste estate-grown Chianti and Brunello.',
+                am3_t: 'Bike Rentals', am3_d: 'Mountain bikes and e-bikes to explore the Crete Senesi trails.',
+                am4_t: 'Cooking Class', am4_d: 'Learn handmade pici pasta, ribollita, and cantucci with Nonna Carla.',
+                am5_t: 'Horseback Riding', am5_d: 'Guided rides through vineyards and cypress forests.',
+                am6_t: 'Organic Garden', am6_d: 'Pick fresh seasonal produce straight from our kitchen garden.',
+                gal_title: 'Our Gallery', gal_desc: 'Discover the quiet corners of La Quercia.',
+                exp_title: 'An <em>Experience</em> to Remember',
+                exp_desc: 'Gift a stay at La Quercia. Our bespoke gift vouchers are perfect for lovers of nature, slow food, and tranquility.',
+                exp_cta: 'Request a Gift Voucher',
+                book_title: 'Book Your Stay',
+                book_desc: 'Complete the form to check availability. We will reply within 2 hours with confirmation and arrival directions.',
+                lbl_addr: 'Address', lbl_phone: 'Phone', lbl_fname: 'First Name', lbl_lname: 'Last Name', lbl_guests: 'Guests', lbl_room: 'Room', lbl_msg: 'Message / Special Requests',
+                ext_wine: 'Wine Tasting (+€35/guest)', ext_cook: 'Cooking Class (+€65/guest)',
+                summary_prompt: 'Select dates and room for stay estimate', conf_title: 'Request Received!', conf_new: 'New Inquiry'
+            }
+        };
+
+        let currentLang = localStorage.getItem('quercia_lang') || 'it';
+        function setLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('quercia_lang', lang);
+            document.documentElement.lang = lang;
+            document.querySelectorAll('.lang-switch button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const k = el.dataset.key;
+                if (translations[lang] && translations[lang][k]) el.innerHTML = translations[lang][k];
+            });
+            updateEstimate();
+        }
+
+        function selectRoom(roomName) {
+            document.getElementById('roomSelect').value = roomName;
+            updateEstimate();
+        }
+
+        function updateEstimate() {
+            const ci = document.getElementById('checkIn').value;
+            const co = document.getElementById('checkOut').value;
+            const sel = document.getElementById('roomSelect');
+            const opt = sel.options[sel.selectedIndex];
+            const rate = opt && opt.dataset.price ? Number(opt.dataset.price) : 0;
+            const guests = Number(document.getElementById('guestCount').value || 2);
+            const wine = document.getElementById('extraWine').checked ? 35 * guests : 0;
+            const cook = document.getElementById('extraCook').checked ? 65 * guests : 0;
+            const summaryText = document.getElementById('summaryText');
+            const summaryTotal = document.getElementById('summaryTotal');
+
+            if (!ci || !co || !rate) {
+                summaryText.textContent = translations[currentLang].summary_prompt;
+                summaryTotal.textContent = '—';
+                return;
+            }
+            const nights = Math.round((new Date(co) - new Date(ci)) / 86400000);
+            if (nights <= 0) {
+                summaryText.textContent = currentLang === 'en' ? 'Check-out must be after check-in' : 'Il check-out deve essere successivo al check-in';
+                summaryTotal.textContent = '—';
+                return;
+            }
+            const total = nights * rate + wine + cook;
+            summaryText.textContent = currentLang === 'en'
+                ? `${nights} night${nights > 1 ? 's' : ''} × €${rate}${wine + cook ? ` + €${wine + cook} extras` : ''}`
+                : `${nights} nott${nights > 1 ? 'i' : 'e'} × €${rate}${wine + cook ? ` + €${wine + cook} extra` : ''}`;
+            summaryTotal.textContent = `€${total}`;
+        }
+
+        function submitBooking(e) {
+            e.preventDefault();
+            const name = document.getElementById('guestFirst').value.trim();
+            const room = document.getElementById('roomSelect').value;
+            const total = document.getElementById('summaryTotal').textContent;
+            document.getElementById('confDetail').textContent = currentLang === 'en'
+                ? `Thank you, ${name}! We received your inquiry for ${room} (estimated ${total}) and will reply within 2 hours.`
+                : `Grazie, ${name}! Abbiamo ricevuto la tua richiesta per ${room} (stima ${total}) e ti risponderemo entro 2 ore.`;
+            document.getElementById('bookingForm').style.display = 'none';
+            document.getElementById('bookingConfirm').classList.add('show');
+        }
+
+        function resetBooking() {
+            document.getElementById('bookingForm').reset();
+            document.getElementById('bookingForm').style.display = 'block';
+            document.getElementById('bookingConfirm').classList.remove('show');
+            updateEstimate();
+        }
+
+        // Gallery Lightbox
+        const galleryImgs = Array.from(document.querySelectorAll('#galleryGrid img'));
+        let lbIndex = 0;
+        function openLightbox(idx) {
+            lbIndex = idx;
+            document.getElementById('lightboxImg').src = galleryImgs[lbIndex].src;
+            document.getElementById('lightbox').classList.add('open');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+        }
+        function stepLightbox(dir) {
+            lbIndex = (lbIndex + dir + galleryImgs.length) % galleryImgs.length;
+            document.getElementById('lightboxImg').src = galleryImgs[lbIndex].src;
+        }
+        document.addEventListener('keydown', (e) => {
+            if (!document.getElementById('lightbox').classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') stepLightbox(1);
+            if (e.key === 'ArrowLeft') stepLightbox(-1);
+        });
+
+        // Scroll Reveal & Init
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        setLang(currentLang);
     </script>
 
 </body>
