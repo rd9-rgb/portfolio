@@ -1157,6 +1157,11 @@
             cursor: zoom-in;
         }
 
+        .loft-stage-img-wrap.svg-bg {
+            background: #FFFFFF;
+            padding: 0.75rem;
+        }
+
         .loft-stage-img-wrap img {
             width: 100%;
             max-height: 58vh;
@@ -1413,6 +1418,11 @@
             display: flex;
         }
 
+        .loft-lightbox.svg-bg img {
+            background: #FFFFFF;
+            padding: 1rem;
+        }
+
         .loft-lightbox img {
             max-width: 96vw;
             max-height: 92vh;
@@ -1597,13 +1607,14 @@
                     <span class="interior-cta" data-key="interior2_cta">Apri progetto &amp; tavole →</span>
                 </div>
             </div>
-            <div class="interior-card fade-in">
+            <div class="interior-card interior-card-clickable fade-in" onclick="openThreadModal()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openThreadModal();}">
                 <div class="zoom-img">
-                    <img src="render-penthouse.jpg" alt="Penthouse Torino" class="work-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80'">
+                    <img src="thread-and-form/01-north-entrance-render.jpg" alt="Thread &amp; Form — Boutique" class="work-img" loading="lazy">
                 </div>
                 <div class="interior-content">
-                    <h3>Penthouse con Cortile — Torino</h3>
-                    <p data-key="interior3_desc">Residenza esclusiva con cortile interno e ulivo secolare. Boiserie in essenza scura, marmo levigato e vetrate cielo-terra affacciate sulla piscina privata.</p>
+                    <h3 data-key="interior3_title">Thread &amp; Form — Boutique</h3>
+                    <p data-key="interior3_desc">Boutique minimalista di 50,3 m² (6,80 × 7,40 × 3,40 m). Intonaco a calce, travertino romano, nicchie ad arco retroilluminate, camerini a tutta altezza e tavole CAD + 3D.</p>
+                    <span class="interior-cta" data-key="interior3_cta">Apri progetto &amp; tavole →</span>
                 </div>
             </div>
         </div>
@@ -2097,6 +2108,149 @@
         </div>
     </div>
 
+    <!-- Thread & Form Boutique Project Details Modal -->
+    <div class="loft-modal-backdrop" id="threadModal" onclick="if(event.target===this) closeThreadModal()" aria-hidden="true">
+        <div class="loft-modal" role="dialog" aria-modal="true" aria-labelledby="threadModalTitle">
+            <div class="loft-modal-header">
+                <div>
+                    <div class="loft-modal-eyebrow" data-key="thread_eyebrow">Boutique Retail &amp; Interior 3D · 50,3 m² · 6,80 × 7,40 × 3,40 m</div>
+                    <h2 id="threadModalTitle">Thread &amp; Form — Boutique Architectural Plan</h2>
+                </div>
+                <button class="loft-modal-close" onclick="closeThreadModal()" aria-label="Close">×</button>
+            </div>
+            <div class="loft-modal-body">
+                <div class="loft-plate-tabs" id="threadPlateTabs">
+                    <button class="loft-plate-tab active" data-plate="angle01" onclick="selectThreadPlate('angle01')">Angle 01 · North View</button>
+                    <button class="loft-plate-tab" data-plate="angle02" onclick="selectThreadPlate('angle02')">Angle 02 · South Reverse</button>
+                    <button class="loft-plate-tab" data-plate="a101" onclick="selectThreadPlate('a101')">A-101 · Floor Plan</button>
+                    <button class="loft-plate-tab" data-plate="a102" onclick="selectThreadPlate('a102')">A-102 · Ceiling Plan</button>
+                    <button class="loft-plate-tab" data-plate="a103" onclick="selectThreadPlate('a103')">A-103 · CAD Plan</button>
+                    <button class="loft-plate-tab" data-plate="a201" onclick="selectThreadPlate('a201')">A-201 · Sections</button>
+                </div>
+
+                <div class="loft-stage">
+                    <div class="loft-stage-img-wrap" id="threadStageWrap" onclick="openThreadLightbox()">
+                        <img id="threadStageImg" src="thread-and-form/01-north-entrance-render.jpg" alt="Thread &amp; Form Plate">
+                    </div>
+                    <div class="loft-stage-meta">
+                        <div>
+                            <div class="loft-stage-title" id="threadStageTitle">Angle 01 · Perspective Looking North</div>
+                            <div class="loft-stage-sub" id="threadStageSub">Vista dall'ingresso verso banco cassa curvo, camerini ad arco a tutta altezza, porta magazzino e tavoli in travertino</div>
+                        </div>
+                        <button class="loft-zoom-btn" onclick="openThreadLightbox()" data-key="loft_zoom">Ingrandisci tavola</button>
+                    </div>
+                </div>
+
+                <div class="loft-section-head">
+                    <h3 data-key="thread_cam_heading">Viste 3D &amp; Continuità Architettonica</h3>
+                    <span data-key="thread_cam_sub">Render allineati 1:1 alle tavole A-101, A-102, A-103 e A-201</span>
+                </div>
+                <div class="loft-cam-grid" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="loft-cam-card active" data-thread-card="angle01" onclick="selectThreadPlate('angle01')">
+                        <img src="thread-and-form/01-north-entrance-render.jpg" alt="Angle 01 — North View">
+                        <div class="loft-cam-body">
+                            <div class="loft-cam-top">
+                                <span class="loft-cam-badge">ANGLE 01</span>
+                                <span class="loft-cam-plate">LOOKING NORTH · +3,400 mm</span>
+                            </div>
+                            <h4 data-key="thread_c1_title">Main Entrance Perspective</h4>
+                            <p data-key="thread_c1_desc">Parete cassa curva con logo THREAD &amp; FORM, sospensione opalina Ø140, camerini ad arco FR-01/02 a tutta altezza, porta D-01 in rovere e tavoli in travertino.</p>
+                            <div class="loft-cam-foot">
+                                <span>50.3 m² · Keynotes 01–14</span>
+                                <strong data-key="loft_view_render">Vedi Render</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="loft-cam-card" data-thread-card="angle02" onclick="selectThreadPlate('angle02')">
+                        <img src="thread-and-form/02-south-reverse-render.jpg" alt="Angle 02 — South Reverse View">
+                        <div class="loft-cam-body">
+                            <div class="loft-cam-top">
+                                <span class="loft-cam-badge">ANGLE 02</span>
+                                <span class="loft-cam-plate">LOOKING SOUTH · STOREFRONT</span>
+                            </div>
+                            <h4 data-key="thread_c2_title">Reverse View Toward Storefront</h4>
+                            <p data-key="thread_c2_desc">Vista verso il portale vetrato frameless P-01, le due vetrine simmetriche SF-01/02 con manichini su plinti in travertino e le nicchie laterali Est/Ovest.</p>
+                            <div class="loft-cam-foot">
+                                <span>6.80m × 7.40m Clear</span>
+                                <strong data-key="loft_view_render">Vedi Render</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="loft-specs-grid">
+                    <div>
+                        <div class="loft-section-head">
+                            <h3 data-key="thread_sched_heading">Zone CAD &amp; Elementi Principali</h3>
+                        </div>
+                        <div class="loft-panel">
+                            <table class="loft-schedule-table">
+                                <thead>
+                                    <tr>
+                                        <th data-key="loft_th_zone">Zona</th>
+                                        <th data-key="loft_th_dim">Dimensioni / Area</th>
+                                        <th data-key="legnaia_th_cap">Dettagli</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="loft-zone-name">101 · Sales Floor</span><span class="loft-zone-sub">Central Display</span></td>
+                                        <td class="loft-mono">42.8 m²</td>
+                                        <td data-key="thread_z1">Pavimento in microcemento, due tavoli organici in travertino romano (H 500 / 380 mm), nicchie ad arco Est/Ovest</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="loft-zone-name">102 · Cashwrap Aisle</span><span class="loft-zone-sub">North-West</span></td>
+                                        <td class="loft-mono">4.2 m² · 1,750×600</td>
+                                        <td data-key="thread_z2">Banco cassa curvo R450 con zoccolo LED 2700K, parete curva THREAD &amp; FORM e sospensione opalina L4</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="loft-zone-name">103/104 · Fitting Rooms</span><span class="loft-zone-sub">FR-01 / FR-02</span></td>
+                                        <td class="loft-mono">2,750×950×3,400</td>
+                                        <td data-key="thread_z3">Volume a tutta altezza in intonaco a calce, portali ad arco H 2,350 mm e tendaggi in lino taupe</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="loft-zone-name">105 · Storage BOH</span><span class="loft-zone-sub">North-East</span></td>
+                                        <td class="loft-mono">1.6 m² · 1,350×1,200</td>
+                                        <td data-key="thread_z4">Porta ad arco D-01 in rovere bianco segato di quarto (900×2,350 mm) con scaffalatura interna</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="loft-zone-name">Storefront &amp; Vitrines</span><span class="loft-zone-sub">P-01 · SF-01/02</span></td>
+                                        <td class="loft-mono">6,800×3,400 H</td>
+                                        <td data-key="thread_z5">Vetrata frameless in vetro extrachiaro 15 mm su profili bronzo anodizzato e doppie teche manichini</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="loft-section-head">
+                            <h3 data-key="thread_mat_heading">Finiture &amp; Illuminazione</h3>
+                        </div>
+                        <div class="loft-panel">
+                            <div class="loft-material-item">
+                                <div class="loft-material-label">FIN-01 / FIN-02 · Surfaces</div>
+                                <div class="loft-material-val" data-key="thread_m1_val">Intonaco a calce caldo su pareti/controsoffitto + pavimento continuo in microcemento alabastro</div>
+                            </div>
+                            <div class="loft-material-item">
+                                <div class="loft-material-label">FIN-03 / FIN-04 · Stone &amp; Oak</div>
+                                <div class="loft-material-val" data-key="thread_m2_val">Travertino romano avorio taglio falda levigato + rovere europeo naturale per mensole e porta BOH</div>
+                            </div>
+                            <div class="loft-material-item">
+                                <div class="loft-material-label">FIN-05 / FIN-06 / FIN-07</div>
+                                <div class="loft-material-val" data-key="thread_m3_val">Ottone satinato invecchiato (barre Ø25 mm), lino-lana taupe per camerini e bronzo scuro per infissi</div>
+                            </div>
+                            <div class="loft-material-item">
+                                <div class="loft-material-label">L1 – L5 · Lighting</div>
+                                <div class="loft-material-val" data-key="thread_m4_val">Griglia 3×3 faretti trimless 3000K CRI 95+, gole LED perimetrali 2700K su soffitto e nicchie, globo 2400K</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer>
         <strong>Rebal Dib</strong>
@@ -2181,7 +2335,27 @@
                 interior2_title: "Atelier Loft — Small Modern Loft",
                 interior2_desc: "Loft di 79,20 m² (6,00 × 9,00 × 5,20 m) a doppia altezza con soppalco. Cemento a vista, microcemento, cucina in antracite e noce, scala sospesa e tavole CAD + 3D.",
                 interior2_cta: "Apri progetto &amp; tavole →",
-                interior3_desc: "Residenza esclusiva con cortile interno e ulivo secolare. Boiserie in essenza scura, marmo levigato e vetrate cielo-terra affacciate sulla piscina privata.",
+                interior3_title: "Thread &amp; Form — Boutique",
+                interior3_desc: "Boutique minimalista di 50,3 m² (6,80 × 7,40 × 3,40 m). Intonaco a calce, travertino romano, nicchie ad arco retroilluminate, camerini a tutta altezza e tavole CAD + 3D.",
+                interior3_cta: "Apri progetto &amp; tavole →",
+                thread_eyebrow: "Boutique Retail &amp; Interior 3D · 50,3 m² · 6,80 × 7,40 × 3,40 m",
+                thread_cam_heading: "Viste 3D &amp; Continuità Architettonica",
+                thread_cam_sub: "Render allineati 1:1 alle tavole A-101, A-102, A-103 e A-201",
+                thread_c1_title: "Main Entrance Perspective",
+                thread_c1_desc: "Parete cassa curva con logo THREAD &amp; FORM, sospensione opalina Ø140, camerini ad arco FR-01/02 a tutta altezza, porta D-01 in rovere e tavoli in travertino.",
+                thread_c2_title: "Reverse View Toward Storefront",
+                thread_c2_desc: "Vista verso il portale vetrato frameless P-01, le due vetrine simmetriche SF-01/02 con manichini su plinti in travertino e le nicchie laterali Est/Ovest.",
+                thread_sched_heading: "Zone CAD &amp; Elementi Principali",
+                thread_z1: "Pavimento in microcemento, due tavoli organici in travertino romano (H 500 / 380 mm), nicchie ad arco Est/Ovest",
+                thread_z2: "Banco cassa curvo R450 con zoccolo LED 2700K, parete curva THREAD &amp; FORM e sospensione opalina L4",
+                thread_z3: "Volume a tutta altezza in intonaco a calce, portali ad arco H 2,350 mm e tendaggi in lino taupe",
+                thread_z4: "Porta ad arco D-01 in rovere bianco segato di quarto (900×2,350 mm) con scaffalatura interna",
+                thread_z5: "Vetrata frameless in vetro extrachiaro 15 mm su profili bronzo anodizzato e doppie teche manichini",
+                thread_mat_heading: "Finiture &amp; Illuminazione",
+                thread_m1_val: "Intonaco a calce caldo su pareti/controsoffitto + pavimento continuo in microcemento alabastro",
+                thread_m2_val: "Travertino romano avorio taglio falda levigato + rovere europeo naturale per mensole e porta BOH",
+                thread_m3_val: "Ottone satinato invecchiato (barre Ø25 mm), lino-lana taupe per camerini e bronzo scuro per infissi",
+                thread_m4_val: "Griglia 3×3 faretti trimless 3000K CRI 95+, gole LED perimetrali 2700K su soffitto e nicchie, globo 2400K",
                 loft_eyebrow: "Progetto Architettonico &amp; 3D · 79,20 m² · 6,00 × 9,00 × 5,20 m",
                 loft_zoom: "Ingrandisci tavola",
                 loft_cam_heading: "Viste Camera &amp; Continuità dei Render",
@@ -2317,7 +2491,27 @@
                 interior2_title: "Atelier Loft — Small Modern Loft",
                 interior2_desc: "79.20 m² double-height loft (6.00 × 9.00 × 5.20 m) with mezzanine. Board-formed concrete, micro-cement, charcoal & walnut kitchen, floating stair, and CAD + 3D sheets.",
                 interior2_cta: "Open project &amp; plates →",
-                interior3_desc: "Exclusive residence with central courtyard and ancient olive tree. Dark timber boiserie, polished marble, and glass facades opening to a private pool.",
+                interior3_title: "Thread &amp; Form — Boutique",
+                interior3_desc: "Minimalist 50.3 m² boutique (6.80 × 7.40 × 3.40 m). Limewash plaster, Roman travertine islands, backlit arched niches, full-height fitting rooms, and CAD + 3D sheets.",
+                interior3_cta: "Open project &amp; plates →",
+                thread_eyebrow: "Boutique Retail &amp; 3D Interiors · 50.3 m² · 6.80 × 7.40 × 3.40 m",
+                thread_cam_heading: "3D Views &amp; Architectural Continuity",
+                thread_cam_sub: "Renders matched 1:1 to Sheets A-101, A-102, A-103, and A-201",
+                thread_c1_title: "Main Entrance Perspective",
+                thread_c1_desc: "Curved cashwrap wall with THREAD &amp; FORM signage, Ø140 opal globe pendant, full-height FR-01/02 arched fitting rooms, D-01 oak door, and travertine tables.",
+                thread_c2_title: "Reverse View Toward Storefront",
+                thread_c2_desc: "Looking south toward the frameless glass storefront P-01, symmetrical mannequin vitrine boxes SF-01/02 on travertine plinths, and East/West arched niches.",
+                thread_sched_heading: "CAD Zones &amp; Key Elements",
+                thread_z1: "Seamless microcement floor, dual organic Roman travertine tables (H 500 / 380 mm), East/West arched niches",
+                thread_z2: "Curved R450 cashwrap counter with 2700K LED toe-kick, curved THREAD &amp; FORM wall, and L4 opal globe pendant",
+                thread_z3: "Full-height limewash plaster enclosure, 2,350 mm arched portals, and heavyweight taupe linen drapery",
+                thread_z4: "Quarter-sawn white oak arched door D-01 (900×2,350 mm) with internal stock shelving",
+                thread_z5: "15 mm low-iron frameless storefront in dark anodized bronze channels with dual mannequin vitrine boxes",
+                thread_mat_heading: "Finishes &amp; Lighting",
+                thread_m1_val: "Warm mineral limewash plaster walls &amp; ceiling + seamless alabaster microcement flooring",
+                thread_m2_val: "Vein-cut honed Ivory Roman travertine + quarter-sawn European raw oak shelves &amp; BOH door",
+                thread_m3_val: "Aged satin brass hanging rails (Ø25 mm), warm taupe linen-wool drapery, and oil-rubbed bronze channels",
+                thread_m4_val: "3×3 trimless 3000K CRI 95+ downlights, 2700K perimeter grazing LED coves at ceiling &amp; niches, 2400K pendant",
                 loft_eyebrow: "Architectural &amp; 3D Project · 79.20 m² · 6.00 × 9.00 × 5.20 m",
                 loft_zoom: "Zoom plate",
                 loft_cam_heading: "Camera Views &amp; Render Continuity",
@@ -2516,12 +2710,14 @@
 
         function openLoftLightbox() {
             const lb = document.getElementById('loftLightbox');
+            lb.classList.remove('svg-bg');
             document.getElementById('loftLightboxImg').src = document.getElementById('loftStageImg').src;
             lb.classList.add('open');
         }
 
         function closeLoftLightbox() {
-            document.getElementById('loftLightbox').classList.remove('open');
+            const lb = document.getElementById('loftLightbox');
+            lb.classList.remove('open', 'svg-bg');
         }
 
         document.addEventListener('keydown', (e) => {
@@ -2532,6 +2728,8 @@
                     closeLoftModal();
                 } else if (document.getElementById('legnaiaModal').classList.contains('open')) {
                     closeLegnaiaModal();
+                } else if (document.getElementById('threadModal').classList.contains('open')) {
+                    closeThreadModal();
                 }
             }
         });
@@ -2612,7 +2810,99 @@
 
         function openLegnaiaLightbox() {
             const lb = document.getElementById('loftLightbox');
+            lb.classList.remove('svg-bg');
             document.getElementById('loftLightboxImg').src = document.getElementById('legnaiaStageImg').src;
+            lb.classList.add('open');
+        }
+
+        // Thread & Form Boutique Modal & Plate Switcher
+        const threadPlates = {
+            'angle01': {
+                src: 'thread-and-form/01-north-entrance-render.jpg',
+                isSvg: false,
+                title: 'Angle 01 · Perspective Looking North',
+                sub_it: "Vista dall'ingresso verso banco cassa curvo, camerini ad arco a tutta altezza, porta magazzino e tavoli in travertino",
+                sub_en: 'Perspective from entrance toward curved cashwrap wall, full-height arched fitting rooms, oak BOH door, and travertine islands'
+            },
+            'angle02': {
+                src: 'thread-and-form/02-south-reverse-render.jpg',
+                isSvg: false,
+                title: 'Angle 02 · Reverse View Looking South',
+                sub_it: 'Vista verso il portale vetrato frameless, le due vetrine simmetriche con manichini e le nicchie laterali',
+                sub_en: 'Reverse perspective toward frameless glass storefront portal, symmetrical mannequin vitrines, and arched display niches'
+            },
+            'a101': {
+                src: 'thread-and-form/A-101-ground-floor-plan.svg',
+                isSvg: true,
+                title: 'Sheet A-101 · Ground Floor Plan (1:50 @ A1)',
+                sub_it: 'Pianta architettonica 6,80 × 7,40 m (50,3 m²) con arredi, camerini FR-01/02 e keynotes 01–14',
+                sub_en: 'Architectural floor plan 6.80 × 7.40 m (50.3 m²) with fixtures, FR-01/02 fitting rooms, and keynotes 01–14'
+            },
+            'a102': {
+                src: 'thread-and-form/A-102-reflected-ceiling-plan.svg',
+                isSvg: true,
+                title: 'Sheet A-102 · Reflected Ceiling & Lighting Plan (1:50 @ A1)',
+                sub_it: 'Controsoffitto a +3,400 mm con griglia 3×3 faretti trimless L1, gole LED L2/L3 e sospensione L4',
+                sub_en: 'Reflected ceiling at +3,400 mm showing 3×3 trimless downlights L1, perimeter coves L2/L3, and globe pendant L4'
+            },
+            'a103': {
+                src: 'thread-and-form/A-103-architectural-cad-plan.svg',
+                isSvg: true,
+                title: 'Sheet A-103 · Architectural CAD Construction Plan',
+                sub_it: 'Tavola esecutiva CAD con griglie A–D / 1–5, abaco partizioni, porte e quote strutturali',
+                sub_en: 'CAD construction plan with structural grids A–D / 1–5, partition schedule, doors, and dimensions'
+            },
+            'a201': {
+                src: 'thread-and-form/A-201-sections-and-elevation.svg',
+                isSvg: true,
+                title: "Sheet A-201 · North Elevation & Sections A-A' / B-B' (1:50 @ A1)",
+                sub_it: 'Prospetto interno Nord e sezioni longitudinali/trasversali con quote altimetriche (+3,400 / +3,900 mm)',
+                sub_en: 'North interior elevation and architectural sections showing +3,400 mm ceiling and +3,900 mm slab datums'
+            }
+        };
+
+        let currentThreadPlate = 'angle01';
+
+        function selectThreadPlate(plateId) {
+            const plate = threadPlates[plateId];
+            if (!plate) return;
+            currentThreadPlate = plateId;
+            const img = document.getElementById('threadStageImg');
+            const wrap = document.getElementById('threadStageWrap');
+            img.src = plate.src;
+            img.alt = plate.title;
+            wrap.classList.toggle('svg-bg', !!plate.isSvg);
+            document.getElementById('threadStageTitle').textContent = plate.title;
+            document.getElementById('threadStageSub').textContent = currentLang === 'en' ? plate.sub_en : plate.sub_it;
+
+            document.querySelectorAll('#threadPlateTabs .loft-plate-tab').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.plate === plateId);
+            });
+            document.querySelectorAll('[data-thread-card]').forEach(card => {
+                card.classList.toggle('active', card.dataset.threadCard === plateId);
+            });
+        }
+
+        function openThreadModal() {
+            const modal = document.getElementById('threadModal');
+            selectThreadPlate(currentThreadPlate);
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeThreadModal() {
+            const modal = document.getElementById('threadModal');
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        function openThreadLightbox() {
+            const lb = document.getElementById('loftLightbox');
+            const plate = threadPlates[currentThreadPlate];
+            lb.classList.toggle('svg-bg', !!(plate && plate.isSvg));
+            document.getElementById('loftLightboxImg').src = document.getElementById('threadStageImg').src;
             lb.classList.add('open');
         }
     </script>
