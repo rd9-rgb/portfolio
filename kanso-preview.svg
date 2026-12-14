@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#191816"/>
+      <stop offset="100%" stop-color="#272420"/>
+    </linearGradient>
+    <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C89B74"/>
+      <stop offset="100%" stop-color="#8C5F3E"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAE4D8"/>
+      <stop offset="100%" stop-color="#CFC6B6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+
+  <!-- Subtle Architectural Grid -->
+  <g stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="500"/>
+    <line x1="240" y1="0" x2="240" y2="500"/>
+    <line x1="400" y1="0" x2="400" y2="500"/>
+    <line x1="560" y1="0" x2="560" y2="500"/>
+    <line x1="720" y1="0" x2="720" y2="500"/>
+    <line x1="0" y1="100" x2="800" y2="100"/>
+    <line x1="0" y1="250" x2="800" y2="250"/>
+    <line x1="0" y1="400" x2="800" y2="400"/>
+  </g>
+
+  <!-- Kanso Monogram -->
+  <g transform="translate(64, 54)">
+    <rect x="0" y="0" width="38" height="38" rx="6" fill="none" stroke="url(#bronze)" stroke-width="1.8"/>
+    <line x1="12" y1="8" x2="12" y2="30" stroke="#F6F4EF" stroke-width="2.2"/>
+    <path d="M13 19 L26 9 M17 16 L27 30" stroke="url(#bronze)" stroke-width="2.2" fill="none"/>
+    <text x="52" y="18" fill="#F6F4EF" font-family="Georgia, serif" font-size="18" letter-spacing="2">KANSO STUDIO</text>
+    <text x="52" y="34" fill="#9A948A" font-family="monospace" font-size="10" letter-spacing="2.5">MILANO · ARREDI SU MISURA</text>
+  </g>
+
+  <!-- Minimalist Architectural Table Elevation -->
+  <g transform="translate(170, 175)">
+    <!-- Soft shadow -->
+    <ellipse cx="230" cy="182" rx="195" ry="14" fill="#000000" fill-opacity="0.45"/>
+    <!-- Left & Right Cylindrical Travertine Plinths -->
+    <rect x="75" y="64" width="68" height="114" rx="4" fill="url(#stone)"/>
+    <rect x="317" y="64" width="68" height="114" rx="4" fill="url(#stone)"/>
+    <!-- Fluted lines on plinths -->
+    <g stroke="#B8AE9C" stroke-width="1">
+      <line x1="89" y1="68" x2="89" y2="174"/><line x1="103" y1="68" x2="103" y2="174"/>
+      <line x1="117" y1="68" x2="117" y2="174"/><line x1="131" y1="68" x2="131" y2="174"/>
+      <line x1="331" y1="68" x2="331" y2="174"/><line x1="345" y1="68" x2="345" y2="174"/>
+      <line x1="359" y1="68" x2="359" y2="174"/><line x1="373" y1="68" x2="373" y2="174"/>
+    </g>
+    <!-- Tabletop in Smoked Oak + Bronze Inlay -->
+    <rect x="20" y="42" width="420" height="22" rx="11" fill="#5D4432"/>
+    <rect x="20" y="59" width="420" height="4" rx="2" fill="url(#bronze)"/>
+    <!-- Dimension Callouts -->
+    <g stroke="#C89B74" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3,3">
+      <line x1="20" y1="18" x2="440" y2="18"/>
+      <line x1="20" y1="12" x2="20" y2="42"/>
+      <line x1="440" y1="12" x2="440" y2="42"/>
+    </g>
+    <text x="230" y="12" fill="#C89B74" font-family="monospace" font-size="11" text-anchor="middle" letter-spacing="1.5">K-01 MONOLITE · 2600 × 1050 × 750 MM</text>
+  </g>
+
+  <!-- Material Swatch Pills -->
+  <g transform="translate(64, 422)">
+    <circle cx="12" cy="12" r="9" fill="#5D4432" stroke="#C89B74" stroke-width="1.5"/>
+    <circle cx="38" cy="12" r="9" fill="#EAE4D8" stroke="#9A948A" stroke-width="1"/>
+    <circle cx="64" cy="12" r="9" fill="#C89B74" stroke="#F6F4EF" stroke-width="1"/>
+    <text x="88" y="16" fill="#B6AFA4" font-family="monospace" font-size="11" letter-spacing="1.5">NOCE · TRAVERTINO · OTTONE</text>
+  </g>
+</svg>

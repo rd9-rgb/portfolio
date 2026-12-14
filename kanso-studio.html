@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanso Studio — Showroom Arredi & Design su Misura | Milano</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F6F4EF;
+            --surface: #FFFFFF;
+            --stone: #ECE8E0;
+            --obsidian: #141413;
+            --charcoal: #22211F;
+            --muted: #6E6A63;
+            --bronze: #A47148;
+            --bronze-light: #C89B74;
+            --sage: #6A7665;
+            --border: rgba(20, 20, 19, 0.1);
+            --radius: 18px;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--obsidian);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 500; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 2px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--bronze), var(--bronze-light));
+            z-index: 1200;
+            transition: width 0.08s linear;
+        }
+
+        /* Floating Glass Nav */
+        .nav-wrap {
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1240px, 94%);
+            z-index: 1000;
+        }
+
+        nav {
+            background: rgba(246, 244, 239, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 0.7rem 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 12px 32px rgba(20, 20, 19, 0.06);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            text-decoration: none;
+            color: var(--obsidian);
+        }
+
+        .brand-mark { width: 32px; height: 32px; flex-shrink: 0; }
+        .brand-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .brand-text span { color: var(--bronze); font-style: italic; font-weight: 400; }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-size: 0.78rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            transition: color 0.25s;
+        }
+
+        .nav-links a:hover { color: var(--bronze); }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .lang-switch {
+            display: flex;
+            background: var(--stone);
+            padding: 0.2rem;
+            border-radius: 999px;
+        }
+
+        .lang-switch button {
+            border: none;
+            background: none;
+            padding: 0.3rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--muted);
+            transition: all 0.25s;
+        }
+
+        .lang-switch button.active {
+            background: var(--surface);
+            color: var(--obsidian);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .nav-cta {
+            padding: 0.55rem 1.15rem;
+            border-radius: 999px;
+            background: var(--obsidian);
+            color: var(--bg);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            transition: background 0.25s;
+        }
+
+        .nav-cta:hover { background: var(--bronze); }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            padding: 0.3rem;
+        }
+        .hamburger span { width: 20px; height: 1.8px; background: var(--obsidian); }
+
+        /* Hero */
+        .hero {
+            padding: 8.5rem 5% 4.5rem;
+            max-width: 1320px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 3.5rem;
+            align-items: center;
+            min-height: 92vh;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--bronze);
+            margin-bottom: 1.4rem;
+        }
+
+        .eyebrow::before {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: var(--bronze);
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 5.5vw, 5.1rem);
+            line-height: 1.04;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--bronze);
+            font-weight: 400;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--muted);
+            max-width: 540px;
+            margin-bottom: 2.2rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2.8rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.95rem 1.85rem;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 0.84rem;
+            font-weight: 500;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            transition: all 0.3s var(--ease);
+            cursor: pointer;
+            border: 1px solid var(--obsidian);
+        }
+
+        .btn-primary { background: var(--obsidian); color: var(--bg); }
+        .btn-primary:hover { background: var(--bronze); border-color: var(--bronze); transform: translateY(-2px); }
+        .btn-ghost { background: transparent; color: var(--obsidian); }
+        .btn-ghost:hover { background: var(--stone); }
+
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .metric-val {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.1rem;
+            font-weight: 600;
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        .metric-lbl {
+            font-size: 0.76rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-stage {
+            background: var(--obsidian);
+            border-radius: 24px;
+            padding: 1.5rem;
+            color: var(--bg);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 70px rgba(20, 20, 19, 0.16);
+        }
+
+        .hero-stage-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--bronze-light);
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+        }
+
+        .hero-stage-photo {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 14px;
+            display: block;
+        }
+
+        .hero-stage-caption {
+            margin-top: 1.25rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: rgba(246, 244, 239, 0.72);
+        }
+
+        /* Sections */
+        section { padding: 6rem 5%; max-width: 1320px; margin: 0 auto; }
+
+        .sec-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .sec-head h2 {
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            line-height: 1.08;
+        }
+
+        .sec-head h2 em { font-style: italic; color: var(--bronze); font-weight: 400; }
+        .sec-head p { max-width: 460px; color: var(--muted); font-size: 0.96rem; }
+
+        /* Bento Manifesto */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.25rem;
+        }
+
+        .bento-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+        }
+
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 45px rgba(20, 20, 19, 0.06);
+        }
+
+        .bento-dark {
+            background: var(--obsidian);
+            color: var(--bg);
+            border-color: transparent;
+        }
+        .bento-dark p { color: rgba(246, 244, 239, 0.72); }
+
+        .bento-7 { grid-column: span 7; }
+        .bento-5 { grid-column: span 5; }
+        .bento-4 { grid-column: span 4; }
+
+        .bento-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            color: var(--bronze);
+            margin-bottom: 0.85rem;
+            display: block;
+        }
+
+        .bento-card h3 { font-size: 1.75rem; margin-bottom: 0.75rem; line-height: 1.15; }
+        .bento-card p { font-size: 0.92rem; color: var(--muted); }
+        .bento-dark p { color: rgba(246, 244, 239, 0.72); }
+
+        /* Interactive Configurator */
+        .config-shell {
+            background: var(--obsidian);
+            color: var(--bg);
+            border-radius: 26px;
+            padding: 3rem;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 2.5rem;
+            align-items: stretch;
+        }
+
+        .config-preview {
+            background: #1C1B19;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 18px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .config-preview-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--bronze-light);
+        }
+
+        .config-svg-box {
+            padding: 2rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .config-svg-box svg { width: 100%; max-width: 480px; height: auto; }
+
+        .config-specs-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.82rem;
+        }
+
+        .config-specs-bar span {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.66rem;
+            color: rgba(246,244,239,0.5);
+            text-transform: uppercase;
+            margin-bottom: 0.2rem;
+        }
+
+        .config-controls { display: flex; flex-direction: column; gap: 1.4rem; }
+
+        .ctrl-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(246,244,239,0.6);
+            margin-bottom: 0.65rem;
+            display: block;
+        }
+
+        .pill-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+        .pill-btn {
+            padding: 0.55rem 0.95rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.14);
+            background: rgba(255,255,255,0.03);
+            color: var(--bg);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pill-btn:hover { border-color: var(--bronze-light); }
+        .pill-btn.active {
+            background: var(--bronze);
+            border-color: var(--bronze);
+            color: white;
+        }
+
+        .swatch-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+        .swatch-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.5rem 0.85rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.14);
+            background: rgba(255,255,255,0.03);
+            color: var(--bg);
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .swatch-btn.active { border-color: var(--bronze-light); background: rgba(200, 155, 116, 0.16); }
+
+        .swatch-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.35);
+            flex-shrink: 0;
+        }
+
+        .config-price-box {
+            margin-top: auto;
+            padding: 1.25rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .config-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--bronze-light);
+            line-height: 1;
+        }
+
+        /* Catalog */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.1rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--charcoal);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .filter-btn.active {
+            background: var(--obsidian);
+            color: var(--bg);
+            border-color: var(--obsidian);
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .item-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+        }
+
+        .item-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 44px rgba(20, 20, 19, 0.08);
+        }
+
+        .item-card.hidden { display: none; }
+
+        .item-visual {
+            background: var(--stone);
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 230px;
+            overflow: hidden;
+        }
+
+        .item-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s var(--ease);
+        }
+
+        .item-card:hover .item-visual img {
+            transform: scale(1.06);
+        }
+
+        .item-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .item-meta {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--bronze);
+            margin-bottom: 0.5rem;
+        }
+
+        .item-body h3 { font-size: 1.5rem; margin-bottom: 0.45rem; }
+        .item-body p { font-size: 0.86rem; color: var(--muted); flex-grow: 1; margin-bottom: 1.1rem; }
+
+        .item-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 0.9rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+        }
+
+        .item-foot strong { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; }
+        .item-foot button {
+            background: none;
+            border: none;
+            color: var(--bronze);
+            font-weight: 600;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        /* Material Library */
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+        }
+
+        .mat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .mat-swatch {
+            height: 120px;
+            position: relative;
+        }
+
+        .mat-body { padding: 1.35rem; }
+        .mat-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--bronze);
+            letter-spacing: 1px;
+        }
+        .mat-body h3 { font-size: 1.35rem; margin: 0.35rem 0; }
+        .mat-body p { font-size: 0.83rem; color: var(--muted); }
+
+        /* Process & Showroom Form */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .step-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+        }
+
+        .step-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.6rem;
+            color: var(--bronze);
+            line-height: 1;
+            margin-bottom: 0.75rem;
+        }
+
+        .booking-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .fg { margin-bottom: 1rem; }
+        .fg label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 0.4rem;
+            color: var(--charcoal);
+        }
+
+        .fg input, .fg select, .fg textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--bg);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.92rem;
+        }
+
+        .fg textarea { min-height: 96px; resize: vertical; }
+
+        .confirm-banner {
+            display: none;
+            padding: 2rem;
+            background: #EFF3EC;
+            border: 1px solid var(--sage);
+            border-radius: 14px;
+            text-align: center;
+        }
+        .confirm-banner.show { display: block; }
+
+        /* Footer */
+        footer {
+            background: var(--obsidian);
+            color: rgba(246, 244, 239, 0.7);
+            padding: 4rem 5% 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-copy {
+            max-width: 1320px;
+            margin: 1.5rem auto 0;
+            font-size: 0.8rem;
+            color: rgba(246, 244, 239, 0.45);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 960px) {
+            .hero, .config-shell, .booking-box { grid-template-columns: 1fr; }
+            .bento-7, .bento-5, .bento-4 { grid-column: span 12; }
+            .catalog-grid, .process-grid { grid-template-columns: 1fr; }
+            .materials-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-links, .nav-cta { display: none; }
+            .nav-links.open {
+                display: flex;
+                position: absolute;
+                top: 4.3rem; left: 0; right: 0;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 18px;
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1rem;
+            }
+            .hamburger { display: flex; }
+        }
+
+        @media (max-width: 600px) {
+            .materials-grid, .form-grid, .hero-metrics, .config-specs-bar { grid-template-columns: 1fr; }
+            .config-shell, .booking-box { padding: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <div class="nav-wrap">
+        <nav>
+            <a href="#top" class="brand">
+                <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+                    <rect x="2" y="2" width="36" height="36" rx="7" fill="none" stroke="#A47148" stroke-width="1.8"/>
+                    <line x1="13" y1="9" x2="13" y2="31" stroke="#141413" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M14 20 L27 10 M18 17 L28 31" stroke="#A47148" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                </svg>
+                <span class="brand-text">Kanso <span>Studio</span></span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#manifesto" data-key="nav_studio">Studio</a></li>
+                <li><a href="#configurator" data-key="nav_config">Configuratore</a></li>
+                <li><a href="#collezione" data-key="nav_coll">Collezione</a></li>
+                <li><a href="#materiali" data-key="nav_mat">Materiali</a></li>
+                <li><a href="#showroom" data-key="nav_showroom">Showroom</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="lang-switch">
+                    <button class="active" data-lang="it" onclick="setLang('it')">IT</button>
+                    <button data-lang="en" onclick="setLang('en')">EN</button>
+                </div>
+                <a href="#showroom" class="nav-cta" data-key="nav_book">Appuntamento</a>
+                <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <header class="hero" id="top">
+        <div>
+            <div class="eyebrow" data-key="hero_eye">Milano · Brera Design District</div>
+            <h1 data-key="hero_title">Architettura domestica <em>su misura</em>, scolpita nella materia.</h1>
+            <p class="hero-desc" data-key="hero_desc">Kanso Studio progetta e realizza arredi architettonici in edizione numerata. Uniamo falegnameria di precisione, pietra naturale e proporzioni essenziali per spazi residenziali e boutique.</p>
+            <div class="hero-btns">
+                <a href="#configurator" class="btn btn-primary" data-key="hero_cta1">Configura un Pezzo</a>
+                <a href="#collezione" class="btn btn-ghost" data-key="hero_cta2">Esplora la Collezione</a>
+            </div>
+            <div class="hero-metrics">
+                <div>
+                    <div class="metric-val">42+</div>
+                    <div class="metric-lbl" data-key="m1">Progetti su misura</div>
+                </div>
+                <div>
+                    <div class="metric-val">0.2 mm</div>
+                    <div class="metric-lbl" data-key="m2">Precisione CNC + Mano</div>
+                </div>
+                <div>
+                    <div class="metric-val">100%</div>
+                    <div class="metric-lbl" data-key="m3">Legno FSC &amp; Pietra</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-stage">
+            <div class="hero-stage-badge">
+                <span>PIECE K-01 · MONOLITE</span>
+                <span>EDITION 2026</span>
+            </div>
+            <img class="hero-stage-photo" src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1200&q=85" alt="Kanso Studio — Showroom Arredi su Misura">
+            <div class="hero-stage-caption">
+                <span data-key="hero_cap1">Noce Canaletto + Travertino</span>
+                <span class="mono">€ 4.850</span>
+            </div>
+        </div>
+    </header>
+
+    <section id="manifesto" class="fade-in">
+        <div class="sec-head">
+            <h2 data-key="man_title">Il Manifesto <em>Bento</em></h2>
+            <p data-key="man_desc">Ogni arredo nasce dal dialogo tra disegno architettonico, lavorazione artigianale lombarda e materiali che invecchiano con grazia.</p>
+        </div>
+        <div class="bento-grid">
+            <div class="bento-card bento-7">
+                <span class="bento-tag" data-key="b1_tag">01 · Filosofia Kanso</span>
+                <h3 data-key="b1_title">Semplicità che nasce dalla sottrazione, non dalla mancanza.</h3>
+                <p data-key="b1_desc">Eliminiamo ferramenta visibile e giunzioni superflue: ogni incastro a coda di rondine, profilo in ottone fresato dal pieno e blocco in travertino è progettato per durare generazioni.</p>
+            </div>
+            <div class="bento-card bento-dark bento-5">
+                <span class="bento-tag" data-key="b2_tag">02 · Atelier Brera</span>
+                <h3 data-key="b2_title">Via Solferino 18, Milano</h3>
+                <p data-key="b2_desc">Un laboratorio aperto ad architetti e privati dove toccare oltre 60 campioni di essenze, pietre naturali, metalli bruniti e tessuti materici.</p>
+            </div>
+            <div class="bento-card bento-4">
+                <span class="bento-tag" data-key="b3_tag">03 · Finiture</span>
+                <h3 data-key="b3_title">Oli Naturali 0% VOC</h3>
+                <p data-key="b3_desc">Trattamenti opachi a cera d'api e oli vegetali che preservano la porosità tattile del legno.</p>
+            </div>
+            <div class="bento-card bento-4">
+                <span class="bento-tag" data-key="b4_tag">04 · Su Misura</span>
+                <h3 data-key="b4_title">Adattamento Millimetrico</h3>
+                <p data-key="b4_desc">Ogni pezzo della collezione può essere ricalibrato su pianta e sezione del tuo progetto.</p>
+            </div>
+            <div class="bento-card bento-4">
+                <span class="bento-tag" data-key="b5_tag">05 · Consegna</span>
+                <h3 data-key="b5_title">6–8 Settimane</h3>
+                <p data-key="b5_desc">Produzione in Brianza e installazione diretta con team specializzato in tutta Italia ed Europa.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="configurator" class="fade-in">
+        <div class="sec-head">
+            <h2 data-key="cfg_title">Configuratore <em>Materico</em></h2>
+            <p data-key="cfg_desc">Seleziona il modello, l'essenza principale e il dettaglio metallico per visualizzare l'elevazione tecnica e la stima su misura.</p>
+        </div>
+        <div class="config-shell">
+            <div class="config-preview">
+                <div class="config-preview-top">
+                    <span id="cfgCode">K-01 · TAVOLO MONOLITE</span>
+                    <span id="cfgLead">6–7 SETTIMANE</span>
+                </div>
+                <div class="config-svg-box" id="cfgSvgBox"></div>
+                <div class="config-specs-bar">
+                    <div>
+                        <span data-key="cfg_dim_lbl">Dimensioni</span>
+                        <strong id="cfgDim">260 × 105 × 75 cm</strong>
+                    </div>
+                    <div>
+                        <span data-key="cfg_mat_lbl">Materia</span>
+                        <strong id="cfgMatName">Noce Canaletto</strong>
+                    </div>
+                    <div>
+                        <span data-key="cfg_met_lbl">Metallo</span>
+                        <strong id="cfgMetName">Ottone Spazzolato</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="config-controls">
+                <div>
+                    <span class="ctrl-label" data-key="cfg_step1">1. Scegli il Pezzo</span>
+                    <div class="pill-group" id="pieceButtons">
+                        <button class="pill-btn active" onclick="setPiece('k01', this)">K-01 Monolite</button>
+                        <button class="pill-btn" onclick="setPiece('k02', this)">K-02 Credenza</button>
+                        <button class="pill-btn" onclick="setPiece('k03', this)">K-03 Poltrona</button>
+                        <button class="pill-btn" onclick="setPiece('k04', this)">K-04 Libreria</button>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="ctrl-label" data-key="cfg_step2">2. Essenza o Pietra</span>
+                    <div class="swatch-row" id="woodButtons">
+                        <button class="swatch-btn active" onclick="setWood('noce', this)"><span class="swatch-dot" style="background:#5B4230"></span>Noce Canaletto</button>
+                        <button class="swatch-btn" onclick="setWood('rovere', this)"><span class="swatch-dot" style="background:#8E7458"></span>Rovere Fumé</button>
+                        <button class="swatch-btn" onclick="setWood('travertino', this)"><span class="swatch-dot" style="background:#DDD5C5"></span>Travertino</button>
+                        <button class="swatch-btn" onclick="setWood('ebano', this)"><span class="swatch-dot" style="background:#2A2724"></span>Frassino Nero</button>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="ctrl-label" data-key="cfg_step3">3. Dettaglio Metallico</span>
+                    <div class="swatch-row" id="metalButtons">
+                        <button class="swatch-btn active" onclick="setMetal('ottone', this)"><span class="swatch-dot" style="background:#C89B74"></span>Ottone Spazzolato</button>
+                        <button class="swatch-btn" onclick="setMetal('brunito', this)"><span class="swatch-dot" style="background:#3A3835"></span>Ferro Brunito</button>
+                        <button class="swatch-btn" onclick="setMetal('bronzo', this)"><span class="swatch-dot" style="background:#7B583E"></span>Bronzo Anodizzato</button>
+                    </div>
+                </div>
+
+                <div class="config-price-box">
+                    <div>
+                        <span class="ctrl-label" style="margin-bottom:0.2rem" data-key="cfg_est_lbl">Stima Su Misura</span>
+                        <div class="config-price" id="cfgPrice">€ 4.850</div>
+                    </div>
+                    <a href="#showroom" class="btn btn-primary" style="background:var(--bronze);border-color:var(--bronze);" onclick="prefillInquiry()" data-key="cfg_cta">Richiedi Scheda</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="collezione" class="fade-in">
+        <div class="sec-head">
+            <h2 data-key="col_title">Collezione <em>Permanente</em></h2>
+            <p data-key="col_desc">Filtra per tipologia e carica qualsiasi pezzo direttamente nel configuratore materico.</p>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterCatalog('all', this)" data-key="flt_all">Tutti</button>
+            <button class="filter-btn" onclick="filterCatalog('tavoli', this)" data-key="flt_tables">Tavoli</button>
+            <button class="filter-btn" onclick="filterCatalog('contenitori', this)" data-key="flt_storage">Contenitori</button>
+            <button class="filter-btn" onclick="filterCatalog('sedute', this)" data-key="flt_seating">Sedute</button>
+        </div>
+
+        <div class="catalog-grid">
+            <article class="item-card" data-cat="tavoli">
+                <div class="item-visual">
+                    <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=800&q=85" alt="Tavolo Monolite K-01" loading="lazy">
+                </div>
+                <div class="item-body">
+                    <div class="item-meta"><span>K-01 · TAVOLI</span><span>260 × 105 CM</span></div>
+                    <h3>Tavolo Monolite</h3>
+                    <p data-key="c1_desc">Piano in massello di noce con bordo bisellato e doppie basi cilindriche scanalate in travertino romano.</p>
+                    <div class="item-foot">
+                        <strong>€ 4.850</strong>
+                        <button onclick="jumpConfig('k01')" data-key="load_cfg">Configura →</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="item-card" data-cat="contenitori">
+                <div class="item-visual">
+                    <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=85" alt="Credenza Tatami K-02" loading="lazy">
+                </div>
+                <div class="item-body">
+                    <div class="item-meta"><span>K-02 · CONTENITORI</span><span>220 × 48 CM</span></div>
+                    <h3>Credenza Tatami</h3>
+                    <p data-key="c2_desc">Ante cannettate a passo stretto con top in travertino incassato e telaio portante in ottone spazzolato.</p>
+                    <div class="item-foot">
+                        <strong>€ 3.900</strong>
+                        <button onclick="jumpConfig('k02')" data-key="load_cfg">Configura →</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="item-card" data-cat="sedute">
+                <div class="item-visual">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=85" alt="Poltrona Kyoto K-03" loading="lazy">
+                </div>
+                <div class="item-body">
+                    <div class="item-meta"><span>K-03 · SEDUTE</span><span>78 × 82 CM</span></div>
+                    <h3>Poltrona Kyoto</h3>
+                    <p data-key="c3_desc">Struttura bassa a incastro giapponese con cuscinatura in pelle pieno fiore o bouclé naturale.</p>
+                    <div class="item-foot">
+                        <strong>€ 2.150</strong>
+                        <button onclick="jumpConfig('k03')" data-key="load_cfg">Configura →</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="item-card" data-cat="contenitori">
+                <div class="item-visual">
+                    <img src="https://images.unsplash.com/photo-1594620302200-9a762244a156?w=800&q=85" alt="Libreria Telaio K-04" loading="lazy">
+                </div>
+                <div class="item-body">
+                    <div class="item-meta"><span>K-04 · SISTEMI</span><span>320 × 240 CM</span></div>
+                    <h3>Libreria Telaio</h3>
+                    <p data-key="c4_desc">Sistema modulare pavimento-soffitto con montanti in ferro brunito e ripiani in rovere fumé da 30 mm.</p>
+                    <div class="item-foot">
+                        <strong>€ 5.400</strong>
+                        <button onclick="jumpConfig('k04')" data-key="load_cfg">Configura →</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="item-card" data-cat="tavoli">
+                <div class="item-visual">
+                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=85" alt="Tavolino Pietra K-05" loading="lazy">
+                </div>
+                <div class="item-body">
+                    <div class="item-meta"><span>K-05 · TAVOLI</span><span>Ø 115 × 34 CM</span></div>
+                    <h3>Tavolino Pietra</h3>
+                    <p data-key="c5_desc">Tavolino basso organico ricavato da blocco pieno di travertino non stuccato con profilo a toro.</p>
+                    <div class="item-foot">
+                        <strong>€ 1.850</strong>
+                        <button onclick="jumpConfig('k01')" data-key="load_cfg">Configura →</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="item-card" data-cat="sedute">
+                <div class="item-visual">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=85" alt="Panca Sospesa K-06" loading="lazy">
+                </div>
+                <div class="item-body">
+                    <div class="item-meta"><span>K-06 · SEDUTE</span><span>180 × 44 CM</span></div>
+                    <h3>Panca Sospesa</h3>
+                    <p data-key="c6_desc">Panca da ingresso o fondo letto in noce massello con piedini arretrati in ferro brunito.</p>
+                    <div class="item-foot">
+                        <strong>€ 1.490</strong>
+                        <button onclick="jumpConfig('k03')" data-key="load_cfg">Configura →</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="materiali" class="fade-in">
+        <div class="sec-head">
+            <h2 data-key="mat_title">Libreria <em>Materica</em></h2>
+            <p data-key="mat_desc">Selezioniamo materiali autentici, lavorati senza vernici sintetiche per valorizzare venature, porosità e patina.</p>
+        </div>
+        <div class="materials-grid">
+            <div class="mat-card">
+                <div class="mat-swatch" style="background:linear-gradient(135deg,#6B4F3B,#473324)"></div>
+                <div class="mat-body">
+                    <div class="mat-code">MAT-01 · FSC</div>
+                    <h3>Noce Canaletto</h3>
+                    <p data-key="m_d1">Essenza calda a fibra compatta, finita a olio opaco naturale.</p>
+                </div>
+            </div>
+            <div class="mat-card">
+                <div class="mat-swatch" style="background:linear-gradient(135deg,#EAE4D8,#CFC6B6)"></div>
+                <div class="mat-body">
+                    <div class="mat-code">MAT-02 · TIVOLI</div>
+                    <h3>Travertino Romano</h3>
+                    <p data-key="m_d2">Taglio falda levigato a poro aperto con protettivo invisibile.</p>
+                </div>
+            </div>
+            <div class="mat-card">
+                <div class="mat-swatch" style="background:linear-gradient(135deg,#D5AE84,#9A6B4C)"></div>
+                <div class="mat-body">
+                    <div class="mat-code">MAT-03 · SOLID</div>
+                    <h3>Ottone Spazzolato</h3>
+                    <p data-key="m_d3">Ottone massiccio non laccato, spazzolato a mano per patina viva.</p>
+                </div>
+            </div>
+            <div class="mat-card">
+                <div class="mat-swatch" style="background:linear-gradient(135deg,#3C3A37,#1F1E1C)"></div>
+                <div class="mat-body">
+                    <div class="mat-code">MAT-04 · STEEL</div>
+                    <h3>Ferro Brunito</h3>
+                    <p data-key="m_d4">Acciaio brunito a cera d'api calda per strutture sottili e resistenti.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="showroom" class="fade-in">
+        <div class="sec-head">
+            <h2 data-key="proc_title">Dal Disegno <em>all'Ambiente</em></h2>
+            <p data-key="proc_desc">Un percorso chiaro per clienti privati, interior designer e studi di architettura.</p>
+        </div>
+        <div class="process-grid">
+            <div class="step-card">
+                <div class="step-num">01</div>
+                <h3 data-key="p1_t">Consulenza &amp; Rilievo</h3>
+                <p data-key="p1_d">Analisi della planimetria, definizione proporzioni e invio cofanetto campioni materici.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">02</div>
+                <h3 data-key="p2_t">Tavole CAD &amp; Render</h3>
+                <p data-key="p2_d">Disegni costruttivi in scala 1:10 e vista fotorealistica integrata nel tuo spazio.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">03</div>
+                <h3 data-key="p3_t">Falegnameria &amp; Posa</h3>
+                <p data-key="p3_d">Produzione numerata in Brianza, collaudo in laboratorio e montaggio finale in loco.</p>
+            </div>
+        </div>
+
+        <div class="booking-box">
+            <div>
+                <span class="eyebrow" data-key="sh_eye">Showroom Privato · Milano</span>
+                <h2 style="font-size:2.4rem;margin-bottom:1rem;" data-key="sh_title">Prenota una visita in Via Solferino 18</h2>
+                <p style="color:var(--muted);margin-bottom:1.5rem;" data-key="sh_desc">Riceviamo su appuntamento dal lunedì al sabato per consulenze su misura, campionature per architetti e preventivi dedicati.</p>
+                <p class="mono" style="font-size:0.82rem;color:var(--charcoal);">atelier@kansostudio.it · +39 02 8945 3120</p>
+            </div>
+
+            <div>
+                <form id="kansoForm" onsubmit="submitKansoForm(event)">
+                    <div class="form-grid">
+                        <div class="fg">
+                            <label data-key="f_name">Nome e Cognome</label>
+                            <input type="text" id="kName" placeholder="Elena Conti" required>
+                        </div>
+                        <div class="fg">
+                            <label>Email</label>
+                            <input type="email" id="kEmail" placeholder="elena@studio.it" required>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="fg">
+                            <label data-key="f_piece">Pezzo / Servizio</label>
+                            <input type="text" id="kPiece" value="K-01 Monolite — Noce Canaletto">
+                        </div>
+                        <div class="fg">
+                            <label data-key="f_date">Data Preferita</label>
+                            <input type="date" id="kDate" required>
+                        </div>
+                    </div>
+                    <div class="fg">
+                        <label data-key="f_notes">Note di Progetto</label>
+                        <textarea id="kNotes" placeholder="Dimensioni desiderate, planimetria o richieste..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" data-key="f_submit">Prenota Appuntamento</button>
+                </form>
+                <div class="confirm-banner" id="kansoConfirm">
+                    <h3 data-key="cf_title">Appuntamento Richiesto</h3>
+                    <p id="cfText" style="margin:0.75rem 0 1.25rem;color:var(--muted);"></p>
+                    <button class="btn btn-ghost" onclick="resetKansoForm()" data-key="cf_new">Nuova Richiesta</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="brand" style="color:var(--bg)">
+                <svg class="brand-mark" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="7" fill="none" stroke="#C89B74" stroke-width="1.8"/><line x1="13" y1="9" x2="13" y2="31" stroke="#F6F4EF" stroke-width="2.4" stroke-linecap="round"/><path d="M14 20 L27 10 M18 17 L28 31" stroke="#C89B74" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+                <span class="brand-text" style="color:var(--bg)">Kanso <span>Studio</span></span>
+            </div>
+            <div class="mono" style="font-size:0.78rem;">VIA SOLFERINO 18 · 20121 MILANO · BRERA</div>
+        </div>
+        <div class="footer-copy">
+            <span>© 2026 Kanso Studio Milano — Sito dimostrativo per portfolio</span>
+            <span>Design &amp; Code by Rebal Dib</span>
+        </div>
+    </footer>
+
+    <script>
+        const svgDefs = (w, m) => `
+            <defs>
+                <linearGradient id="woodGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="${w.hi}"/>
+                    <stop offset="55%" stop-color="${w.color}"/>
+                    <stop offset="100%" stop-color="${w.lo}"/>
+                </linearGradient>
+                <linearGradient id="stoneCyl" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="${w.stoneDark}"/>
+                    <stop offset="35%" stop-color="${w.stoneHi}"/>
+                    <stop offset="70%" stop-color="${w.stone}"/>
+                    <stop offset="100%" stop-color="${w.stoneDark}"/>
+                </linearGradient>
+                <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="${m.lo}"/>
+                    <stop offset="45%" stop-color="${m.hi}"/>
+                    <stop offset="100%" stop-color="${m.color}"/>
+                </linearGradient>
+                <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#000" stop-opacity="0.55"/>
+                    <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+                </radialGradient>
+            </defs>`;
+
+        const pieceCatalog = {
+            k01: {
+                code: 'K-01 · TAVOLO MONOLITE',
+                label: 'K-01 Monolite',
+                dim: '260 × 105 × 75 cm',
+                lead_it: '6–7 SETTIMANE',
+                lead_en: '6–7 WEEKS',
+                base: 4550,
+                draw: (w, m) => `<svg viewBox="0 0 460 240">${svgDefs(w, m)}
+                    <line x1="28" y1="204" x2="432" y2="204" stroke="#ffffff" stroke-opacity="0.08"/>
+                    <ellipse cx="230" cy="204" rx="185" ry="14" fill="url(#floorGlow)"/>
+                    <rect x="82" y="96" width="66" height="104" rx="4" fill="url(#stoneCyl)"/>
+                    <rect x="312" y="96" width="66" height="104" rx="4" fill="url(#stoneCyl)"/>
+                    <g stroke="${w.stoneDark}" stroke-opacity="0.45" stroke-width="1">
+                        <line x1="95" y1="100" x2="95" y2="196"/><line x1="109" y1="100" x2="109" y2="196"/><line x1="123" y1="100" x2="123" y2="196"/><line x1="137" y1="100" x2="137" y2="196"/>
+                        <line x1="325" y1="100" x2="325" y2="196"/><line x1="339" y1="100" x2="339" y2="196"/><line x1="353" y1="100" x2="353" y2="196"/><line x1="367" y1="100" x2="367" y2="196"/>
+                    </g>
+                    <rect x="26" y="72" width="408" height="24" rx="11" fill="url(#woodGrad)"/>
+                    <rect x="26" y="92" width="408" height="4" rx="2" fill="url(#metalGrad)"/>
+                    <g stroke="#C89B74" stroke-opacity="0.4" stroke-dasharray="3 3" stroke-width="1">
+                        <line x1="26" y1="46" x2="434" y2="46"/><line x1="26" y1="40" x2="26" y2="70"/><line x1="434" y1="40" x2="434" y2="70"/>
+                    </g>
+                    <text x="230" y="38" fill="#C89B74" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">2600 × 1050 × 750 MM</text>
+                </svg>`
+            },
+            k02: {
+                code: 'K-02 · CREDENZA TATAMI',
+                label: 'K-02 Credenza',
+                dim: '220 × 48 × 78 cm',
+                lead_it: '7–8 SETTIMANE',
+                lead_en: '7–8 WEEKS',
+                base: 3600,
+                draw: (w, m) => `<svg viewBox="0 0 460 240">${svgDefs(w, m)}
+                    <ellipse cx="230" cy="204" rx="180" ry="12" fill="url(#floorGlow)"/>
+                    <rect x="52" y="56" width="356" height="114" rx="6" fill="url(#woodGrad)"/>
+                    <rect x="52" y="48" width="356" height="9" rx="3" fill="url(#stoneCyl)"/>
+                    <g stroke="${w.lo}" stroke-opacity="0.55" stroke-width="1.2">
+                        <line x1="74" y1="58" x2="74" y2="168"/><line x1="94" y1="58" x2="94" y2="168"/><line x1="114" y1="58" x2="114" y2="168"/>
+                        <line x1="142" y1="58" x2="142" y2="168"/><line x1="164" y1="58" x2="164" y2="168"/><line x1="186" y1="58" x2="186" y2="168"/>
+                        <line x1="210" y1="58" x2="210" y2="168"/><line x1="230" y1="58" x2="230" y2="168"/><line x1="250" y1="58" x2="250" y2="168"/>
+                        <line x1="274" y1="58" x2="274" y2="168"/><line x1="296" y1="58" x2="296" y2="168"/><line x1="318" y1="58" x2="318" y2="168"/>
+                        <line x1="346" y1="58" x2="346" y2="168"/><line x1="366" y1="58" x2="366" y2="168"/><line x1="386" y1="58" x2="386" y2="168"/>
+                    </g>
+                    <rect x="52" y="168" width="356" height="4" fill="url(#metalGrad)"/>
+                    <rect x="84" y="172" width="10" height="28" rx="2" fill="url(#metalGrad)"/>
+                    <rect x="366" y="172" width="10" height="28" rx="2" fill="url(#metalGrad)"/>
+                    <text x="230" y="34" fill="#C89B74" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">2200 × 480 × 780 MM</text>
+                </svg>`
+            },
+            k03: {
+                code: 'K-03 · POLTRONA KYOTO',
+                label: 'K-03 Poltrona',
+                dim: '78 × 82 × 74 cm',
+                lead_it: '5–6 SETTIMANE',
+                lead_en: '5–6 WEEKS',
+                base: 1950,
+                draw: (w, m) => `<svg viewBox="0 0 460 240">${svgDefs(w, m)}
+                    <ellipse cx="230" cy="204" rx="125" ry="12" fill="url(#floorGlow)"/>
+                    <path d="M138 148 L138 196 M322 148 L322 196 M138 78 L138 148 L322 148" stroke="url(#woodGrad)" stroke-width="13" stroke-linecap="round" fill="none"/>
+                    <rect x="148" y="114" width="164" height="30" rx="10" fill="url(#stoneCyl)"/>
+                    <rect x="146" y="64" width="28" height="68" rx="8" fill="url(#stoneCyl)"/>
+                    <rect x="132" y="145" width="196" height="4" rx="2" fill="url(#metalGrad)"/>
+                    <text x="230" y="38" fill="#C89B74" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">780 × 820 × 740 MM</text>
+                </svg>`
+            },
+            k04: {
+                code: 'K-04 · LIBRERIA TELAIO',
+                label: 'K-04 Libreria',
+                dim: '320 × 38 × 240 cm',
+                lead_it: '8 SETTIMANE',
+                lead_en: '8 WEEKS',
+                base: 5100,
+                draw: (w, m) => `<svg viewBox="0 0 460 240">${svgDefs(w, m)}
+                    <ellipse cx="230" cy="206" rx="170" ry="10" fill="url(#floorGlow)"/>
+                    <g stroke="url(#metalGrad)" stroke-width="6" stroke-linecap="round">
+                        <line x1="78" y1="30" x2="78" y2="202"/><line x1="230" y1="30" x2="230" y2="202"/><line x1="382" y1="30" x2="382" y2="202"/>
+                    </g>
+                    <rect x="66" y="54" width="328" height="12" rx="3" fill="url(#woodGrad)"/>
+                    <rect x="66" y="110" width="328" height="12" rx="3" fill="url(#woodGrad)"/>
+                    <rect x="66" y="166" width="328" height="12" rx="3" fill="url(#woodGrad)"/>
+                    <rect x="114" y="84" width="44" height="26" rx="2" fill="url(#stoneCyl)"/>
+                    <rect x="276" y="140" width="54" height="26" rx="2" fill="url(#stoneCyl)"/>
+                    <text x="230" y="20" fill="#C89B74" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">3200 × 380 × 2400 MM</text>
+                </svg>`
+            }
+        };
+
+        const woods = {
+            noce: { name_it: 'Noce Canaletto', name_en: 'Canaletto Walnut', hi: '#785A43', color: '#5B4230', lo: '#3B291C', stoneHi: '#F0EAE0', stone: '#DDD5C5', stoneDark: '#B8AE9A', add: 300 },
+            rovere: { name_it: 'Rovere Fumé', name_en: 'Smoked Oak', hi: '#AD9172', color: '#8E7458', lo: '#634E39', stoneHi: '#F3EDE3', stone: '#E4DDD0', stoneDark: '#BFB6A6', add: 200 },
+            travertino: { name_it: 'Travertino Romano', name_en: 'Roman Travertine', hi: '#EFE9DD', color: '#DDD5C5', lo: '#B9AF9B', stoneHi: '#E2DACB', stone: '#C9BFA9', stoneDark: '#9E9480', add: 550 },
+            ebano: { name_it: 'Frassino Nero', name_en: 'Ebonized Ash', hi: '#45403B', color: '#2A2724', lo: '#171513', stoneHi: '#ECE6DA', stone: '#D8D1C4', stoneDark: '#ADA597', add: 150 }
+        };
+
+        const metals = {
+            ottone: { name_it: 'Ottone Spazzolato', name_en: 'Brushed Brass', hi: '#E6C29B', color: '#C89B74', lo: '#936A47', add: 0 },
+            brunito: { name_it: 'Ferro Brunito', name_en: 'Burnished Steel', hi: '#6A655F', color: '#45423E', lo: '#242220', add: 100 },
+            bronzo: { name_it: 'Bronzo Anodizzato', name_en: 'Anodized Bronze', hi: '#AE805E', color: '#8A6347', lo: '#573D2A', add: 180 }
+        };
+
+        let curPiece = 'k01', curWood = 'noce', curMetal = 'ottone', curLang = localStorage.getItem('kanso_lang') || 'it';
+
+        function renderConfig() {
+            const p = pieceCatalog[curPiece], w = woods[curWood], m = metals[curMetal];
+            document.getElementById('cfgCode').textContent = p.code;
+            document.getElementById('cfgLead').textContent = curLang === 'en' ? p.lead_en : p.lead_it;
+            document.getElementById('cfgDim').textContent = p.dim;
+            document.getElementById('cfgMatName').textContent = curLang === 'en' ? w.name_en : w.name_it;
+            document.getElementById('cfgMetName').textContent = curLang === 'en' ? m.name_en : m.name_it;
+            document.getElementById('cfgPrice').textContent = '€ ' + (p.base + w.add + m.add).toLocaleString('it-IT');
+            document.getElementById('cfgSvgBox').innerHTML = p.draw(w, m);
+        }
+
+        function setPiece(id, btn) {
+            curPiece = id;
+            document.querySelectorAll('#pieceButtons .pill-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderConfig();
+        }
+        function setWood(id, btn) {
+            curWood = id;
+            document.querySelectorAll('#woodButtons .swatch-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderConfig();
+        }
+        function setMetal(id, btn) {
+            curMetal = id;
+            document.querySelectorAll('#metalButtons .swatch-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderConfig();
+        }
+
+        function jumpConfig(id) {
+            const btns = Array.from(document.querySelectorAll('#pieceButtons .pill-btn'));
+            const idx = ['k01', 'k02', 'k03', 'k04'].indexOf(id);
+            setPiece(id, btns[idx]);
+            document.getElementById('configurator').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function prefillInquiry() {
+            const p = pieceCatalog[curPiece], w = woods[curWood], m = metals[curMetal];
+            const mat = curLang === 'en' ? w.name_en : w.name_it;
+            const met = curLang === 'en' ? m.name_en : m.name_it;
+            document.getElementById('kPiece').value = `${p.label} — ${mat} + ${met}`;
+        }
+
+        function filterCatalog(cat, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.item-card').forEach(c => {
+                c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
+            });
+        }
+
+        function submitKansoForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('kName').value.trim();
+            const piece = document.getElementById('kPiece').value.trim();
+            document.getElementById('cfText').textContent = curLang === 'en'
+                ? `Thank you, ${name}. Our Brera atelier will send the technical sheet and confirm your visit for "${piece}" within 24 hours.`
+                : `Grazie, ${name}. Il nostro atelier di Brera ti invierà la scheda tecnica e confermerà l'appuntamento per "${piece}" entro 24 ore.`;
+            document.getElementById('kansoForm').style.display = 'none';
+            document.getElementById('kansoConfirm').classList.add('show');
+        }
+
+        function resetKansoForm() {
+            document.getElementById('kansoForm').reset();
+            document.getElementById('kansoForm').style.display = 'block';
+            document.getElementById('kansoConfirm').classList.remove('show');
+        }
+
+        const i18n = {
+            it: {
+                nav_studio: 'Studio', nav_config: 'Configuratore', nav_coll: 'Collezione', nav_mat: 'Materiali', nav_showroom: 'Showroom', nav_book: 'Appuntamento',
+                hero_eye: 'Milano · Brera Design District',
+                hero_title: 'Architettura domestica <em>su misura</em>, scolpita nella materia.',
+                hero_desc: 'Kanso Studio progetta e realizza arredi architettonici in edizione numerata. Uniamo falegnameria di precisione, pietra naturale e proporzioni essenziali per spazi residenziali e boutique.',
+                hero_cta1: 'Configura un Pezzo', hero_cta2: 'Esplora la Collezione',
+                m1: 'Progetti su misura', m2: 'Precisione CNC + Mano', m3: 'Legno FSC & Pietra',
+                hero_cap1: 'Noce Canaletto + Travertino',
+                man_title: 'Il Manifesto <em>Bento</em>', man_desc: 'Ogni arredo nasce dal dialogo tra disegno architettonico, lavorazione artigianale lombarda e materiali che invecchiano con grazia.',
+                b1_tag: '01 · Filosofia Kanso', b1_title: 'Semplicità che nasce dalla sottrazione, non dalla mancanza.',
+                b1_desc: 'Eliminiamo ferramenta visibile e giunzioni superflue: ogni incastro a coda di rondine, profilo in ottone fresato dal pieno e blocco in travertino è progettato per durare generazioni.',
+                b2_tag: '02 · Atelier Brera', b2_title: 'Via Solferino 18, Milano',
+                b2_desc: 'Un laboratorio aperto ad architetti e privati dove toccare oltre 60 campioni di essenze, pietre naturali, metalli bruniti e tessuti materici.',
+                b3_tag: '03 · Finiture', b3_title: 'Oli Naturali 0% VOC', b3_desc: "Trattamenti opachi a cera d'api e oli vegetali che preservano la porosità tattile del legno.",
+                b4_tag: '04 · Su Misura', b4_title: 'Adattamento Millimetrico', b4_desc: 'Ogni pezzo della collezione può essere ricalibrato su pianta e sezione del tuo progetto.',
+                b5_tag: '05 · Consegna', b5_title: '6–8 Settimane', b5_desc: 'Produzione in Brianza e installazione diretta con team specializzato in tutta Italia ed Europa.',
+                cfg_title: 'Configuratore <em>Materico</em>', cfg_desc: "Seleziona il modello, l'essenza principale e il dettaglio metallico per visualizzare l'elevazione tecnica e la stima su misura.",
+                cfg_dim_lbl: 'Dimensioni', cfg_mat_lbl: 'Materia', cfg_met_lbl: 'Metallo',
+                cfg_step1: '1. Scegli il Pezzo', cfg_step2: '2. Essenza o Pietra', cfg_step3: '3. Dettaglio Metallico', cfg_est_lbl: 'Stima Su Misura', cfg_cta: 'Richiedi Scheda',
+                col_title: 'Collezione <em>Permanente</em>', col_desc: 'Filtra per tipologia e carica qualsiasi pezzo direttamente nel configuratore materico.',
+                flt_all: 'Tutti', flt_tables: 'Tavoli', flt_storage: 'Contenitori', flt_seating: 'Sedute', load_cfg: 'Configura →',
+                c1_desc: 'Piano in massello di noce con bordo bisellato e doppie basi cilindriche scanalate in travertino romano.',
+                c2_desc: 'Ante cannettate a passo stretto con top in travertino incassato e telaio portante in ottone spazzolato.',
+                c3_desc: 'Struttura bassa a incastro giapponese con cuscinatura in pelle pieno fiore o bouclé naturale.',
+                c4_desc: 'Sistema modulare pavimento-soffitto con montanti in ferro brunito e ripiani in rovere fumé da 30 mm.',
+                c5_desc: 'Tavolino basso organico ricavato da blocco pieno di travertino non stuccato con profilo a toro.',
+                c6_desc: 'Panca da ingresso o fondo letto in noce massello con piedini arretrati in ferro brunito.',
+                mat_title: 'Libreria <em>Materica</em>', mat_desc: 'Selezioniamo materiali autentici, lavorati senza vernici sintetiche per valorizzare venature, porosità e patina.',
+                m_d1: 'Essenza calda a fibra compatta, finita a olio opaco naturale.', m_d2: 'Taglio falda levigato a poro aperto con protettivo invisibile.',
+                m_d3: 'Ottone massiccio non laccato, spazzolato a mano per patina viva.', m_d4: "Acciaio brunito a cera d'api calda per strutture sottili e resistenti.",
+                proc_title: "Dal Disegno <em>all'Ambiente</em>", proc_desc: 'Un percorso chiaro per clienti privati, interior designer e studi di architettura.',
+                p1_t: 'Consulenza & Rilievo', p1_d: 'Analisi della planimetria, definizione proporzioni e invio cofanetto campioni materici.',
+                p2_t: 'Tavole CAD & Render', p2_d: 'Disegni costruttivi in scala 1:10 e vista fotorealistica integrata nel tuo spazio.',
+                p3_t: 'Falegnameria & Posa', p3_d: 'Produzione numerata in Brianza, collaudo in laboratorio e montaggio finale in loco.',
+                sh_eye: 'Showroom Privato · Milano', sh_title: 'Prenota una visita in Via Solferino 18',
+                sh_desc: 'Riceviamo su appuntamento dal lunedì al sabato per consulenze su misura, campionature per architetti e preventivi dedicati.',
+                f_name: 'Nome e Cognome', f_piece: 'Pezzo / Servizio', f_date: 'Data Preferita', f_notes: 'Note di Progetto', f_submit: 'Prenota Appuntamento',
+                cf_title: 'Appuntamento Richiesto', cf_new: 'Nuova Richiesta'
+            },
+            en: {
+                nav_studio: 'Studio', nav_config: 'Configurator', nav_coll: 'Collection', nav_mat: 'Materials', nav_showroom: 'Showroom', nav_book: 'Book Visit',
+                hero_eye: 'Milan · Brera Design District',
+                hero_title: 'Bespoke domestic <em>architecture</em>, sculpted in raw matter.',
+                hero_desc: 'Kanso Studio designs and crafts numbered architectural furniture. We unite precision Lombard joinery, natural stone, and essential proportions for residences and boutiques.',
+                hero_cta1: 'Configure a Piece', hero_cta2: 'Explore Collection',
+                m1: 'Bespoke Projects', m2: 'CNC + Hand Tolerance', m3: 'FSC Timber & Stone',
+                hero_cap1: 'Canaletto Walnut + Travertine',
+                man_title: 'The <em>Bento</em> Manifesto', man_desc: 'Every piece is born from architectural drawing, Lombard craftsmanship, and honest materials that age with grace.',
+                b1_tag: '01 · Kanso Philosophy', b1_title: 'Simplicity achieved through subtraction, never absence.',
+                b1_desc: 'We eliminate exposed hardware and visual clutter: every dovetail joint, milled solid-brass inlay, and travertine plinth is engineered to endure for generations.',
+                b2_tag: '02 · Brera Atelier', b2_title: 'Via Solferino 18, Milan',
+                b2_desc: 'A material laboratory open to architects and private clients, housing over 60 samples of timber, natural stone, burnished metals, and textiles.',
+                b3_tag: '03 · Finishes', b3_title: '0% VOC Natural Oils', b3_desc: 'Matte beeswax and botanical oil treatments preserving the open tactile grain of solid timber.',
+                b4_tag: '04 · Tailored', b4_title: 'Millimeter Calibration', b4_desc: 'Every collection piece can be resized to match your architectural floor plan and elevations.',
+                b5_tag: '05 · Lead Time', b5_title: '6–8 Weeks', b5_desc: 'Numbered production in Brianza with white-glove installation across Italy and Europe.',
+                cfg_title: 'Material <em>Configurator</em>', cfg_desc: 'Select a piece, primary timber or stone, and metal hardware to preview the technical elevation and bespoke estimate.',
+                cfg_dim_lbl: 'Dimensions', cfg_mat_lbl: 'Material', cfg_met_lbl: 'Metal',
+                cfg_step1: '1. Choose Piece', cfg_step2: '2. Timber or Stone', cfg_step3: '3. Metal Detail', cfg_est_lbl: 'Bespoke Estimate', cfg_cta: 'Request Spec',
+                col_title: 'Permanent <em>Collection</em>', col_desc: 'Filter by category and load any piece straight into the material configurator.',
+                flt_all: 'All', flt_tables: 'Tables', flt_storage: 'Storage', flt_seating: 'Seating', load_cfg: 'Configure →',
+                c1_desc: 'Solid walnut top with beveled edge resting on dual fluted Roman travertine cylinders.',
+                c2_desc: 'Fine fluted doors with recessed travertine top and brushed solid brass base frame.',
+                c3_desc: 'Low Japanese joinery frame upholstered in full-grain saddle leather or natural bouclé.',
+                c4_desc: 'Floor-to-ceiling modular system with burnished steel uprights and 30 mm smoked oak shelves.',
+                c5_desc: 'Organic low coffee table carved from unfilled solid travertine with bullnose profile.',
+                c6_desc: 'Entry or bed-end bench in solid walnut with recessed burnished steel feet.',
+                mat_title: 'Material <em>Library</em>', mat_desc: 'Authentic materials finished without synthetic lacquers to celebrate grain, porosity, and patina.',
+                m_d1: 'Warm dense timber finished in matte natural botanical oil.', m_d2: 'Vein-cut open-pore honed stone with invisible matte sealer.',
+                m_d3: 'Unlacquered solid brass, hand-brushed for a living patina.', m_d4: 'Hot beeswax-burnished steel for slender, high-strength frames.',
+                proc_title: 'From Drawing <em>to Space</em>', proc_desc: 'A transparent workflow tailored for private clients, interior designers, and architects.',
+                p1_t: 'Consult & Survey', p1_d: 'Floor plan review, proportion calibration, and physical material sample box dispatch.',
+                p2_t: 'CAD & 3D Renders', p2_d: '1:10 construction shop drawings and photorealistic integration inside your room.',
+                p3_t: 'Joinery & Install', p3_d: 'Numbered crafting in Brianza, studio inspection, and final white-glove installation.',
+                sh_eye: 'Private Showroom · Milan', sh_title: 'Book a visit at Via Solferino 18',
+                sh_desc: 'Open by appointment Monday to Saturday for bespoke consultations, architect sample boxes, and custom quotes.',
+                f_name: 'Full Name', f_piece: 'Piece / Service', f_date: 'Preferred Date', f_notes: 'Project Notes', f_submit: 'Book Appointment',
+                cf_title: 'Appointment Requested', cf_new: 'New Inquiry'
+            }
+        };
+
+        function setLang(lang) {
+            curLang = lang;
+            localStorage.setItem('kanso_lang', lang);
+            document.documentElement.lang = lang;
+            document.querySelectorAll('.lang-switch button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const k = el.dataset.key;
+                if (i18n[lang] && i18n[lang][k]) el.innerHTML = i18n[lang][k];
+            });
+            renderConfig();
+        }
+
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement;
+            const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+            document.getElementById('scrollProgress').style.width = pct + '%';
+        });
+
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+        setLang(curLang);
+    </script>
+</body>
+</html>
