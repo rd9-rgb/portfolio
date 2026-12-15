@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rebal Dib — Brand Marks &amp; Identity Systems | LogoCraft Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F6F4EF;
+            --surface: #FFFFFF;
+            --paper: #F6F3EC;
+            --ink: #141413;
+            --muted: #686660;
+            --border: #E4E1D9;
+            --vermilion: #D9381E;
+            --blue: #2563EB;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .display { font-family: 'Bricolage Grotesque', sans-serif; }
+        .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+        .mono { font-family: 'IBM Plex Mono', monospace; }
+
+        /* Top Nav */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background: rgba(246, 244, 239, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.95rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .brand-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--ink);
+            color: var(--bg);
+            display: grid;
+            place-items: center;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .brand-name { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 1.05rem; }
+        .brand-sub { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink);
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.3px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--vermilion); }
+
+        .nav-right { display: flex; align-items: center; gap: 0.75rem; }
+
+        .lang-switch {
+            display: flex;
+            background: #EAE6DC;
+            padding: 0.2rem;
+            border-radius: 999px;
+        }
+
+        .lang-switch button {
+            border: none;
+            background: none;
+            padding: 0.3rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--muted);
+        }
+
+        .lang-switch button.active {
+            background: var(--surface);
+            color: var(--ink);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1.25rem;
+            border-radius: 999px;
+            border: 1px solid var(--ink);
+            background: var(--ink);
+            color: var(--bg);
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.25s var(--ease);
+        }
+
+        .btn:hover { background: var(--vermilion); border-color: var(--vermilion); }
+        .btn-outline { background: transparent; color: var(--ink); }
+        .btn-outline:hover { background: var(--ink); color: var(--bg); }
+
+        /* Hero */
+        .hero {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 4.5rem 5% 4rem;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--vermilion);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero h1 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: clamp(2.6rem, 4.8vw, 4.4rem);
+            line-height: 1.04;
+            letter-spacing: -0.025em;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 em {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-weight: 500;
+            color: var(--vermilion);
+        }
+
+        .hero p { color: var(--muted); font-size: 1.02rem; max-width: 540px; margin-bottom: 2rem; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 2.5rem; }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-num { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.85rem; font-weight: 600; }
+        .stat-lbl { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+        .hero-frame {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(20, 20, 19, 0.08);
+        }
+
+        .hero-frame img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+        .hero-frame-foot {
+            padding: 0.9rem 1.25rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--muted);
+        }
+
+        /* Section Shell */
+        section { max-width: 1320px; margin: 0 auto; padding: 4.5rem 5%; }
+
+        .sec-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 2.25rem;
+        }
+
+        .sec-head h2 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: clamp(2rem, 3.6vw, 3rem);
+            line-height: 1.08;
+        }
+
+        .sec-head h2 em { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500; }
+        .sec-head p { max-width: 460px; color: var(--muted); font-size: 0.94rem; }
+
+        /* Filter & Controls */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+        .pill {
+            padding: 0.48rem 1rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pill.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+        .global-toggles { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+        .toggle-btn {
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            cursor: pointer;
+            color: var(--ink);
+            transition: all 0.2s;
+        }
+
+        .toggle-btn.active { border-color: var(--vermilion); color: var(--vermilion); background: #FEF4F2; }
+
+        /* 6 Logo Cards Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .logo-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+        }
+
+        .logo-card:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(20, 20, 19, 0.08); }
+        .logo-card.hidden { display: none; }
+
+        .stage-canvas {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .stage-canvas svg { width: 100%; height: 100%; display: block; }
+
+        .stage-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-bottom: 1px solid var(--border);
+            background: #FAF8F4;
+        }
+
+        .stage-tab {
+            border: none;
+            background: none;
+            padding: 0.55rem 0.35rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--muted);
+            cursor: pointer;
+            border-right: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+
+        .stage-tab:last-child { border-right: none; }
+        .stage-tab.active { background: var(--ink); color: var(--bg); font-weight: 500; }
+
+        .card-body {
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--muted);
+            margin-bottom: 0.45rem;
+        }
+
+        .card-top span:first-child { color: var(--vermilion); font-weight: 500; }
+
+        .card-body h3 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 1.35rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .card-body p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            flex-grow: 1;
+            margin-bottom: 1rem;
+        }
+
+        .card-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--border);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+        }
+
+        .card-open-btn {
+            background: none;
+            border: none;
+            color: var(--ink);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            color: var(--vermilion);
+        }
+
+        /* Comparison Slider */
+        .compare-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.25rem;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .compare-box {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            user-select: none;
+            cursor: ew-resize;
+            background: #fff;
+        }
+
+        .compare-layer {
+            position: absolute;
+            inset: 0;
+        }
+
+        .compare-layer svg { width: 100%; height: 100%; display: block; }
+
+        .compare-divider {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--vermilion);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .compare-handle {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--vermilion);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            box-shadow: 0 4px 14px rgba(217, 56, 30, 0.35);
+        }
+
+        .compare-labels {
+            position: absolute;
+            bottom: 0.75rem;
+            left: 0.75rem;
+            right: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .compare-tag {
+            background: rgba(20, 20, 19, 0.82);
+            color: #fff;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.66rem;
+        }
+
+        /* Process Sketchbook & Mockup Gallery */
+        .process-strip {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 1.5rem;
+            align-items: stretch;
+        }
+
+        .process-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .process-card img { width: 100%; height: 100%; max-height: 360px; object-fit: cover; display: block; }
+
+        .mockup-mini-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .mockup-thumb {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.25s;
+        }
+
+        .mockup-thumb:hover { transform: translateY(-3px); }
+        .mockup-thumb img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+        .mockup-thumb span {
+            display: block;
+            padding: 0.55rem 0.75rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--muted);
+        }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 15, 14, 0.76);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+        }
+
+        .modal-backdrop.open { display: flex; }
+
+        .modal-box {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            width: 100%;
+            max-width: 1120px;
+            max-height: 92vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+        }
+
+        .modal-head {
+            background: var(--surface);
+            padding: 1.2rem 1.75rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+        }
+
+        .modal-body { overflow-y: auto; padding: 1.75rem; }
+
+        .mono-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 1.75rem;
+            align-items: start;
+        }
+
+        .mono-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .mono-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            font-size: 0.82rem;
+        }
+
+        .mono-metrics div {
+            padding: 0.65rem 0.75rem;
+            background: var(--bg);
+            border-radius: 8px;
+        }
+
+        .mono-metrics span {
+            display: block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.64rem;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        .palette-list { display: flex; flex-direction: column; gap: 0.65rem; }
+        .pal-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.82rem;
+        }
+        .pal-dot { width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.12); flex-shrink: 0; }
+
+        .fg { margin-bottom: 1rem; }
+        .fg label { display: block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 0.35rem; }
+        .fg input, .fg select, .fg textarea {
+            width: 100%;
+            padding: 0.8rem 0.95rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background: var(--ink);
+            color: rgba(246, 244, 239, 0.72);
+            padding: 3rem 5%;
+            margin-top: 2rem;
+        }
+
+        .footer-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        @media (max-width: 980px) {
+            .hero, .compare-wrap, .process-strip, .mono-grid { grid-template-columns: 1fr; }
+            .projects-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 640px) {
+            .projects-grid, .mockup-mini-grid, .hero-stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="brand">
+            <span class="brand-badge">RD</span>
+            <div>
+                <div class="brand-name">LogoCraft Studio</div>
+                <div class="brand-sub" data-key="brand_sub">Archivio Marchi &amp; Identità</div>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#archive" data-key="nav_arch">Archivio 01–06</a></li>
+            <li><a href="#compare" data-key="nav_comp">Confronto</a></li>
+            <li><a href="#process" data-key="nav_proc">Processo</a></li>
+            <li><a href="index.html" data-key="nav_back">← Portfolio</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <div class="lang-switch">
+                <button class="active" data-lang="it" onclick="setLang('it')">IT</button>
+                <button data-lang="en" onclick="setLang('en')">EN</button>
+            </div>
+            <button class="btn" onclick="openCommission()" data-key="nav_comm">Commissiona</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div>
+            <div class="eyebrow" data-key="hero_eye">Rebal Dib · Brand Marks &amp; Identity Systems</div>
+            <h1 data-key="hero_title">Marchi costruiti su <em>griglie</em>, non decorati.</h1>
+            <p data-key="hero_desc">Archivio interattivo di 6 sistemi d'identità visiva. Esplora ogni marchio attraverso i quattro stadi costruttivi: Schizzo a matita, Griglia geometrica, Vettoriale Bézier e Master Finale.</p>
+            <div class="hero-actions">
+                <a href="#archive" class="btn" data-key="hero_cta1">Esplora i 6 Marchi</a>
+                <button class="btn btn-outline" onclick="openCommission()" data-key="hero_cta2">Richiedi un Logo</button>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <div class="stat-num">06</div>
+                    <div class="stat-lbl" data-key="st1">Sistemi Identità</div>
+                </div>
+                <div>
+                    <div class="stat-num">04</div>
+                    <div class="stat-lbl" data-key="st2">Stadi Costruttivi</div>
+                </div>
+                <div>
+                    <div class="stat-num">100%</div>
+                    <div class="stat-lbl" data-key="st3">SVG Geometrici</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-frame">
+            <img src="logo-design/studio_hero_drafting_1797338074342.jpg" alt="Studio Drafting Desk — Æon Architects Construction">
+            <div class="hero-frame-foot">
+                <span>ARCHIVE VOL. 2026 · MILAN</span>
+                <span data-key="hero_cap">Tavolo da disegno &amp; divisori aurei</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="archive">
+        <div class="sec-head">
+            <h2 data-key="arch_title">I 6 Marchi in <em>Archivio</em></h2>
+            <p data-key="arch_desc">Cambia lo stadio direttamente su ogni scheda per ispezionare schizzi, assi geometrici, nodi Bézier e il marchio finale.</p>
+        </div>
+
+        <div class="toolbar">
+            <div class="filter-pills" id="filterPills">
+                <button class="pill active" onclick="setCategory('All', this)" data-key="flt_all">Tutti (6)</button>
+                <button class="pill" onclick="setCategory('Monogram', this)" data-key="flt_mono">Monogrammi</button>
+                <button class="pill" onclick="setCategory('Geometric', this)" data-key="flt_geo">Geometrici</button>
+                <button class="pill" onclick="setCategory('Botanical', this)" data-key="flt_bot">Botanici</button>
+                <button class="pill" onclick="setCategory('Spatial', this)" data-key="flt_spa">Spaziali</button>
+            </div>
+            <div class="global-toggles">
+                <button class="toggle-btn" id="btnTheme" onclick="toggleTheme()" data-key="tog_dark">Tema: Chiaro</button>
+                <button class="toggle-btn" id="btnClear" onclick="toggleClearspace()" data-key="tog_clear">Clearspace: Off</button>
+                <button class="toggle-btn active" id="btnWord" onclick="toggleWordmark()" data-key="tog_word">Wordmark: On</button>
+            </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <section id="compare">
+        <div class="compare-wrap">
+            <div>
+                <div class="eyebrow" data-key="cmp_eye">Ispezione Interattiva</div>
+                <h2 class="display" style="font-size:2.2rem;line-height:1.1;margin-bottom:0.85rem;" data-key="cmp_title">Confronto Costruttivo</h2>
+                <p style="color:var(--muted);font-size:0.94rem;margin-bottom:1.5rem;" data-key="cmp_desc">Trascina lo slider per confrontare in tempo reale lo stadio di costruzione (Schizzo / Griglia / Vettoriale) con il risultato finale.</p>
+
+                <div class="fg">
+                    <label data-key="cmp_proj">Progetto</label>
+                    <select id="cmpProject" onchange="renderCompare()"></select>
+                </div>
+                <div class="fg">
+                    <label data-key="cmp_left">Livello Sinistra</label>
+                    <select id="cmpLeftStage" onchange="renderCompare()">
+                        <option value="sketch">01 · Sketch</option>
+                        <option value="grid" selected>02 · Grid</option>
+                        <option value="bezier">03 · Vector</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="compare-box" id="compareBox">
+                <div class="compare-layer" id="cmpRightLayer"></div>
+                <div class="compare-layer" id="cmpLeftLayer" style="clip-path: inset(0 50% 0 0);"></div>
+                <div class="compare-divider" id="cmpDivider" style="left: 50%;">
+                    <div class="compare-handle">↔</div>
+                </div>
+                <div class="compare-labels">
+                    <span class="compare-tag" id="cmpLeftTag">GRID</span>
+                    <span class="compare-tag">FINAL</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process">
+        <div class="sec-head">
+            <h2 data-key="proc_title">Dallo Schizzo al <em>Packaging</em></h2>
+            <p data-key="proc_desc">Ogni progetto include tavole costruttive, prove tipografiche e applicazioni fisiche reali.</p>
+        </div>
+
+        <div class="process-strip">
+            <div class="process-card">
+                <img src="logo-design/process_sketchbook_spread_1797338075712.jpg" alt="Process Sketchbook Spread">
+            </div>
+            <div class="mockup-mini-grid">
+                <div class="mockup-thumb" onclick="openMonograph('nox-et-sola')">
+                    <img src="logo-design/mockup_kronos_watchbox_1797338072743.jpg" alt="Nox et Sola">
+                    <span>01 · Nox et Sola</span>
+                </div>
+                <div class="mockup-thumb" onclick="openMonograph('terra-and-stone')">
+                    <img src="logo-design/mockup_verdant_apothecary_1797338078747.jpg" alt="Terra & Stone">
+                    <span>02 · Terra &amp; Stone</span>
+                </div>
+                <div class="mockup-thumb" onclick="openMonograph('studio-muller')">
+                    <img src="logo-design/mockup_nocturne_monograph_1797338075837.jpg" alt="Studio Muller">
+                    <span>03 · Studio Muller</span>
+                </div>
+                <div class="mockup-thumb" onclick="openMonograph('aeon-architects')">
+                    <img src="logo-design/studio_hero_drafting_1797338074342.jpg" alt="Æon Architects">
+                    <span>04 · Æon Architects</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <strong class="display">Rebal Dib — LogoCraft Studio</strong>
+                <div class="mono" style="font-size:0.75rem;opacity:0.7;">MILANO · BRAND IDENTITY &amp; VECTOR ARCHITECTURE</div>
+            </div>
+            <a href="index.html" class="btn btn-outline" style="border-color:rgba(255,255,255,0.35);color:#fff;" data-key="nav_back">← Portfolio</a>
+        </div>
+    </footer>
+
+    <!-- Monograph Detail Modal -->
+    <div class="modal-backdrop" id="monoModal" onclick="if(event.target===this) closeMonograph()">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div>
+                    <div class="mono" style="font-size:0.7rem;color:var(--vermilion);" id="mSub">01 · MONOGRAM</div>
+                    <h2 class="display" id="mTitle" style="font-size:1.65rem;">Nox et Sola</h2>
+                </div>
+                <button class="modal-close" onclick="closeMonograph()">×</button>
+            </div>
+            <div class="modal-body" id="mBody"></div>
+        </div>
+    </div>
+
+    <!-- Commission Modal -->
+    <div class="modal-backdrop" id="commModal" onclick="if(event.target===this) closeCommission()">
+        <div class="modal-box" style="max-width:560px;">
+            <div class="modal-head">
+                <div>
+                    <div class="mono" style="font-size:0.7rem;color:var(--vermilion);" data-key="cm_eye">Nuova Commissione</div>
+                    <h2 class="display" style="font-size:1.5rem;" data-key="cm_title">Richiedi un Sistema d'Identità</h2>
+                </div>
+                <button class="modal-close" onclick="closeCommission()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="commForm" onsubmit="submitCommission(event)">
+                    <div class="fg"><label data-key="cm_name">Nome / Studio</label><input type="text" id="cmName" required placeholder="Studio Rossi"></div>
+                    <div class="fg"><label>Email</label><input type="email" id="cmEmail" required placeholder="info@studio.it"></div>
+                    <div class="fg">
+                        <label data-key="cm_scope">Pacchetto</label>
+                        <select id="cmScope">
+                            <option>Primary Mark &amp; Grid Spec</option>
+                            <option>Complete Identity System + Packaging</option>
+                            <option>Brand + Web Architecture</option>
+                        </select>
+                    </div>
+                    <div class="fg"><label data-key="cm_brief">Brief del Progetto</label><textarea id="cmBrief" rows="3" placeholder="Settore, stile, applicazioni principali..."></textarea></div>
+                    <button type="submit" class="btn" style="width:100%;justify-content:center;" data-key="cm_send">Invia Richiesta</button>
+                </form>
+                <div id="commDone" style="display:none;text-align:center;padding:1.5rem;">
+                    <h3 class="display" style="font-size:1.5rem;margin-bottom:0.5rem;" data-key="cm_ok_t">Richiesta Ricevuta!</h3>
+                    <p id="commDoneMsg" style="color:var(--muted);margin-bottom:1.25rem;"></p>
+                    <button class="btn btn-outline" onclick="closeCommission()" data-key="cm_close">Chiudi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const PROJECTS = [
+            {
+                id: 'nox-et-sola', index: '01', name: 'Nox et Sola', location: 'London', year: '2026',
+                sector: 'Fine Horology & Objects', category: 'Monogram', serif: true,
+                title: 'NOX ET SOLA', sub: 'LONDON', accentLight: '#9E783B', accentDark: '#C79F59',
+                tagline_it: 'Geometria a doppia emisfera tra ombra e meridiana solare.',
+                tagline_en: 'Dual-hemisphere geometry balancing shadow and solar aperture.',
+                brief_it: 'Casa orologiera indipendente di Londra: marchio adatto sia per stampa a secco su carta 600 gsm che per incisione laser da 6,5 mm su corone.',
+                brief_en: 'Independent London horological house requiring an emblem crisp enough for 1.2mm cotton debossing and 6.5mm crown laser engraving.',
+                metrics: { grid: '12 × 8 Units', ratio: '1 : 1.500', anchors: '42', angle: '45.0° / 90.0°', min: '6.5 mm' },
+                mockup: 'logo-design/mockup_kronos_watchbox_1797338072743.jpg',
+                palette: [
+                    { name: 'Chronometer Black', hex: '#141413', cmyk: '72/66/65/80' },
+                    { name: 'Bone Rag Paper', hex: '#F3EFE6', cmyk: '4/5/9/0' },
+                    { name: 'Raw Brass', hex: '#A68246', cmyk: '28/42/78/12' }
+                ],
+                anchors: [{x:108,y:92},{x:134,y:48},{x:156,y:92},{x:164,y:48},{x:212,y:92},{x:108,y:114},{x:156,y:158},{x:186,y:158},{x:212,y:114}]
+            },
+            {
+                id: 'terra-and-stone', index: '02', name: 'Terra & Stone', location: 'Kyoto & Copenhagen', year: '2026',
+                sector: 'Botanical Apothecary', category: 'Botanical', serif: false,
+                title: 'TERRA & STONE', sub: 'BOTANICAL APOTHECARY', accentLight: '#2C4A38', accentDark: '#7FA086',
+                tagline_it: 'Flora simmetrica racchiusa in un arco minerale da farmacia.',
+                tagline_en: 'Symmetrical flora suspended inside a mineral apothecary arch.',
+                brief_it: 'Laboratorio botanico tra Giappone e Nord Europa: sigillo costruito su cerchi tangenti di Fibonacci per flaconi ambrati ed etichette da 18 mm.',
+                brief_en: 'Botanical skincare lab bridging Japanese herbarium precision with Nordic mineral packaging across amber glass and pulp cartons.',
+                metrics: { grid: 'Fibonacci Arch', ratio: '1 : 1.414', anchors: '36', angle: 'Symmetry 0°', min: '18 mm label' },
+                mockup: 'logo-design/mockup_verdant_apothecary_1797338078747.jpg',
+                palette: [
+                    { name: 'Forest Moss', hex: '#2C4A38', cmyk: '82/42/74/38' },
+                    { name: 'Limestone', hex: '#F2EFE8', cmyk: '5/5/8/0' },
+                    { name: 'Amber Bark', hex: '#7A5438', cmyk: '35/58/75/28' }
+                ],
+                anchors: [{x:122,y:86,h1x:122,h1y:65,h2x:139,h2y:48},{x:160,y:48,h1x:139,h1y:48,h2x:181,h2y:48},{x:198,y:86,h1x:198,h1y:65,h2x:198,h2y:112},{x:160,y:154},{x:160,y:66},{x:134,y:94},{x:186,y:94}]
+            },
+            {
+                id: 'studio-muller', index: '03', name: 'Studio Muller', location: 'Zurich & Basel', year: '2025',
+                sector: 'Architecture & Publishing', category: 'Spatial', serif: false,
+                title: 'STUDIO MULLER', sub: 'ZURICH · BASEL', accentLight: '#D9381E', accentDark: '#D9381E',
+                tagline_it: 'Griglia spaziale a sbalzo distillata in una M architettonica.',
+                tagline_en: 'Cantilevered spatial grid distilled into an architectural M.',
+                brief_it: 'Studio di architettura svizzero ed editore: monogramma strutturale per monografie rilegate in lino, cartelli di cantiere e timbri CAD.',
+                brief_en: 'Swiss architectural practice & monograph publisher requiring a structural emblem for linen-bound books, site signage, and blueprint stamps.',
+                metrics: { grid: '8 × 8 Swiss', ratio: '1 : 1.000', anchors: '34', angle: '45.0° Truss', min: '9.0 mm spine' },
+                mockup: 'logo-design/mockup_nocturne_monograph_1797338075837.jpg',
+                palette: [
+                    { name: 'Blueprint Ink', hex: '#18181B', cmyk: '75/68/65/82' },
+                    { name: 'Raw Linen', hex: '#DCD8CE', cmyk: '12/11/18/0' },
+                    { name: 'Cinnabar Proof', hex: '#D9381E', cmyk: '8/86/95/2' }
+                ],
+                anchors: [{x:112,y:54},{x:132,y:54},{x:160,y:102},{x:188,y:54},{x:208,y:54},{x:208,y:150},{x:188,y:150},{x:112,y:150}]
+            },
+            {
+                id: 'aeon-architects', index: '04', name: 'Æon Architects', location: 'Oslo', year: '2026',
+                sector: 'Nordic Spatial Design', category: 'Geometric', serif: false,
+                title: 'ÆON ARCHITECTS', sub: 'OSLO', accentLight: '#B45309', accentDark: '#D97706',
+                tagline_it: 'Colmo classico a 60° intersecato da un arco orbitale aureo.',
+                tagline_en: 'Classical A-frame pitch intersected by a Fibonacci solar arc.',
+                brief_it: 'Studio nordico di architettura sostenibile: legatura costruita su griglia 4×4 mm in rapporto aureo φ 1:1.618 per marchi a fuoco su legno e CAD.',
+                brief_en: 'Oslo sustainable architecture studio: geometric mark on a 4mm drafting grid honoring 1:1.618 golden ratio proportions.',
+                metrics: { grid: '4 × 4 mm Grid', ratio: '1 : 1.618 (φ)', anchors: '38', angle: '60.0° Apex', min: '8.0 mm stamp' },
+                mockup: 'logo-design/studio_hero_drafting_1797338074342.jpg',
+                palette: [
+                    { name: 'Nordic Graphite', hex: '#1C1C1B', cmyk: '72/65/64/76' },
+                    { name: 'Vellum White', hex: '#F7F6F2', cmyk: '2/2/4/0' },
+                    { name: 'Copper Oxide', hex: '#B45309', cmyk: '18/72/100/8' }
+                ],
+                anchors: [{x:160,y:52},{x:112,y:148},{x:208,y:148},{x:116,y:104,h1x:116,h1y:79,h2x:116,h2y:129},{x:160,y:60,h1x:136,h1y:60,h2x:184,h2y:60},{x:204,y:104}]
+            },
+            {
+                id: 'klangwerk-acoustics', index: '05', name: 'Klangwerk Acoustics', location: 'Berlin', year: '2025',
+                sector: 'Spatial Audio & Mastering', category: 'Geometric', serif: false,
+                title: 'KLANGWERK', sub: 'ACOUSTICS BERLIN', accentLight: '#D9381E', accentDark: '#D9381E',
+                tagline_it: 'Barre di risonanza armonica in un trasduttore ottagonale.',
+                tagline_en: 'Standing-wave interference ribs framed by an octagonal transducer.',
+                brief_it: 'Studio di mastering e monitor custom a Berlino: emblema fresabile a CNC su griglie in alluminio anodizzato e vinili.',
+                brief_en: 'Berlin mastering facility & custom monitor maker: CNC-millable emblem for anodized aluminum speaker grilles and vinyl sleeves.',
+                metrics: { grid: '14 × 14 Octagon', ratio: '1 : 1.000', anchors: '64', angle: '45.0° Chamfer', min: '10.0 mm CNC' },
+                mockup: 'logo-design/process_sketchbook_spread_1797338075712.jpg',
+                palette: [
+                    { name: 'Anodized Slate', hex: '#0D0D0E', cmyk: '75/68/65/90' },
+                    { name: 'Signal Vermilion', hex: '#D9381E', cmyk: '8/86/95/2' },
+                    { name: 'Brushed Silver', hex: '#E5E5E3', cmyk: '8/6/8/0' }
+                ],
+                anchors: [{x:126,y:50},{x:194,y:50},{x:212,y:68},{x:212,y:136},{x:194,y:154},{x:126,y:154},{x:108,y:136},{x:108,y:68},{x:160,y:84},{x:178,y:102},{x:160,y:120},{x:142,y:102}]
+            },
+            {
+                id: 'nordhavn-maritime', index: '06', name: 'Nordhavn Maritime', location: 'Bergen', year: '2026',
+                sector: 'Hydrographic Research', category: 'Spatial', serif: false,
+                title: 'NORDHAVN', sub: 'MARITIME RESEARCH', accentLight: '#0E7490', accentDark: '#38BDF8',
+                tagline_it: 'Geometria dell\'onda oceanica ancorata a un sestante polare.',
+                tagline_en: 'Ocean swell geometry anchored by a polar navigation apex.',
+                brief_it: 'Flotta autonoma di ricerca idrografica a Bergen: emblema ad alta visibilità leggibile a 200 m nella nebbia del Mare del Nord.',
+                brief_en: 'Autonomous hydrographic vessel operator in Bergen: bold hull emblem readable at 200m across North Sea fog and bridge telemetry UI.',
+                metrics: { grid: '16 × 12 Arc', ratio: '1 : 1.333', anchors: '46', angle: '22.5° Bearing', min: '12.0 mm bezel' },
+                mockup: 'logo-design/studio_hero_drafting_1797338074342.jpg',
+                palette: [
+                    { name: 'Abyssal Navy', hex: '#0F223D', cmyk: '98/78/38/42' },
+                    { name: 'Glacier Chalk', hex: '#F8FAFC', cmyk: '2/1/0/0' },
+                    { name: 'Sonar Cyan', hex: '#0E7490', cmyk: '85/32/28/8' }
+                ],
+                anchors: [{x:106,y:140},{x:214,y:140},{x:160,y:52,h1x:136,h1y:74,h2x:176,h2y:66},{x:124,y:126},{x:194,y:126}]
+            }
+        ];
+
+        let state = {
+            lang: localStorage.getItem('logo_lang') || 'it',
+            category: 'All',
+            theme: 'light',
+            clearspace: false,
+            wordmark: true,
+            stages: {
+                'nox-et-sola': 'final',
+                'terra-and-stone': 'final',
+                'studio-muller': 'final',
+                'aeon-architects': 'final',
+                'klangwerk-acoustics': 'final',
+                'nordhavn-maritime': 'final'
+            }
+        };
+
+        function markPaths(id, mode, ink, accent, paperBg) {
+            const isSketch = mode === 'sketch', isSkel = mode === 'skeleton';
+            const stroke = isSketch ? '#3F3F46' : isSkel ? ink : 'none';
+            const fill = (isSketch || isSkel) ? 'none' : ink;
+            const sw = isSketch ? 1.5 : isSkel ? 1.25 : 0;
+
+            if (id === 'nox-et-sola') {
+                return `<g>
+                    <path d="M108 92 L134 48 L156 92 Z M121 84 L134 62 L145 84 Z" fill="${fill}" fill-rule="evenodd" stroke="${stroke}" stroke-width="${sw}"/>
+                    <path d="M164 92 L164 48 L212 92 Z M172 84 L172 63 L195 84 Z" fill="${fill}" fill-rule="evenodd" stroke="${stroke}" stroke-width="${sw}"/>
+                    <rect x="108" y="97" width="104" height="4" fill="${(isSketch||isSkel)?'none':accent}" stroke="${stroke}" stroke-width="${sw}"/>
+                    <rect x="108" y="104" width="104" height="4" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+                    <path d="M108 113 L156 113 L156 157 Z M125 121 L148 121 L148 142 Z" fill="${fill}" fill-rule="evenodd" stroke="${stroke}" stroke-width="${sw}"/>
+                    <path d="M164 113 L212 113 L186 157 Z M175 121 L199 121 L186 143 Z" fill="${fill}" fill-rule="evenodd" stroke="${stroke}" stroke-width="${sw}"/>
+                </g>`;
+            }
+            if (id === 'terra-and-stone') {
+                const leafFill = (isSketch || isSkel) ? 'none' : paperBg;
+                const leafStroke = isSketch ? '#3F3F46' : isSkel ? accent : 'none';
+                const leafSw = isSketch ? 1.2 : isSkel ? 1.1 : 0;
+                return `<g>
+                    <path d="M122 146 L122 86 A38 38 0 0 1 198 86 L198 146 Q160 158 122 146 Z" fill="${fill}" stroke="${stroke}" stroke-width="${isSkel?1.3:isSketch?1.5:0}"/>
+                    ${(!isSketch && !isSkel) ? `<path d="M127 142 L127 86 A33 33 0 0 1 193 86 L193 142 Q160 152 127 142 Z" fill="none" stroke="${paperBg}" stroke-width="1.2" opacity="0.45"/>` : ''}
+                    <g fill="${leafFill}" stroke="${leafStroke}" stroke-width="${leafSw}">
+                        <path d="M158.3 143 L159.2 70 L160.8 70 L161.7 143 Z"/>
+                        <path d="M160 56 C164 62 164 69 160 72 C156 69 156 62 160 56 Z"/>
+                        <path d="M158 76 C149 71 143 66 141 59 C148 61 154 67 158 76 Z"/><path d="M162 76 C171 71 177 66 179 59 C172 61 166 67 162 76 Z"/>
+                        <path d="M158 89 C145 83 136 77 133 68 C142 70 151 78 158 89 Z"/><path d="M162 89 C175 83 184 77 187 68 C178 70 169 78 162 89 Z"/>
+                        <path d="M158 104 C143 98 133 91 130 81 C140 84 150 92 158 104 Z"/><path d="M162 104 C177 98 187 91 190 81 C180 84 170 92 162 104 Z"/>
+                        <path d="M158 119 C144 114 135 107 133 98 C142 101 151 108 158 119 Z"/><path d="M162 119 C176 114 185 107 187 98 C178 101 169 108 162 119 Z"/>
+                        <path d="M158 134 C147 129 140 124 138 117 C146 119 152 125 158 134 Z"/><path d="M162 134 C173 129 180 124 182 117 C174 119 168 125 162 134 Z"/>
+                    </g>
+                </g>`;
+            }
+            if (id === 'studio-muller') {
+                return `<g>
+                    <path d="M112 54 L132 54 L132 150 L112 150 Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+                    <path d="M137 54 L160 94 L183 54 L183 78 L160 118 L137 78 Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+                    <path d="M188 54 L208 54 L208 150 L188 150 Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+                    <path d="M137 132 L183 132 L183 150 L137 150 Z" fill="${(isSketch||isSkel)?'none':accent}" stroke="${stroke}" stroke-width="${sw}"/>
+                    <g stroke="${isSketch?'#52525B':ink}" stroke-width="${isSketch?0.9:1.3}" opacity="0.85">
+                        <line x1="137" y1="96" x2="152" y2="125"/><line x1="168" y1="125" x2="183" y2="96"/><line x1="143" y1="125" x2="177" y2="125"/>
+                    </g>
+                </g>`;
+            }
+            if (id === 'aeon-architects') {
+                return `<g>
+                    <path d="M135 67 A44 44 0 1 0 185 67" fill="none" stroke="${isSketch?'#52525B':accent}" stroke-width="${isSketch?1.4:isSkel?1.3:6}"/>
+                    <path d="M133 122 A28 28 0 0 1 187 122" fill="none" stroke="${isSketch?'#71717A':ink}" stroke-width="${isSketch?1.1:isSkel?1.1:3.2}"/>
+                    <path d="M160 49 L111 148 L127 148 L160 80 L193 148 L209 148 Z" fill="${fill}" stroke="${isSketch?'#27272A':isSkel?ink:paperBg}" stroke-width="${isSketch?1.5:isSkel?1.3:2.5}"/>
+                    <path d="M133 118 L187 118 L182 127 L138 127 Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+                </g>`;
+            }
+            if (id === 'klangwerk-acoustics') {
+                const cols = [{x:125,t:22,b:22},{x:136,t:17,b:17},{x:147,t:11,b:11},{x:158,t:6,b:6},{x:169,t:11,b:11},{x:180,t:17,b:17},{x:191,t:22,b:22}];
+                const bars = cols.map(c => {
+                    const gap = 34 - c.t, h1 = 102 - gap - 66 + c.t - 8, y2 = 102 + gap - c.b + 8;
+                    return `<rect x="${c.x-2.5}" y="66" width="5" height="${h1}" rx="0.6" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+                            <rect x="${c.x-2.5}" y="${y2}" width="5" height="${138-y2}" rx="0.6" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+                }).join('');
+                return `<g>
+                    <path d="M126 50 L194 50 L212 68 L212 136 L194 154 L126 154 L108 136 L108 68 Z M131 59 L117 73 L117 131 L131 145 L189 145 L203 131 L203 73 L189 59 Z" fill="${fill}" fill-rule="evenodd" stroke="${stroke}" stroke-width="${sw}"/>
+                    ${bars}
+                    <polygon points="160,88 174,102 160,116 146,102" fill="${(isSketch||isSkel)?'none':accent}" stroke="${isSketch?'#3F3F46':isSkel?accent:'none'}" stroke-width="${sw}"/>
+                </g>`;
+            }
+            return `<g>
+                <path d="M114 128 C114 90 138 66 160 52 C148 76 146 98 164 114 C174 122 186 124 198 118 C186 130 166 132 146 124 C132 118 122 121 114 128 Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+                <path d="M158 84 C166 72 178 65 190 64 C180 76 179 90 190 102 C196 108 205 110 212 108 C202 117 186 118 172 108 C161 100 155 92 158 84 Z" fill="${(isSketch||isSkel)?'none':accent}" stroke="${stroke}" stroke-width="${sw}"/>
+                <polygon points="160,44 166,64 160,74 154,64" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+                <path d="M106 137 L214 137 L207 146 L113 146 Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+            </g>`;
+        }
+
+        function buildArtworkSVG(p, stage, opts = {}) {
+            const theme = opts.theme ?? state.theme;
+            const clearspace = opts.clearspace ?? state.clearspace;
+            const wordmark = opts.wordmark ?? state.wordmark;
+            const isDark = theme === 'dark' && stage === 'final';
+            const paperBg = isDark ? '#111110' : stage === 'sketch' ? '#F6F3EC' : '#FFFFFF';
+            const ink = isDark ? '#F5F5F4' : '#141413';
+            const accent = isDark ? p.accentDark : p.accentLight;
+            const uid = `${p.id}-${stage}-${Math.random().toString(36).slice(2, 6)}`;
+
+            let body = `<rect width="320" height="240" fill="${paperBg}"/>`;
+
+            if (stage === 'sketch') {
+                body += `<defs>
+                    <filter id="p-${uid}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+                    <pattern id="d-${uid}" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.65" fill="#A1A1AA" opacity="0.45"/></pattern>
+                </defs>
+                <rect width="320" height="240" fill="url(#d-${uid})"/>
+                <g filter="url(#p-${uid})">${markPaths(p.id, 'sketch', ink, accent, paperBg)}<g opacity="0.28" transform="translate(1.2,-0.9)">${markPaths(p.id, 'sketch', ink, accent, paperBg)}</g></g>
+                <g fill="#52525B" font-family="IBM Plex Mono, monospace" font-size="8" opacity="0.85">
+                    <text x="24" y="218">STUDY 03 · 2B GRAPHITE</text><text x="220" y="34">φ 1 : 1.618</text>
+                </g>`;
+            } else if (stage === 'grid') {
+                let gridLines = '';
+                for (let i = 0; i < 26; i++) gridLines += `<line x1="${i*12+4}" y1="0" x2="${i*12+4}" y2="240"/>`;
+                for (let i = 0; i < 20; i++) gridLines += `<line x1="0" y1="${i*12+4}" x2="320" y2="${i*12+4}"/>`;
+                body += `<g stroke="#2563EB" stroke-width="0.35" opacity="0.18">${gridLines}</g>
+                <g stroke="#2563EB" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.55" fill="none">
+                    <line x1="160" y1="16" x2="160" y2="224"/><line x1="36" y1="102" x2="284" y2="102"/>
+                    <line x1="60" y1="202" x2="260" y2="2"/><line x1="60" y1="2" x2="260" y2="202"/>
+                    <circle cx="160" cy="102" r="54"/><circle cx="160" cy="102" r="33.4"/><rect x="106" y="48" width="108" height="108"/>
+                </g>
+                <g stroke="#D9381E" stroke-width="0.75" fill="none" opacity="0.85">
+                    <line x1="106" y1="36" x2="214" y2="36"/><line x1="92" y1="48" x2="92" y2="156"/>
+                </g>
+                <g fill="#D9381E" font-family="IBM Plex Mono, monospace" font-size="8"><text x="148" y="31">108u</text><text x="64" y="105">108u</text></g>
+                ${markPaths(p.id, 'skeleton', '#18181B', '#2563EB', paperBg)}
+                <text x="24" y="220" fill="#2563EB" font-family="IBM Plex Mono, monospace" font-size="8">SCAFFOLD: ${p.metrics.grid.toUpperCase()}</text>`;
+            } else if (stage === 'bezier') {
+                const nodes = p.anchors.map(pt => {
+                    let h = '';
+                    if (pt.h1x !== undefined) h += `<line x1="${pt.x}" y1="${pt.y}" x2="${pt.h1x}" y2="${pt.h1y}" stroke="#2563EB" stroke-width="0.85"/><circle cx="${pt.h1x}" cy="${pt.h1y}" r="2.1" fill="#FFF" stroke="#2563EB" stroke-width="1"/>`;
+                    if (pt.h2x !== undefined) h += `<line x1="${pt.x}" y1="${pt.y}" x2="${pt.h2x}" y2="${pt.h2y}" stroke="#2563EB" stroke-width="0.85"/><circle cx="${pt.h2x}" cy="${pt.h2y}" r="2.1" fill="#FFF" stroke="#2563EB" stroke-width="1"/>`;
+                    return `${h}<rect x="${pt.x-2.3}" y="${pt.y-2.3}" width="4.6" height="4.6" fill="#FFF" stroke="#D9381E" stroke-width="1.2"/>`;
+                }).join('');
+                body += `<rect x="102" y="44" width="116" height="116" fill="none" stroke="#E4E4E7" stroke-dasharray="2 2"/>
+                <g opacity="0.1">${markPaths(p.id, 'final', '#141413', accent, paperBg)}</g>
+                ${markPaths(p.id, 'skeleton', '#141413', '#D9381E', paperBg)}
+                ${nodes}
+                <circle cx="${p.anchors[0].x}" cy="${p.anchors[0].y}" r="11" fill="none" stroke="#D9381E" stroke-width="0.9" stroke-dasharray="2 2"/>
+                <text x="24" y="220" fill="#52525B" font-family="IBM Plex Mono, monospace" font-size="8">NODES: ${p.metrics.anchors} · G2 TANGENCY · INK-TRAP TUNED</text>`;
+            } else {
+                if (clearspace) {
+                    body += `<rect x="84" y="30" width="152" height="176" fill="none" stroke="#D9381E" stroke-width="0.85" stroke-dasharray="4 3"/>
+                    <rect x="104" y="46" width="112" height="144" fill="none" stroke="${isDark?'#52525B':'#A1A1AA'}" stroke-width="0.7"/>
+                    <g fill="#D9381E" font-family="IBM Plex Mono, monospace" font-size="8"><text x="157" y="40">1x</text><text x="90" y="106">1x</text><text x="221" y="106">1x</text><text x="157" y="200">1x</text></g>`;
+                }
+                body += markPaths(p.id, 'final', ink, accent, paperBg);
+                if (wordmark) {
+                    body += `<g text-anchor="middle">
+                        <text x="160" y="182" fill="${ink}" font-family="${p.serif?'Cormorant Garamond, Georgia, serif':'Bricolage Grotesque, sans-serif'}" font-weight="${p.serif?'600':'700'}" font-size="${p.serif?'15':'12.5'}" letter-spacing="${p.serif?'3.4':'2.8'}">${p.title}</text>
+                        <text x="160" y="196" fill="${isDark?'#A1A1AA':'#71717A'}" font-family="IBM Plex Mono, monospace" font-size="7.2" letter-spacing="2.2">${p.sub}</text>
+                    </g>`;
+                }
+            }
+            return `<svg viewBox="0 0 320 240" role="img" aria-label="${p.name}">${body}</svg>`;
+        }
+
+        function renderProjects() {
+            const grid = document.getElementById('projectsGrid');
+            const isEn = state.lang === 'en';
+            grid.innerHTML = PROJECTS.map(p => {
+                const hidden = state.category !== 'All' && p.category !== state.category ? 'hidden' : '';
+                const st = state.stages[p.id];
+                const tabs = ['sketch','grid','bezier','final'].map(s => {
+                    const lbl = s === 'bezier' ? 'Vector' : s.charAt(0).toUpperCase() + s.slice(1);
+                    return `<button class="stage-tab ${st===s?'active':''}" onclick="setCardStage('${p.id}','${s}')">${lbl}</button>`;
+                }).join('');
+                return `<article class="logo-card ${hidden}">
+                    <div class="stage-canvas">${buildArtworkSVG(p, st)}</div>
+                    <div class="stage-tabs">${tabs}</div>
+                    <div class="card-body">
+                        <div class="card-top"><span>${p.index} · ${p.category}</span><span>${p.location} · ${p.year}</span></div>
+                        <h3>${p.name}</h3>
+                        <p>${isEn ? p.tagline_en : p.tagline_it}</p>
+                        <div class="card-foot">
+                            <span>${p.metrics.grid}</span>
+                            <button class="card-open-btn" onclick="openMonograph('${p.id}')">${isEn?'Monograph →':'Monografia →'}</button>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function setCardStage(id, st) { state.stages[id] = st; renderProjects(); }
+        function setCategory(cat, btn) {
+            state.category = cat;
+            document.querySelectorAll('#filterPills .pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderProjects();
+        }
+        function toggleTheme() {
+            state.theme = state.theme === 'light' ? 'dark' : 'light';
+            document.getElementById('btnTheme').classList.toggle('active', state.theme === 'dark');
+            updateToggleLabels(); renderProjects();
+        }
+        function toggleClearspace() {
+            state.clearspace = !state.clearspace;
+            document.getElementById('btnClear').classList.toggle('active', state.clearspace);
+            updateToggleLabels(); renderProjects();
+        }
+        function toggleWordmark() {
+            state.wordmark = !state.wordmark;
+            document.getElementById('btnWord').classList.toggle('active', state.wordmark);
+            updateToggleLabels(); renderProjects();
+        }
+        function updateToggleLabels() {
+            const en = state.lang === 'en';
+            document.getElementById('btnTheme').textContent = en ? `Theme: ${state.theme==='dark'?'Dark':'Light'}` : `Tema: ${state.theme==='dark'?'Scuro':'Chiaro'}`;
+            document.getElementById('btnClear').textContent = `Clearspace: ${state.clearspace?'On':'Off'}`;
+            document.getElementById('btnWord').textContent = `Wordmark: ${state.wordmark?'On':'Off'}`;
+        }
+
+        // Comparison Slider
+        function initCompare() {
+            const sel = document.getElementById('cmpProject');
+            sel.innerHTML = PROJECTS.map(p => `<option value="${p.id}">${p.index} · ${p.name}</option>`).join('');
+            renderCompare();
+
+            const box = document.getElementById('compareBox');
+            let dragging = false;
+            const move = (clientX) => {
+                const r = box.getBoundingClientRect();
+                const pct = Math.max(5, Math.min(95, ((clientX - r.left) / r.width) * 100));
+                document.getElementById('cmpLeftLayer').style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+                document.getElementById('cmpDivider').style.left = pct + '%';
+            };
+            box.addEventListener('pointerdown', (e) => { dragging = true; move(e.clientX); });
+            window.addEventListener('pointermove', (e) => { if (dragging) move(e.clientX); });
+            window.addEventListener('pointerup', () => { dragging = false; });
+        }
+
+        function renderCompare() {
+            const p = PROJECTS.find(x => x.id === document.getElementById('cmpProject').value) || PROJECTS[0];
+            const left = document.getElementById('cmpLeftStage').value;
+            document.getElementById('cmpLeftLayer').innerHTML = buildArtworkSVG(p, left, { theme: 'light', clearspace: false, wordmark: false });
+            document.getElementById('cmpRightLayer').innerHTML = buildArtworkSVG(p, 'final', { theme: 'light', clearspace: false, wordmark: true });
+            document.getElementById('cmpLeftTag').textContent = left.toUpperCase();
+        }
+
+        // Monograph Modal
+        let modalStage = 'final';
+        let modalProject = PROJECTS[0];
+        function openMonograph(id) {
+            modalProject = PROJECTS.find(x => x.id === id) || PROJECTS[0];
+            modalStage = 'final';
+            renderMonograph();
+            document.getElementById('monoModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMonograph() {
+            document.getElementById('monoModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        function setModalStage(st) { modalStage = st; renderMonograph(); }
+        function renderMonograph() {
+            const p = modalProject, en = state.lang === 'en';
+            document.getElementById('mSub').textContent = `${p.index} · ${p.sector.toUpperCase()} · ${p.location.toUpperCase()}`;
+            document.getElementById('mTitle').textContent = p.name;
+            const tabs = ['sketch','grid','bezier','final'].map(s => `<button class="pill ${modalStage===s?'active':''}" onclick="setModalStage('${s}')">${s==='bezier'?'Vector':s.toUpperCase()}</button>`).join('');
+            const pal = p.palette.map(c => `<div class="pal-row"><span class="pal-dot" style="background:${c.hex}"></span><div><strong>${c.name}</strong> <span class="mono" style="font-size:0.75rem;color:var(--muted)">${c.hex} · CMYK ${c.cmyk}</span></div></div>`).join('');
+            document.getElementById('mBody').innerHTML = `<div class="mono-grid">
+                <div>
+                    <div class="mono-panel" style="padding:0;overflow:hidden;">
+                        <div style="aspect-ratio:4/3;">${buildArtworkSVG(p, modalStage, { theme: 'light', clearspace: modalStage==='final', wordmark: true })}</div>
+                        <div style="padding:0.85rem;border-top:1px solid var(--border);display:flex;gap:0.5rem;flex-wrap:wrap;">${tabs}</div>
+                    </div>
+                    <div class="mono-panel" style="padding:0;overflow:hidden;">
+                        <img src="${p.mockup}" alt="${p.name}" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;">
+                    </div>
+                </div>
+                <div>
+                    <div class="mono-panel">
+                        <div class="eyebrow" style="margin-bottom:0.4rem;">${en?'Project Brief':'Brief di Progetto'}</div>
+                        <p style="font-size:0.9rem;color:var(--muted);">${en?p.brief_en:p.brief_it}</p>
+                    </div>
+                    <div class="mono-panel">
+                        <div class="eyebrow" style="margin-bottom:0.65rem;">${en?'Technical Metrics':'Specifiche Tecniche'}</div>
+                        <div class="mono-metrics">
+                            <div><span>Grid</span><strong>${p.metrics.grid}</strong></div>
+                            <div><span>Ratio</span><strong>${p.metrics.ratio}</strong></div>
+                            <div><span>Anchors</span><strong>${p.metrics.anchors}</strong></div>
+                            <div><span>Min Print</span><strong>${p.metrics.min}</strong></div>
+                        </div>
+                    </div>
+                    <div class="mono-panel">
+                        <div class="eyebrow" style="margin-bottom:0.65rem;">Palette</div>
+                        <div class="palette-list">${pal}</div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        // Commission Modal
+        function openCommission() {
+            document.getElementById('commForm').style.display = 'block';
+            document.getElementById('commDone').style.display = 'none';
+            document.getElementById('commModal').classList.add('open');
+        }
+        function closeCommission() { document.getElementById('commModal').classList.remove('open'); }
+        function submitCommission(e) {
+            e.preventDefault();
+            const n = document.getElementById('cmName').value.trim();
+            document.getElementById('commDoneMsg').textContent = state.lang === 'en'
+                ? `Thank you, ${n}. Your brand identity brief has been logged—we'll reply within 24 hours.`
+                : `Grazie, ${n}. Abbiamo ricevuto il tuo brief per il logo e ti risponderemo entro 24 ore.`;
+            document.getElementById('commForm').style.display = 'none';
+            document.getElementById('commDone').style.display = 'block';
+        }
+
+        const i18n = {
+            it: {
+                brand_sub: 'Archivio Marchi & Identità', nav_arch: 'Archivio 01–06', nav_comp: 'Confronto', nav_proc: 'Processo', nav_back: '← Portfolio', nav_comm: 'Commissiona',
+                hero_eye: 'Rebal Dib · Brand Marks & Identity Systems',
+                hero_title: 'Marchi costruiti su <em>griglie</em>, non decorati.',
+                hero_desc: "Archivio interattivo di 6 sistemi d'identità visiva. Esplora ogni marchio attraverso i quattro stadi costruttivi: Schizzo a matita, Griglia geometrica, Vettoriale Bézier e Master Finale.",
+                hero_cta1: 'Esplora i 6 Marchi', hero_cta2: 'Richiedi un Logo', st1: 'Sistemi Identità', st2: 'Stadi Costruttivi', st3: 'SVG Geometrici',
+                hero_cap: 'Tavolo da disegno & divisori aurei',
+                arch_title: 'I 6 Marchi in <em>Archivio</em>', arch_desc: 'Cambia lo stadio direttamente su ogni scheda per ispezionare schizzi, assi geometrici, nodi Bézier e il marchio finale.',
+                flt_all: 'Tutti (6)', flt_mono: 'Monogrammi', flt_geo: 'Geometrici', flt_bot: 'Botanici', flt_spa: 'Spaziali',
+                cmp_eye: 'Ispezione Interattiva', cmp_title: 'Confronto Costruttivo', cmp_desc: 'Trascina lo slider per confrontare in tempo reale lo stadio di costruzione (Schizzo / Griglia / Vettoriale) con il risultato finale.',
+                cmp_proj: 'Progetto', cmp_left: 'Livello Sinistra',
+                proc_title: 'Dallo Schizzo al <em>Packaging</em>', proc_desc: 'Ogni progetto include tavole costruttive, prove tipografiche e applicazioni fisiche reali.',
+                cm_eye: 'Nuova Commissione', cm_title: "Richiedi un Sistema d'Identità", cm_name: 'Nome / Studio', cm_scope: 'Pacchetto', cm_brief: 'Brief del Progetto', cm_send: 'Invia Richiesta', cm_ok_t: 'Richiesta Ricevuta!', cm_close: 'Chiudi'
+            },
+            en: {
+                brand_sub: 'Brand Marks & Identity Archive', nav_arch: 'Archive 01–06', nav_comp: 'Compare', nav_proc: 'Process', nav_back: '← Portfolio', nav_comm: 'Commission',
+                hero_eye: 'Rebal Dib · Brand Marks & Identity Systems',
+                hero_title: 'Marks built on <em>grids</em>, never decorated.',
+                hero_desc: 'Interactive archive of 6 visual identity systems. Inspect each emblem across four construction stages: Graphite Sketch, Geometric Grid, Bézier Vector, and Final Master.',
+                hero_cta1: 'Explore 6 Marks', hero_cta2: 'Commission a Logo', st1: 'Identity Systems', st2: 'Build Stages', st3: 'Geometric SVG',
+                hero_cap: 'Drafting desk & golden dividers',
+                arch_title: 'The 6 Marks in <em>Archive</em>', arch_desc: 'Switch stages directly on any card to inspect graphite studies, geometric axes, Bézier nodes, and the final mark.',
+                flt_all: 'All (6)', flt_mono: 'Monogram', flt_geo: 'Geometric', flt_bot: 'Botanical', flt_spa: 'Spatial',
+                cmp_eye: 'Interactive Inspection', cmp_title: 'Construction Comparison', cmp_desc: 'Drag the slider to compare any construction stage (Sketch / Grid / Vector) against the final production mark in real time.',
+                cmp_proj: 'Project', cmp_left: 'Left Layer',
+                proc_title: 'From Sketch to <em>Packaging</em>', proc_desc: 'Every commission includes construction sheets, typographic pairings, and real physical mockups.',
+                cm_eye: 'New Commission', cm_title: 'Request an Identity System', cm_name: 'Name / Studio', cm_scope: 'Package', cm_brief: 'Project Brief', cm_send: 'Send Inquiry', cm_ok_t: 'Inquiry Received!', cm_close: 'Close'
+            }
+        };
+
+        function setLang(lang) {
+            state.lang = lang;
+            localStorage.setItem('logo_lang', lang);
+            document.documentElement.lang = lang;
+            document.querySelectorAll('.lang-switch button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const k = el.dataset.key;
+                if (i18n[lang] && i18n[lang][k]) el.innerHTML = i18n[lang][k];
+            });
+            updateToggleLabels();
+            renderProjects();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') { closeMonograph(); closeCommission(); }
+        });
+
+        initCompare();
+        setLang(state.lang);
+    </script>
+</body>
+</html>

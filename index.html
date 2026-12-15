@@ -1423,6 +1423,151 @@
             padding: 1rem;
         }
 
+        /* Logo Design & Brand Identity Section */
+        .logo-section {
+            background: #F4F2EC;
+            padding: 6.5rem 5%;
+            max-width: 100%;
+        }
+
+        .logo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+
+        .logo-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--light-gray);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+        }
+
+        .logo-card .zoom-img {
+            height: 260px;
+        }
+
+        .logo-card-body {
+            padding: 1.85rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .logo-card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--terracotta);
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-card-meta span:last-child {
+            color: var(--muted);
+            font-family: monospace;
+        }
+
+        .logo-card-body h3 {
+            font-size: 1.45rem;
+            margin-bottom: 0.5rem;
+            color: var(--charcoal);
+        }
+
+        .logo-card-body p {
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.6;
+            flex-grow: 1;
+            margin-bottom: 1.2rem;
+        }
+
+        .logo-specs-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .logo-specs-pills span {
+            font-size: 0.72rem;
+            padding: 0.28rem 0.7rem;
+            border-radius: 999px;
+            background: var(--cream);
+            border: 1px solid var(--light-gray);
+            color: var(--charcoal);
+            font-weight: 500;
+        }
+
+        .logo-archive-bar {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--white);
+            border: 1px solid var(--light-gray);
+            border-radius: 16px;
+            padding: 2rem 2.4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .logo-archive-bar h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+            color: var(--charcoal);
+        }
+
+        .logo-archive-bar p {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .logo-archive-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.95rem 1.8rem;
+            border-radius: 999px;
+            background: var(--charcoal);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .logo-archive-btn:hover {
+            background: var(--terracotta);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 900px) {
+            .logo-grid {
+                grid-template-columns: 1fr;
+            }
+            .logo-archive-bar {
+                padding: 1.5rem;
+            }
+        }
+
         .loft-lightbox img {
             max-width: 96vw;
             max-height: 92vh;
@@ -1457,6 +1602,7 @@
                 <li><a href="#about" data-key="nav_about">Chi Sono</a></li>
                 <li><a href="#works" data-key="nav_works">Progetti Web</a></li>
                 <li><a href="#interior" data-key="nav_interior">Interni</a></li>
+                <li><a href="#logo-design" data-key="nav_logo">Logo Design</a></li>
                 <li><a href="#templates" data-key="nav_templates">Templates</a></li>
                 <li><a href="#servizi" data-key="nav_services">Servizi</a></li>
                 <li><a href="#contatti" data-key="nav_contact">Contatti</a></li>
@@ -1629,6 +1775,100 @@
                     <span class="interior-cta" data-key="interior3_cta">Apri progetto &amp; tavole →</span>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Logo Design & Brand Identity Section -->
+    <section class="logo-section" id="logo-design">
+        <div class="section-header fade-in">
+            <h2 data-key="logo_title">Logo Design &amp; <span>Brand Identity</span></h2>
+            <p data-key="logo_desc">Marchi vettoriali costruiti su griglie geometriche, dal primo schizzo a matita al sistema tipografico e di packaging esecutivo.</p>
+        </div>
+
+        <div class="logo-grid">
+            <article class="logo-card fade-in">
+                <div class="zoom-img">
+                    <img src="logo-design/mockup_kronos_watchbox_1797338072743.jpg" alt="Nox et Sola — London Horology Emblem" class="work-img" loading="lazy">
+                </div>
+                <div class="logo-card-body">
+                    <div class="logo-card-meta">
+                        <span data-key="lg1_cat">Orologeria · Monogramma</span>
+                        <span>LONDON · 12×8 GRID</span>
+                    </div>
+                    <h3>Nox et Sola</h3>
+                    <p data-key="lg1_desc">Emblema simmetrico a doppia emisfera progettato per incisione laser su corone da 6,5 mm e stampa a secco su cartoncino cotone 600 gsm.</p>
+                    <div class="logo-specs-pills">
+                        <span data-key="lg_p1a">42 Punti Ancora</span>
+                        <span>1 : 1.500 Ratio</span>
+                        <span data-key="lg_p1c">Stampa &amp; Incisione</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="logo-card fade-in">
+                <div class="zoom-img">
+                    <img src="logo-design/mockup_verdant_apothecary_1797338078747.jpg" alt="Terra & Stone — Botanical Apothecary Crest" class="work-img" loading="lazy">
+                </div>
+                <div class="logo-card-body">
+                    <div class="logo-card-meta">
+                        <span data-key="lg2_cat">Cosmesi Botanica · Crest</span>
+                        <span>KYOTO &amp; COPENHAGEN</span>
+                    </div>
+                    <h3>Terra &amp; Stone</h3>
+                    <p data-key="lg2_desc">Sigillo botanico racchiuso in un arco architettonico, costruito con cerchi tangenti in proporzione aurea per flaconi ambrati ed etichette minimal.</p>
+                    <div class="logo-specs-pills">
+                        <span data-key="lg_p2a">Arco Botanico</span>
+                        <span data-key="lg_p2b">Packaging Farmacia</span>
+                        <span>SVG Master</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="logo-card fade-in">
+                <div class="zoom-img">
+                    <img src="logo-design/mockup_nocturne_monograph_1797338075837.jpg" alt="Studio Muller — Zurich Architecture Monogram" class="work-img" loading="lazy">
+                </div>
+                <div class="logo-card-body">
+                    <div class="logo-card-meta">
+                        <span data-key="lg3_cat">Architettura &amp; Editoria</span>
+                        <span>ZURICH · 8×8 GRID</span>
+                    </div>
+                    <h3>Studio Muller</h3>
+                    <p data-key="lg3_desc">Monogramma assonometrico ispirato a setti in cemento e griglie editoriali svizzere per monografie rilegate in lino e segnaletica di cantiere.</p>
+                    <div class="logo-specs-pills">
+                        <span data-key="lg_p3a">34 Punti Ancora</span>
+                        <span>45° Cantilever</span>
+                        <span data-key="lg_p3c">Monografie &amp; CAD</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="logo-card fade-in">
+                <div class="zoom-img">
+                    <img src="logo-design/studio_hero_drafting_1797338074342.jpg" alt="Æon Architects — Golden Ratio Drafting" class="work-img" loading="lazy">
+                </div>
+                <div class="logo-card-body">
+                    <div class="logo-card-meta">
+                        <span data-key="lg4_cat">Design Spaziale · Geometrico</span>
+                        <span>OSLO · φ 1:1.618</span>
+                    </div>
+                    <h3>Æon Architects</h3>
+                    <p data-key="lg4_desc">Legatura geometrica a 60° intersecata da un arco orbitale aureo su griglia 4×4 mm per timbri tecnici, carpenteria e identità digitale.</p>
+                    <div class="logo-specs-pills">
+                        <span>φ 1 : 1.618</span>
+                        <span data-key="lg4_p2">60° Apex</span>
+                        <span data-key="lg4_p3">Brand Guidelines</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="logo-archive-bar fade-in">
+            <div>
+                <h3 data-key="lg_bar_title">Esplora il Processo Costruttivo Completo</h3>
+                <p data-key="lg_bar_desc">Apri l'app interattiva LogoCraft Studio con gli stadi Schizzo → Griglia → Vettoriale → Finale, slider comparativo e modulo commissione.</p>
+            </div>
+            <a href="logo-design.html" target="_blank" rel="noopener noreferrer" class="logo-archive-btn" data-key="lg_bar_cta">Apri LogoCraft Studio →</a>
         </div>
     </section>
 
@@ -2279,6 +2519,7 @@
                 nav_works: "Progetti Web",
                 nav_templates: "Templates",
                 nav_interior: "Interni",
+                nav_logo: "Logo Design",
                 nav_services: "Servizi",
                 nav_contact: "Contatti",
                 hero_tag: "Web Designer & Interior Designer",
@@ -2369,6 +2610,27 @@
                 thread_m2_val: "Travertino romano avorio taglio falda levigato + rovere europeo naturale per mensole e porta BOH",
                 thread_m3_val: "Ottone satinato invecchiato (barre Ø25 mm), lino-lana taupe per camerini e bronzo scuro per infissi",
                 thread_m4_val: "Griglia 3×3 faretti trimless 3000K CRI 95+, gole LED perimetrali 2700K su soffitto e nicchie, globo 2400K",
+                logo_title: "Logo Design &amp; <span>Brand Identity</span>",
+                logo_desc: "Marchi vettoriali costruiti su griglie geometriche, dal primo schizzo a matita al sistema tipografico e di packaging esecutivo.",
+                lg1_cat: "Orologeria · Monogramma",
+                lg1_desc: "Emblema simmetrico a doppia emisfera progettato per incisione laser su corone da 6,5 mm e stampa a secco su cartoncino cotone 600 gsm.",
+                lg_p1a: "42 Punti Ancora",
+                lg_p1c: "Stampa &amp; Incisione",
+                lg2_cat: "Cosmesi Botanica · Crest",
+                lg2_desc: "Sigillo botanico racchiuso in un arco architettonico, costruito con cerchi tangenti in proporzione aurea per flaconi ambrati ed etichette minimal.",
+                lg_p2a: "Arco Botanico",
+                lg_p2b: "Packaging Farmacia",
+                lg3_cat: "Architettura &amp; Editoria",
+                lg3_desc: "Monogramma assonometrico ispirato a setti in cemento e griglie editoriali svizzere per monografie rilegate in lino e segnaletica di cantiere.",
+                lg_p3a: "34 Punti Ancora",
+                lg_p3c: "Monografie &amp; CAD",
+                lg4_cat: "Design Spaziale · Geometrico",
+                lg4_desc: "Legatura geometrica a 60° intersecata da un arco orbitale aureo su griglia 4×4 mm per timbri tecnici, carpenteria e identità digitale.",
+                lg4_p2: "60° Apex",
+                lg4_p3: "Brand Guidelines",
+                lg_bar_title: "Esplora il Processo Costruttivo Completo",
+                lg_bar_desc: "Apri l'app interattiva LogoCraft Studio con gli stadi Schizzo → Griglia → Vettoriale → Finale, slider comparativo e modulo commissione.",
+                lg_bar_cta: "Apri LogoCraft Studio →",
                 loft_eyebrow: "Progetto Architettonico &amp; 3D · 79,20 m² · 6,00 × 9,00 × 5,20 m",
                 loft_zoom: "Ingrandisci tavola",
                 loft_cam_heading: "Viste Camera &amp; Continuità dei Render",
@@ -2436,6 +2698,7 @@
                 nav_works: "Web Projects",
                 nav_templates: "Templates",
                 nav_interior: "Interiors",
+                nav_logo: "Logo Design",
                 nav_services: "Services",
                 nav_contact: "Contact",
                 hero_tag: "Web Designer & Interior Designer",
@@ -2526,6 +2789,27 @@
                 thread_m2_val: "Vein-cut honed Ivory Roman travertine + quarter-sawn European raw oak shelves &amp; BOH door",
                 thread_m3_val: "Aged satin brass hanging rails (Ø25 mm), warm taupe linen-wool drapery, and oil-rubbed bronze channels",
                 thread_m4_val: "3×3 trimless 3000K CRI 95+ downlights, 2700K perimeter grazing LED coves at ceiling &amp; niches, 2400K pendant",
+                logo_title: "Logo Design &amp; <span>Brand Identity</span>",
+                logo_desc: "Vector brand marks engineered on geometric grids, from initial graphite studies to typographic pairings and print-ready packaging.",
+                lg1_cat: "Horology · Monogram",
+                lg1_desc: "Dual-hemisphere symmetric emblem engineered for 6.5 mm crown laser engraving and blind-debossing on 600 gsm cotton rag stationery.",
+                lg_p1a: "42 Anchor Points",
+                lg_p1c: "Print &amp; Engraving",
+                lg2_cat: "Botanical Apothecary · Crest",
+                lg2_desc: "Botanical seal framed inside an architectural arch, built from golden-ratio tangent circles for amber glass bottles and minimal labels.",
+                lg_p2a: "Botanical Arch",
+                lg_p2b: "Apothecary Packaging",
+                lg3_cat: "Architecture &amp; Publishing",
+                lg3_desc: "Axonometric monogram inspired by folded concrete walls and Swiss editorial grids for linen-bound monographs and site signage.",
+                lg_p3a: "34 Anchor Points",
+                lg_p3c: "Monographs &amp; CAD",
+                lg4_cat: "Spatial Design · Geometric",
+                lg4_desc: "60° geometric ligature intersected by a golden-ratio orbital arc on a 4×4 mm drafting grid for drawing stamps and digital identity.",
+                lg4_p2: "60° Apex",
+                lg4_p3: "Brand Guidelines",
+                lg_bar_title: "Explore the Full Construction Archive",
+                lg_bar_desc: "Open the interactive LogoCraft Studio app with Sketch → Grid → Vector → Final stages, comparison slider, and commission form.",
+                lg_bar_cta: "Open LogoCraft Studio →",
                 loft_eyebrow: "Architectural &amp; 3D Project · 79.20 m² · 6.00 × 9.00 × 5.20 m",
                 loft_zoom: "Zoom plate",
                 loft_cam_heading: "Camera Views &amp; Render Continuity",
